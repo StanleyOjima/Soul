@@ -42,6 +42,11 @@
       "source": "/case-atawodi",
       "destination": "/work/atawodi",
       "permanent": true
+    },
+    {
+      "source": "/case-pacta",
+      "destination": "/work/pacta",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -64,6 +69,10 @@
     {
       "source": "/work/atawodi",
       "destination": "/case-atawodi"
+    },
+    {
+      "source": "/work/pacta",
+      "destination": "/case-pacta"
     }
   ]
 }
