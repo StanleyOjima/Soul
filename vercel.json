@@ -15,7 +15,17 @@
   "redirects": [
     {
       "source": "/case-quickfleet",
-      "destination": "/work/quickfleet",
+      "destination": "/work/relay",
+      "permanent": true
+    },
+    {
+      "source": "/work/quickfleet",
+      "destination": "/work/relay",
+      "permanent": true
+    },
+    {
+      "source": "/case-relay",
+      "destination": "/work/relay",
       "permanent": true
     },
     {
@@ -42,12 +52,22 @@
       "source": "/case-atawodi",
       "destination": "/work/atawodi",
       "permanent": true
+    },
+    {
+      "source": "/case-pacta",
+      "destination": "/work/pacta",
+      "permanent": true
+    },
+    {
+      "source": "/case-spaces",
+      "destination": "/work/spaces",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/work/quickfleet",
-      "destination": "/case-quickfleet"
+      "source": "/work/relay",
+      "destination": "/case-relay"
     },
     {
       "source": "/work/pantech",
@@ -64,6 +84,14 @@
     {
       "source": "/work/atawodi",
       "destination": "/case-atawodi"
+    },
+    {
+      "source": "/work/pacta",
+      "destination": "/case-pacta"
+    },
+    {
+      "source": "/work/spaces",
+      "destination": "/case-spaces"
     }
   ]
 }
