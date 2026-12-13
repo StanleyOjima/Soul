@@ -97,7 +97,13 @@
     }
     function play() { clearInterval(timer); if (mq.matches && vis && !RM) timer = setInterval(() => set((cur + 1) % st.length), STEP); }
     new IntersectionObserver(e => { vis = e[0].isIntersecting; play(); }, { threshold: .35 }).observe(sync);
-    sync.addEventListener('click', () => { if (mq.matches) { set((cur + 1) % st.length); play(); } });
+    const n = st.length;
+    sync.addEventListener('click', e => {                 // phone: arrows, the bars, or a tap anywhere steps it
+      if (!mq.matches) return;
+      const sg = e.target.closest('.rl-seg i');
+      if (sg) set(seg.indexOf(sg)); else set((cur + (e.target.closest('.pv') ? n - 1 : 1)) % n);
+      play();
+    });
     mq.addEventListener('change', () => { cur = -1; mq.matches ? set(0) : go(); play(); });
     addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
     mq.matches ? set(0) : go();
