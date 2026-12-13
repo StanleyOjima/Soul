@@ -12,7 +12,7 @@
     let lane = 0, pos = 0, run = 0, hand = 0, last = 0, boost = 0, px = -1, py = -1;
     let mob = false;
     function size() {
-      const r = stage.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2);
+      const r = stage.getBoundingClientRect(); if (!r.width || getComputedStyle(cv).display === 'none') { W = 0; return; } D = Math.min(devicePixelRatio || 1, 2);
       W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
       mob = H > W; L = mob ? 8 : 9;
       // the long axis of the track follows the long side of the frame: across on a laptop, upright on a phone
@@ -40,7 +40,7 @@
     }
     const DASH = [[.62, .04], [.18, .03], [.09, .025], [.31, .05], [.13, .02], [.45, .06], [.07, .02], [.22, .035], [.11, .03]];
     function draw(now) {
-      if (!visible) { last = now; return requestAnimationFrame(draw); }
+      if (!visible || !W) { last = now; return requestAnimationFrame(draw); }
       const dt = Math.min(48, now - (last || now)) / 1000; last = now;
       ctx.clearRect(0, 0, W, H);
       const lw = Math.max(mob ? 3.2 : 2.5, geo.gap * (mob ? .38 : .34));
@@ -92,11 +92,20 @@
     sync.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
   }
 
-  /* ---------- the wall of screens: rows drift, opposite ways ---------- */
-  document.querySelectorAll('.rl-wall .row').forEach((row, k) => {
-    if (RM) return; let x = 0, w = 0, vis = false; const dir = k % 2 ? 1 : -1, sp = .25 + k * .05;
-    new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(row);
-    const tick = () => { if (vis) { w = w || row.scrollWidth / 2; x = (x + sp * dir + w) % w; row.style.transform = `translate3d(${-x}px,0,0)`; } requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  });
+  /* ---------- the wall of screens: rows drift in CSS; here, cells keep switching to other screens ---------- */
+  const rows = document.querySelector('.rl-wall .rows');
+  if (rows && !RM) {
+    const pool = rows.dataset.pool.split(','); let p = 0, vis = false;
+    const cells = [...rows.querySelectorAll('.c')];
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(rows);
+    setInterval(() => {
+      if (!vis || document.hidden) return;
+      const vw = innerWidth, on = cells.filter(c => { const r = c.getBoundingClientRect(); return r.right > 0 && r.left < vw; });
+      if (!on.length) return;
+      const c = on[Math.floor(Math.random() * on.length)], cur = c.querySelector('img');
+      const nx = new Image(); nx.decoding = 'async'; nx.alt = ''; nx.className = 'out';
+      nx.onload = () => { c.appendChild(nx); requestAnimationFrame(() => requestAnimationFrame(() => { nx.classList.remove('out'); setTimeout(() => cur.remove(), 800); })); };
+      nx.src = `/assets/img/rlw/${pool[p]}.webp`; p = (p + 1) % pool.length;
+    }, 700);
+  }
 })();
