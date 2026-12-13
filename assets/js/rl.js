@@ -10,23 +10,27 @@
     const TEAL = [99, 170, 171], ICE = [218, 243, 243];
     let W = 0, H = 0, D = 1, L = 9, geo = null, visible = true;
     let lane = 0, pos = 0, run = 0, hand = 0, last = 0, boost = 0, px = -1, py = -1;
+    let mob = false;
     function size() {
       const r = stage.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2);
       W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
-      const mob = W < 640; L = mob ? 7 : 9;
-      const rx = Math.min(W * (mob ? .44 : .36), H * .9), ry = Math.min(H * (mob ? .3 : .34), rx * .62);
-      geo = { cx: W / 2, cy: H * (mob ? .46 : .5), rx, ry, gap: Math.max(9, Math.min(rx, ry) * (mob ? .085 : .075)) };
+      mob = H > W; L = mob ? 8 : 9;
+      // the long axis of the track follows the long side of the frame: across on a laptop, upright on a phone
+      const along = mob ? H : W, across = mob ? W : H;
+      const rx = Math.min(along * (mob ? .4 : .36), across * 1.6), ry = Math.min(across * (mob ? .44 : .34), rx * .62);
+      geo = { cx: W / 2, cy: H / 2, rx, ry, gap: Math.max(9, ry * (mob ? .1 : .075)) };
     }
     // a stadium (two straights, two half circles) for lane k: point at t in 0..1
     function lanePath(k) {
       const g = geo, inset = (L - 1 - k) * g.gap, a = g.rx - inset, b = g.ry - inset, r = b, s = Math.max(0, a - r);
       const per = 4 * s + 2 * Math.PI * r;
+      const m = mob ? (u, v) => [g.cx - v, g.cy - u] : (u, v) => [g.cx + u, g.cy + v];
       return { per, at(t) {
         let d = ((t % 1) + 1) % 1 * per;
-        if (d < 2 * s) return [g.cx - s + d, g.cy + r];                                  // bottom straight, left to right
-        d -= 2 * s; if (d < Math.PI * r) { const q = Math.PI / 2 - d / r; return [g.cx + s + r * Math.cos(q), g.cy + r * Math.sin(q)]; }
-        d -= Math.PI * r; if (d < 2 * s) return [g.cx + s - d, g.cy - r];                // top straight, right to left
-        d -= 2 * s; const q = -Math.PI / 2 - d / r; return [g.cx - s + r * Math.cos(q), g.cy + r * Math.sin(q)];
+        if (d < 2 * s) return m(-s + d, r);
+        d -= 2 * s; if (d < Math.PI * r) { const q = Math.PI / 2 - d / r; return m(s + r * Math.cos(q), r * Math.sin(q)); }
+        d -= Math.PI * r; if (d < 2 * s) return m(s - d, -r);
+        d -= 2 * s; const q = -Math.PI / 2 - d / r; return m(-s + r * Math.cos(q), r * Math.sin(q));
       } };
     }
     function stroke(path, t0, t1, col, a, w) {
@@ -39,12 +43,12 @@
       if (!visible) { last = now; return requestAnimationFrame(draw); }
       const dt = Math.min(48, now - (last || now)) / 1000; last = now;
       ctx.clearRect(0, 0, W, H);
-      const lw = Math.max(2.5, geo.gap * .34);
+      const lw = Math.max(mob ? 3.2 : 2.5, geo.gap * (mob ? .38 : .34));
       for (let k = 0; k < L; k++) {                         // the lanes: dashes that drift, each lane its own rhythm
         const p = lanePath(k), [seg, gp] = DASH[k % DASH.length], off = (now / 1000) * (.006 + k * .0015) * (k % 2 ? 1 : -1);
         let near = 0;
         if (px >= 0) near = Math.max(0, 1 - Math.abs(Math.hypot(px - geo.cx, py - geo.cy) - (geo.ry - (L - 1 - k) * geo.gap)) / (geo.gap * 2.5)) * .35;
-        for (let t = 0; t < 1; t += seg + gp) stroke(p, t + off, t + off + seg, TEAL.join(','), .2 + near + (k === lane ? .12 : 0), lw);
+        for (let t = 0; t < 1; t += seg + gp) stroke(p, t + off, t + off + seg, TEAL.join(','), (mob ? .34 : .2) + near + (k === lane ? .12 : 0), lw);
       }
       if (!RM) {                                            // the runner: one light on one lane, handed to the next
         const sp = (.16 + boost * .22) * dt; boost *= .96; pos += sp; run += sp;
