@@ -105,7 +105,7 @@
       const c = on[Math.floor(Math.random() * on.length)], cur = c.querySelector('img');
       const nx = new Image(); nx.decoding = 'async'; nx.alt = ''; nx.className = 'out';
       nx.onload = () => { c.appendChild(nx); requestAnimationFrame(() => requestAnimationFrame(() => { nx.classList.remove('out'); setTimeout(() => cur.remove(), 800); })); };
-      nx.src = `/assets/img/rlw/${pool[p]}.webp`; p = (p + 1) % pool.length;
+      nx.src = (window.RLW && RLW[pool[p]]) || `/assets/img/rlw/${pool[p]}.webp`; p = (p + 1) % pool.length;
     }, 700);
   }
 })();
