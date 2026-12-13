@@ -47,6 +47,11 @@
       "source": "/case-pacta",
       "destination": "/work/pacta",
       "permanent": true
+    },
+    {
+      "source": "/case-spaces",
+      "destination": "/work/spaces",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -73,6 +78,10 @@
     {
       "source": "/work/pacta",
       "destination": "/case-pacta"
+    },
+    {
+      "source": "/work/spaces",
+      "destination": "/case-spaces"
     }
   ]
 }
