@@ -1353,20 +1353,16 @@ img.top{object-position:50% 0}
 .sp-prog{position:absolute;left:50%;bottom:clamp(16px,3vh,30px);width:120px;height:2px;margin-left:-60px;background:rgba(23,17,13,.14);border-radius:2px;overflow:hidden}
 .sp-prog span{position:absolute;inset:0;background:var(--si);transform-origin:0 50%;transform:scaleX(0)}
 
-/* web beside phone */
-.sp-duo{display:grid;grid-template-columns:3.46fr 1fr;gap:var(--gap);align-items:stretch;position:relative}
-.sp-duo.flip{grid-template-columns:1fr 3.46fr}
-.sp-duo.flip>.sp-ph{order:-1}
-.sp-duo>.sp-ph{align-self:center}
+/* 03 web shots, one per row */
 .sp-wl{border-radius:8px}
 .sp-wi{border-radius:8px;overflow:hidden;background:var(--sc)}
-.sp-wi img{width:100%;height:100%;object-fit:cover;display:block}
-.sp-duo .sp-wl,.sp-duo .sp-wi{height:100%;min-height:0}
-.sp-duo{background:var(--ss);border-radius:8px;padding:clamp(18px,2.4vw,36px)}
-.sp-cap{grid-column:1/-1;margin:0;font:14px/1.5 var(--ui);color:var(--ink-2)}
+.sp-wi img{width:100%;height:auto;display:block}
+.sp-web{background:var(--ss);border-radius:8px;padding:clamp(18px,4vw,64px);aspect-ratio:auto!important}
+.sp-web>.sp-wi,.sp-web>.sp-wl{box-shadow:0 40px 70px -44px rgba(23,17,13,.6),0 0 0 1px rgba(23,17,13,.08)}
 
-.sp-duo.teal{background:var(--st)}.sp-duo.ink{background:var(--si)}
-.sp-duo.teal .sp-ph,.sp-duo.ink .sp-ph{border-color:#0c0907;box-shadow:0 40px 70px -40px rgba(0,0,0,.8),0 0 0 1px rgba(242,240,235,.14)}
+/* 04 phones, on their own */
+.sp-pair{display:flex;justify-content:center;gap:clamp(24px,6vw,110px);background:var(--ss);border-radius:8px;padding:clamp(36px,6vw,100px) clamp(20px,4vw,60px)}
+.sp-pair>.sp-ph{width:clamp(220px,25vw,360px)}
 
 /* colour: the site's arch as the swatch */
 .sp-arches{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,32px);background:var(--sc);border-radius:8px;padding:clamp(22px,4.5vw,72px) clamp(18px,5vw,80px) clamp(22px,3.4vw,52px)}
@@ -1375,6 +1371,7 @@ img.top{object-position:50% 0}
 .sp-arch b{font-family:SpNews,Georgia,serif;font-weight:300;font-size:clamp(19px,2.3vw,36px);letter-spacing:-.02em;line-height:1.05}
 .sp-arch code{font-family:SpHank,var(--ui);font-size:clamp(10px,.9vw,13px);letter-spacing:.08em;opacity:.7;margin-top:6px}
 .sp-arch span{font-size:13px;opacity:.6;margin-top:2px}
+.sp-arch i[style*='F2F0EB']{box-shadow:inset 0 0 0 1px rgba(23,17,13,.22)}
 /* type: one panel per face */
 .sp-ty{border-radius:8px;padding:clamp(24px,3.2vw,52px);display:flex;flex-direction:column;min-height:clamp(380px,36vw,560px);position:relative;overflow:hidden}
 .sp-ty.tya{background:var(--st);color:var(--sc)}.sp-ty.tyb{background:var(--ss);color:var(--si)}
@@ -1402,26 +1399,21 @@ img.top{object-position:50% 0}
 @media (max-width:760px){
   .sp-hero{aspect-ratio:var(--rm)}
   .sp-m{aspect-ratio:var(--rm)!important}
-  .sp-scroll{height:360vh}
-  .sp-stage{width:calc(100vw - 2*var(--gutter));height:min(74svh,640px);margin:0}
-  .sp-br{inset:0 18% 34% 0}
-  .sp-bar{height:28px;padding:0 10px;gap:5px}.sp-bar i{width:7px;height:7px}.sp-bar span{font-size:10px;padding:4px 10px;transform:none}
-  .sp-sph{right:0;bottom:0;width:min(54vw,250px)}
-  .sp-duo,.sp-duo.flip{display:block;position:relative;margin:0 calc(-1*var(--gutter));border-radius:0;padding:26px var(--gutter) 40vw}
-  .sp-duo>.sp-wl,.sp-duo>.sp-wi{display:block;width:84%;height:auto;aspect-ratio:1/1.08!important;border-radius:8px;box-shadow:0 30px 50px -34px rgba(23,17,13,.55)}
-  .sp-duo.flip>.sp-wl,.sp-duo.flip>.sp-wi{margin-left:auto}
-  .sp-wi img{height:100%;object-fit:cover;object-position:left top}
-  .sp-duo>.sp-ph{position:absolute;right:var(--gutter);bottom:26px;width:42%;z-index:2}
-  .sp-duo.flip>.sp-ph{right:auto;left:var(--gutter)}
-  .sp-arches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--gutter));border-radius:0;padding:28px var(--gutter) 24px;scrollbar-width:none}
-  .sp-arches::-webkit-scrollbar{display:none}
-  .sp-arch{flex:0 0 44vw;scroll-snap-align:center}
-  .sp-arch b{font-size:26px}.sp-arch code{font-size:11px}
+  .sp-scroll{height:320vh}
+  .sp-stage{width:calc(100vw - 2*var(--gutter));height:min(72svh,620px);margin:0}
+  .sp-br{inset:0}
+  .sp-bar{height:30px;padding:0 10px;gap:5px}.sp-bar i{width:7px;height:7px}.sp-bar span{font-size:10px;padding:4px 10px;transform:none}
+  .sp-sph{display:none}
+  .sp-web{margin:0 calc(-1*var(--gutter));border-radius:0;padding:22px 14px}
+  .sp-pair{flex-direction:column;align-items:center;gap:28px;margin:0 calc(-1*var(--gutter));border-radius:0;padding:36px var(--gutter)}
+  .sp-pair>.sp-ph{width:76%}
+  .sp-arches{grid-template-columns:1fr;gap:14px;padding:22px 18px}
+  .sp-arch{display:grid;grid-template-columns:30% 1fr;column-gap:18px;align-items:end}
+  .sp-arch i{grid-row:1/4;margin:0}
+  .sp-arch b{font-size:28px}.sp-arch code{font-size:12px}.sp-arch span{display:block;font-size:13px;padding-bottom:4px}
   .sp-ty{min-height:0}
   .sp-aa{font-size:120px;margin-bottom:10px}
-  .sp-ads{grid-template-columns:repeat(3,80vw);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);margin:0 calc(-1*var(--gutter));gap:12px;scrollbar-width:none}
-  .sp-ads::-webkit-scrollbar{display:none}
-  .sp-ad{scroll-snap-align:center}
+  .sp-ads{grid-template-columns:1fr;gap:14px}
 }
 </style>
 </head>
@@ -1512,7 +1504,7 @@ body{background:var(--ink)}
       <h1 data-reveal>A home, <br class="v-br">before you land</h1>
       <a class="btn v-btn" href="https://www.spacesbylivinglagos.com" target="_blank" rel="noopener" data-reveal><span>Visit spacesbylivinglagos.com</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
-    <figure class="sp-hero" style="--r:2400/1350;--rm:1200/1500"><picture><source media="(max-width:760px)" srcset="/assets/img/cs-sp-hero-m.webp?v=cea64357" width="1200" height="1500"><img data-lq src="/assets/img/cs-sp-hero.webp?v=d5eb4fbf" srcset="/assets/img/cs-sp-hero-1200.webp?v=98475645 1200w, /assets/img/cs-sp-hero.webp?v=d5eb4fbf 2400w" sizes="96vw" width="2400" height="1350" alt="spacesbylivinglagos.com on a laptop: the home page, Feel at home, wherever you land." decoding="async" fetchpriority="high" style="background:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoYAA4APu1iqk4ppaQiMAgBMB2JYgCdAB6Hn79bLTg/Zn+T8AAA/u3WBL78o5ZgxMN2FOLf5/YBgLI0Vx9ZRjtn7PgswNeDpo5d+sX+Sw0nwPCDgtRm4y7gV0B40z4F7lKx2zZL6WaGHK1hvIOukqEuJR4DpfiXuTP3qoAA) center/cover no-repeat"></picture></figure>
+    <figure class="sp-hero" style="--r:2400/1350;--rm:1200/1500"><picture><source media="(max-width:760px)" srcset="/assets/img/cs-sp-hero-m.webp?v=fd42522f" width="1200" height="1500"><img data-lq src="/assets/img/cs-sp-hero.webp?v=d5eb4fbf" srcset="/assets/img/cs-sp-hero-1200.webp?v=98475645 1200w, /assets/img/cs-sp-hero.webp?v=d5eb4fbf 2400w" sizes="96vw" width="2400" height="1350" alt="spacesbylivinglagos.com on a laptop: the home page, Feel at home, wherever you land." decoding="async" fetchpriority="high" style="background:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoYAA4APu1iqk4ppaQiMAgBMB2JYgCdAB6Hn79bLTg/Zn+T8AAA/u3WBL78o5ZgxMN2FOLf5/YBgLI0Vx9ZRjtn7PgswNeDpo5d+sX+Sw0nwPCDgtRm4y7gV0B40z4F7lKx2zZL6WaGHK1hvIOukqEuJR4DpfiXuTP3qoAA) center/cover no-repeat"></picture></figure>
   </div></section>
 
   <section class="v-intro wrap i4"><div class="in i4-g">
@@ -1528,7 +1520,7 @@ body{background:var(--ink)}
   </div></section>
 
   <section class="v-sec wrap sp-sh" id="scroll"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>02</b>The website</span><h2>The whole site, top to bottom.</h2></div><div class="v2-r"><p>Keep scrolling. The laptop and the phone move through the live site together.</p></div></header>
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>02</b>The website</span><h2>The whole site, top to bottom.</h2></div><div class="v2-r"><p>Keep scrolling to move through the live site.</p></div></header>
   </div></section>
   <section class="sp-scroll" aria-label="The Spaces website, scrolling on a laptop and a phone">
     <div class="sp-stick">
@@ -1542,16 +1534,22 @@ body{background:var(--ink)}
   </section>
 
   <section class="v-sec wrap" id="highlights"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>03</b>Highlights</span><h2>The same warmth, on every screen.</h2></div><div class="v2-r"><p>A few of our favourite screens, on the laptop and on the phone.</p></div></header>
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>03</b>Highlights</span><h2>The homes, then the cities.</h2></div><div class="v2-r"><p>About Spaces frames each home in an arch. A world to experience gathers the cities around them.</p></div></header>
     <div class="v-grid">
-      <div class="v-full sp-duo" data-reveal><div class="lv sp-wl" style="--bg:#F2F0EB;--r:16/10;--rm:16/10" role="img" aria-label="A world to experience: photographs of people and places around the headline"><img data-lq class="lv-po" src="/assets/img/cs-sp-l-life-poster.webp?v=4a18d7d3" alt="" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZQC7B2pTZnoc9Z6RaEdNLF5BTSFUsAD+6ydel9s6NnOce1wEug0x75bMxMTVV4lqGlJmKoH84McAfMsHqz9ot0+LtEJEBT/j5yjGu1XBvmL0ItuoQF/Mv/mSP0blQT/xod4vfa/tVT/+acT9aLm+vD3bWZ3LiZP8+02gjrJp1CGq3WhcHe+Nc6lw9j/5BZtpT7Aml00yv4PWpoAAAA==) center/cover no-repeat"><video muted loop playsinline preload="none" data-src="/assets/video/cs-sp-l-life.mp4?v=6795c923" data-src-m="/assets/video/cs-sp-l-life.mp4?v=6795c923"></video></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph11.webp?v=f6546ced" width="640" height="1385" alt="A new way to stay: the About page on a phone, a guest looking out over the water" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAACQBgCdASoYADQAPu1mrE4ppaSiKA1RMB2JZQDE2A9owIUdRr2RA+5jXJnHsD7Pp1GxowseY+Dg996Nu3bgAP40aoBNhuycZgMYtOGiybDy818LpKGqnd4SUwhOiI5Sl01smhPszyp5RbrNeFgxOANFh1pEINlqDInv5Puia+iDJanK8G1JnWnffOyPMesKBMDFZIlU1toWDxSScIk8/juzetNVW25p+x7lWNkPCvMPz2XPvs6a14TOU94EHEW+edCw1vhikPQ6Hr3bVs74Uizl0qz6uYxkoDboHn00zZg/6YvpdB5AZngpapJ/0dm9dRp1nxgYOpNRXx1utYdw+57AY9L6bAwJ/jT5MAAA) center/cover no-repeat"></div></div>
-      <div class="v-full sp-duo flip teal" data-reveal><div class="sp-wi"><img data-lq src="/assets/img/cs-sp-s-about.webp?v=ede0b083" srcset="/assets/img/cs-sp-s-about-1200.webp?v=84784006 1200w, /assets/img/cs-sp-s-about.webp?v=ede0b083 2400w" sizes="(max-width:760px) 100vw, 72vw" width="2400" height="1500" alt="About Spaces: a new way to stay, above a row of homes framed in arches" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JQBdgMYJbqm2Q2/LVFrPiGHQAAP7tSMyLoNp3OMUY2k1pN+Vafgid4miYnAuxW1LIJKaqnwx7J35mPuf+N8pSqohCgrvISCXF0s1t3sCdhhQEQzoYRUT6ll1Q9Df+Vkd8fhhEFoBl7pin3F5/wfVj45AD7yOOv5LFzaPbu9/yTCZn0Vf3t7vza7WaflxD6vnVLgAA) center/cover no-repeat"></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph12.webp?v=b2d2618f" width="640" height="1385" alt="Lagos on the Experiences page on a phone, the bridge lit at night" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAADQBgCdASoYADQAPu1mr1IppSQiqBgKqTAdiWMAzrMwjUQGcxvHIkhNvDie1eJrmaegtrIHBEZC0wUh289T1AAA/vgb1WuzD2Bo9WKQMhgAJ0q/4F95cqFC8/n0YVR8NDLGZM7UBZQPvnhLgagrd5pj4jUr84SM9Ha90vIp6sYTZeBPhEHrxDLD/X8NL+Vd2opzfd+/PMf2TlXIK0sqS5Peed5pckslTilDtUVWgBGTy4XwfMPdS+VWbujnChbyOFKmP3J+Idb0EDPfcfTws+IEanGWWIJU2Ki9m8z2ME16A1n2Bo7vmH9Bv730gml+SNjd+CoXPaA7U7WNjjIr/H4vtIGU4F2c14cJdRk/iZ9TKcAA) center/cover no-repeat"></div></div>
-      <div class="v-full sp-duo ink" data-reveal><div class="sp-wi"><img data-lq src="/assets/img/cs-sp-s-stays.webp?v=2cf6ea16" srcset="/assets/img/cs-sp-s-stays-1200.webp?v=242caa0f 1200w, /assets/img/cs-sp-s-stays.webp?v=2cf6ea16 2400w" sizes="(max-width:760px) 100vw, 72vw" width="2400" height="1500" alt="Explore stays: available residences, with city and size filters above the homes" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAA8APu1mq04ppaQiMAgBMB2JZQDG9CHWihDajoobdAD+7Yx1C9WYYjIXYiiahu1iTf36yBmaYBxE9X3UCMfEw6z4a3+9xbSR7daDpmGBUotxxZOsY2t68T5yVFDe0uRnWm79gAA=) center/cover no-repeat"></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph13.webp?v=404c4255" width="640" height="1385" alt="The best month to be in Lagos: the December banner on a phone" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAACQBgCdASoYADQAPu1yrlOppqOipApJMB2JYwDGBGX7WtEBzqWWhcFLOmsan6eoiNcCNyyLFcQrd+gKFyQAAP73Ff6MvtdX3zz/BNG2rz0LSPReFsoNeXYbM0wrHB2+jSMHzWAhtr2lCzrnn0ptRR9RkE0Y6pyS+F66Oo8Ko6LqiDa8uE49fry2R/cgaYTmsV6RiHqK6wuarvIyQ39YGTdKYMOi+JMQptS4JV0vE4LOd5QkKZN47dOB5tROttKDCmobIinNLWYiGTTg5w4n+SYCDKV0F7qAysk+Au7hom+HrNS9jlLTzmcFnFbgy3ljZSo8v2YEXk1rKRYJmqGMyGscL6qO3k1Yc1sNI6xNV7NBH2AA) center/cover no-repeat"></div></div>
+      <figure class="v-p v-full sp-web" data-reveal><div class="sp-wi"><img data-lq src="/assets/img/cs-sp-s-about.webp?v=ede0b083" srcset="/assets/img/cs-sp-s-about-1200.webp?v=84784006 1200w, /assets/img/cs-sp-s-about.webp?v=ede0b083 2400w" sizes="(max-width:760px) 100vw, 72vw" width="2400" height="1500" alt="About Spaces on the home page: a new way to stay, above a row of homes framed in arches" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JQBdgMYJbqm2Q2/LVFrPiGHQAAP7tSMyLoNp3OMUY2k1pN+Vafgid4miYnAuxW1LIJKaqnwx7J35mPuf+N8pSqohCgrvISCXF0s1t3sCdhhQEQzoYRUT6ll1Q9Df+Vkd8fhhEFoBl7pin3F5/wfVj45AD7yOOv5LFzaPbu9/yTCZn0Vf3t7vza7WaflxD6vnVLgAA) center/cover no-repeat"></div></figure>
+      <figure class="v-p v-full sp-web" data-reveal><div class="lv sp-wl" style="--bg:#F2F0EB;--r:16/10;--rm:16/10" role="img" aria-label="A world to experience: photographs of people and places moving around the headline"><img data-lq class="lv-po" src="/assets/img/cs-sp-l-life-poster.webp?v=4a18d7d3" alt="" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZQC7B2pTZnoc9Z6RaEdNLF5BTSFUsAD+6ydel9s6NnOce1wEug0x75bMxMTVV4lqGlJmKoH84McAfMsHqz9ot0+LtEJEBT/j5yjGu1XBvmL0ItuoQF/Mv/mSP0blQT/xod4vfa/tVT/+acT9aLm+vD3bWZ3LiZP8+02gjrJp1CGq3WhcHe+Nc6lw9j/5BZtpT7Aml00yv4PWpoAAAA==) center/cover no-repeat"><video muted loop playsinline preload="none" data-src="/assets/video/cs-sp-l-life.mp4?v=6795c923" data-src-m="/assets/video/cs-sp-l-life.mp4?v=6795c923"></video></div></figure>
+    </div>
+  </div></section>
+
+  <section class="v-sec wrap" id="mobile"><div class="in">
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>04</b>On the phone</span><h2>Made for the phone in your hand.</h2></div><div class="v2-r"><p>Most guests book from a phone, so every section has its own phone layout, with WhatsApp and the waitlist a thumb away.</p></div></header>
+    <div class="v-grid">
+      <div class="v-full sp-pair" data-reveal><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph11.webp?v=c9b81a1c" width="640" height="1385" alt="About Spaces on a phone: a new way to stay, with two homes framed in arches" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRjwBAABXRUJQVlA4IDABAACwBwCdASoYADQAPu1iqE2ppaQiLBquYTAdiWUAxn8wFGNInPlx+7w4w9Ot1SgP2uukb3AqRp3lLQC+r/xVwpynfX9cMF3AAP72GPlk/TnM0U9wkSXBdY5o0vV6uUgySNBVLRgE8AhFAJJI9sr0Fib9xARp8AvlDB6P3bFMjMgmo90GI0cv+klW+kqJA7uvEzErfX50wF9IKkmk4SJzWc64pxPhp8O/Ms8fIzt7G/isQHRZRNOzzfZ1ccC4wo6WXhEMVqOOhUT1a/rnnevnLflc0xydzpzLksu24t+RksmcaJyn2f6931dZETkGL1AKo9cwjLWznGl2iwOj/o+X1JQrHQ7S+LqD5SnNKWx9KGmcr9nI0tvZ2EWg0G3DtjL241Xt/Z/tLdHc8FJM0JEsgAAA) center/cover no-repeat"></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph12.webp?v=ea63da49" width="640" height="1385" alt="A world to experience on a phone, with a portrait in an arch" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRkQBAABXRUJQVlA4IDgBAACwBwCdASoYADQAPu1sqE4ppqOiLBVeYTAdiWMAynswtF/2USP6dmGaGpnKLqVI1YwvSk/vi/GUF9eF0Rt6e/Yp3G9ZTZoAAP73Ff6D7XzvH6RkmhLo6/A5kQQ1I8QfWn50DNmShykZAgsMZo/hbDOo9VKpadDHok9yyRuqCoWkc1bIf4/j35YM3Ikr7NAArkwuJTloGbItyDi8GHlq8tjN02cDViDVCje8hFz4Xo5fW2QX78/kB1vyQOUtfwzUlVQdCLaA9z1tUKRVr21Uf4Ztn2283X2H24nXPs6+CXF4AaHO1VtDwwlbFSl2BoSvspTnRY801SogcMBOxKfhDgiHYCuImmZkKOApHg5vcLmedEtncJVnwWaAa939ZUwmQwQNIDsZe3Gq9wA78fYJb4RdnqjNl2lJCAA=) center/cover no-repeat"></div></div>
     </div>
   </div></section>
 
   <section class="v-sec wrap" id="system"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>04</b>Colour and type</span><h2>Colours taken from the homes.</h2></div><div class="v2-r"><p>Five colours, shown in the arch the site uses everywhere, with a light serif for the stories and a clean sans for the details.</p></div></header>
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>05</b>Colour and type</span><h2>Colours taken from the homes.</h2></div><div class="v2-r"><p>Five colours, shown in the arch the site uses everywhere, with a light serif for the stories and a clean sans for the details.</p></div></header>
     <div class="v-grid">
       <div class="v-full sp-arches" data-reveal><div class="sp-arch"><i style="background:#18454B"></i><b>Teal</b><code>#18454B</code><span>Grounds and buttons</span></div><div class="sp-arch"><i style="background:#B55A30"></i><b>Rust</b><code>#B55A30</code><span>The accent</span></div><div class="sp-arch"><i style="background:#D9D3C8"></i><b>Stone</b><code>#D9D3C8</code><span>Quiet surfaces</span></div><div class="sp-arch"><i style="background:#F2F0EB"></i><b>Chalk</b><code>#F2F0EB</code><span>The page</span></div><div class="sp-arch"><i style="background:#17110D"></i><b>Ink</b><code>#17110D</code><span>Type and night</span></div></div>
       <div class="sp-ty tya" data-reveal><span class="sp-k">Display</span><p class="sp-aa">Aa</p>
@@ -1563,7 +1561,7 @@ body{background:var(--ink)}
   </div></section>
 
   <section class="v-sec wrap" id="ads"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>05</b>December ads</span><h2>One December a year.</h2></div><div class="v2-r"><p>Three ads for the December season: a calendar, three cities and a boarding pass. Each ends in one line, book at spacesbylivinglagos.com.</p></div></header>
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>06</b>December ads</span><h2>One December a year.</h2></div><div class="v2-r"><p>Three ads for the December season: a calendar, three cities and a boarding pass. Each ends in one line, book at spacesbylivinglagos.com.</p></div></header>
     <div class="v-grid">
       <div class="v-full sp-ads" data-reveal><figure class="sp-ad"><img data-lq src="/assets/img/cs-sp-ad1.webp?v=254c73bc" width="1080" height="1350" alt="You get one December a year. Spend it somewhere worth coming home to. A December calendar with a living room." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoYAB4APu1gp06ppSMiMBgMATAdiWIAsOxX72uTxcu4hpHrS+pwaLybYauAAP737z0Gd8VskBkL2sm+D9QG9tDI6J30b0YZfSuzUA08wcD24CJ0n/gNZuBS4Cp0hQbW5FHArAB5X/PcGAXHkfmBtr3CRUEF6uMiJf1QrRh8pOGBvr5kQr06p01jV0cqxZsHfwwyL+vrrnse4pTCXTtvCT6rOZYRMj3wy6U3V5DMudLHxmoB7YAAAA==) center/cover no-repeat"></figure><figure class="sp-ad"><img data-lq src="/assets/img/cs-sp-ad3.webp?v=16be60d5" width="1080" height="1350" alt="Home, in three cities. Polaroids of Lagos, Abuja and London on rust." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAACwBgCdASoYAB4APu1irFAppSQisBgIATAdiWwAsR7iK4GMB2A1gXDlNVH/4u/HOi3QRnE+YqUaZmX4fKQIYAD7jkWvYZIWUsrmGZ07sk2YV1ltRZyISqVX5Is2z6MSAPcuva35g46ou3Bbkh0JR/OGasXv+6q3X/4oaxTOYsgC2GPul+rPsfMPH3AqzrxIcvsPYKav4XuHoU0J3++do3OOb8gl7hDzQ3mEGHOcBTJlp3t36FKMAGYmfskOUnvkDQaAUtzwbzP2K3DjbpwWoxYJiCUEUCrbicSncZ/m3VmwvPWzdUrbzohD6bzdc4vDZpMbtWIPW+qXYd+ZqLATzoKURUxM/t6kVDdexYE/gAA=) center/cover no-repeat"></figure><figure class="sp-ad"><img data-lq src="/assets/img/cs-sp-ad4.webp?v=c3db319f" width="1080" height="1350" alt="Your flight’s booked. Is your home? Two boarding passes from London to Lagos on teal." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBACdASoYAB4APuleqE2pJSOiN/VYASAdCWQAnQBFSM9WLo6HmegwAuRrD+HfXuAA/uXwk3z22MASJSpgR/vBSh6a/wivAG6lf2OfgNmfPxJeDQJ++53AY/ZbRBCWl94tH+GLrbu19dCww12IDCfaRODX88Tadn6Awy56CMjmZBwMu/lOR370OOG+XOLNRu0m/YGLxjl5SKVNr+yqCVTQFX2CUnUnOwx9ekJg2NPNEM/+Zx8wdyoXaGK4CL5RbLSVZIuAAAA=) center/cover no-repeat"></figure></div>
       <figure class="v-p sp-f v-full sp-m" style="--r:2400/1350;--rm:1200/1500" data-reveal><picture><source media="(max-width:760px)" srcset="/assets/img/cs-sp-admk-m.webp?v=e82c2944" width="1200" height="1500"><img data-lq src="/assets/img/cs-sp-admk.webp?v=aa11605c" srcset="/assets/img/cs-sp-admk-1200.webp?v=66b4951e 1200w, /assets/img/cs-sp-admk.webp?v=aa11605c 2400w" sizes="(max-width:900px) 100vw, 96vw" width="2400" height="1350" alt="The boarding pass ad as a story on a phone" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZwC7ACFRDBrdUh7et0dBqQAA/u/QWfLmieqDFgILQ/Aa9asFgjrZZMpmzZYkVorKhFS/Q/ET/h3Si/fheUjrFo2axG++9Ne0c/Vxs67coXVGn3TvscAA) center/cover no-repeat"></picture></figure>
