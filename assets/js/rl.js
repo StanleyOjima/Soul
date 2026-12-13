@@ -71,24 +71,36 @@
     requestAnimationFrame(draw);
   }
 
-  /* ---------- one parcel: both apps move together as you scroll ---------- */
+  /* ---------- one parcel: both apps move together. Laptop: driven by scroll. Phone: plays by itself, tap to step ---------- */
   const sync = document.querySelector('.rl-sync');
   if (sync) {
     const st = [...sync.querySelectorAll('.rl-rec li')], cu = [...sync.querySelectorAll('.rl-cu img')], ri = [...sync.querySelectorAll('.rl-ri img')];
     const cnt = sync.querySelector('.rl-cnt b'), lab = sync.querySelector('.rl-cnt span'), bar = sync.querySelector('.rl-prog i');
-    let cur = -1;
+    const seg = [...sync.querySelectorAll('.rl-seg i')], say = sync.querySelector('.rl-say');
+    const mq = matchMedia('(max-width:760px)'), STEP = 2800;
+    let cur = -1, timer = 0, vis = false;
+    sync.style.setProperty('--step', STEP + 'ms');
     function set(i) {
       if (i === cur) return; cur = i;
       st.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); });
       cu.forEach((im, k) => im.classList.toggle('on', k === i)); ri.forEach((im, k) => im.classList.toggle('on', k === i));
+      seg.forEach((sg, k) => { sg.classList.remove('on'); sg.classList.toggle('done', k < i); });
+      if (seg[i]) { void seg[i].offsetWidth; seg[i].classList.add('on'); }
       if (cnt) cnt.textContent = String(i + 1).padStart(2, '0'); if (lab) lab.textContent = st[i].dataset.l;
+      if (say) say.textContent = st[i].querySelector('span').textContent;
     }
     function go() {
+      if (mq.matches) return;
       const r = sync.getBoundingClientRect(), h = sync.offsetHeight - innerHeight;
       const p = Math.min(.9999, Math.max(0, -r.top / Math.max(1, h)));
       set(Math.floor(p * st.length)); if (bar) bar.style.transform = `scaleX(${p})`;
     }
-    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); go();
+    function play() { clearInterval(timer); if (mq.matches && vis && !RM) timer = setInterval(() => set((cur + 1) % st.length), STEP); }
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; play(); }, { threshold: .35 }).observe(sync);
+    sync.addEventListener('click', () => { if (mq.matches) { set((cur + 1) % st.length); play(); } });
+    mq.addEventListener('change', () => { cur = -1; mq.matches ? set(0) : go(); play(); });
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
+    mq.matches ? set(0) : go();
     sync.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
   }
 
