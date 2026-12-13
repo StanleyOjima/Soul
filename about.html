@@ -590,7 +590,7 @@ a{color:inherit;text-decoration:none}
 .team.on h2 .ln > span{transform:none}
 .team-note{grid-column:9 / span 4;margin:0;padding-bottom:8px;font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:var(--paper-2);opacity:0;transition:opacity .9s ease .3s}
 .team.on .team-note{opacity:1}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.6vw,40px);margin-top:clamp(56px,6vw,88px)}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1080px;gap:clamp(24px,2.6vw,40px);margin-top:clamp(56px,6vw,88px)}
 .person{margin:0}
 .person figure{position:relative;margin:0;aspect-ratio:5/4;overflow:hidden;border-radius:4px;background:#D6D2CA;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1s var(--ease)}
 .person img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.04);transform-origin:50% 0;transition:transform 1.4s var(--ease)}
@@ -600,7 +600,7 @@ a{color:inherit;text-decoration:none}
 .person .pb{padding-top:22px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .5s,transform .9s var(--ease) .5s}
 .team.on .person .pb{opacity:1;transform:none}
 .team.on .person:nth-child(2) .pb{transition-delay:.65s}.team.on .person:nth-child(3) .pb{transition-delay:.8s}
-.person .role{font-size:11px;font-weight:600;font-stretch:112%;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.person .role{display:block;font-size:11px;font-weight:600;font-stretch:112%;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
 .person h3{margin:10px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(22px,1.9vw,30px);line-height:1.1;letter-spacing:-.02em}
 .person p{margin:12px 0 0;max-width:36ch;font-size:15.5px;line-height:1.55;color:var(--paper-2)}
 @media (max-width:900px){
@@ -881,7 +881,7 @@ a{color:inherit;text-decoration:none}
         <li><span class="hand"><b>3</b>Build <i aria-hidden="true"></i> Run</span><p>How it’s meant to work day to day.</p></li>
       </ol>
     </div>
-    <div class="land" aria-hidden="true"><div class="land-layer"><img src="/assets/img/about-03-a822a8296e.png?v=bdf20f35" alt=""><span class="stop" data-x="616" data-y="852">1</span><span class="stop" data-x="920" data-y="646">2</span><span class="stop" data-x="1095" data-y="543">3</span></div></div>
+    <div class="land" aria-hidden="true"><div class="land-layer"><img data-lq src="/assets/img/about-03-a822a8296e.png?v=bdf20f35" alt="" style="background:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoYAA0APu1kqk4ppaQiMAgBMB2JYwDCgCHXTGibsL8AAP7zb5b9dn0RU2d9PIsZnsF9FQO7jSDNKjquJtX2Pr9p2tG2FpeU7tk9qFvnmy1pPIWqXGKDuTEz2hGXjYAA) center/cover no-repeat"><span class="stop" data-x="616" data-y="852">1</span><span class="stop" data-x="920" data-y="646">2</span><span class="stop" data-x="1095" data-y="543">3</span></div></div>
   </div>
 </section>
 
@@ -908,7 +908,7 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="prac">
       <article class="pr pr-main">
-        <figure><img src="/assets/img/about-04-8785d7dcb4.webp?v=7d1d1731" alt="A business owner working through plans at his desk."></figure>
+        <figure><img data-lq src="/assets/img/about-04-8785d7dcb4.webp?v=7d1d1731" alt="A business owner working through plans at his desk." style="background:url(data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaQDH5YxEyYE2SI6Aj3KJ9Eg3+AAA/uqqXLHiZfJPxQkvNUzFygSm5UhFC5yAG8jp1WzGGUPvLa7VSO/uuo3rxAD+LWCk/EwLPIdXkEEFEi22lrs5NvfWBmhDYamltVvewiZvCsvP7hxUZvaQ89zUO565MqmwAAA=) center/cover no-repeat"></figure>
         <div class="pr-body">
           <div class="pr-head"><b>01</b><span class="pr-tag">Our main practice</span></div>
           <h3>Venture Development</h3>
@@ -918,7 +918,7 @@ a{color:inherit;text-decoration:none}
         </div>
       </article>
       <article class="pr pr-side">
-        <figure><img src="/assets/img/about-05-191e0d089c.webp?v=78659415" alt="Two professionals in conversation."></figure>
+        <figure><img data-lq src="/assets/img/about-05-191e0d089c.webp?v=78659415" alt="Two professionals in conversation." style="background:url(data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaQDH5YxEmm+V94e1Ef3ATuX7qYgA/u/XmlfqVUQ8fdyzV8djVAjXV69QO+BLS+j19X+fF5dP+149SebC/pz1M6x7hWBfILeBk58jcPVdrIsCpirk83UITzAMOZ6sxgvXxb38ft98hccN2/gdCn2j5LH1ejDglvmbsvre70+j5qE7vJacVPNcsFO64+kklKP1TlF1RSPvF/D/K5mDPeify+Ycm+dgAAA=) center/cover no-repeat"></figure>
         <div class="pr-body">
           <div class="pr-head"><b>02</b><span class="pr-tag">Also available</span></div>
           <h3>Commercial Partnerships</h3>
@@ -940,9 +940,8 @@ a{color:inherit;text-decoration:none}
       <p class="team-note">We each lead one area, but we work on everything together: the plan, the brand, the product and the partnerships.</p>
     </div>
     <div class="people">
-      <article class="person"><figure><img src="/assets/img/about-06-d5f6822efa.webp?v=b4347f01" alt="Emmanuel Idachaba"></figure><div class="pb"><span class="role">Leads business &amp; partnerships</span><h3>Emmanuel Idachaba</h3><p>Runs the business side of every engagement, from shaping the work with you to agreeing scope and fees, and leads our partnership work.</p></div></article>
-      <article class="person"><figure><img src="/assets/img/about-07-6d75cd32c9.webp?v=6bcdf778" alt="Ojima Aniegboka"></figure><div class="pb"><span class="role">Leads Venture Development</span><h3>Ojima Aniegboka</h3><p>Leads the work of building and improving businesses: the planning, the brand, the product and how it all runs.</p></div></article>
-      <article class="person"><figure><img src="/assets/img/about-08-f68adb3ed5.webp?v=fedadfb4" alt="Sani Garba Mamman"></figure><div class="pb"><span class="role">Leads client relationships</span><h3>Sani Garba Mamman</h3><p>Keeps every client close to the work: making working with SOUL simple and clear, and staying in touch throughout, so you always know where things stand.</p></div></article>
+      <article class="person"><figure><img data-lq src="/assets/img/about-06-d5f6822efa.webp?v=b4347f01" alt="Emmanuel Idachaba" style="background:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASoYAB4APu1opk2ppiMiMBgMATAdiWcAygGL9Vm2z2Op/LIOKW1KvXl6LFkU3OFgeOMgAP7qaD1UY91Neemwy4U8Vra86K9qO0001Knfgvdwl/H9bqHHqvHExPpsXPnowwq8jUhc+vPhXZCXyklJi3feRr5W1k3Y6wDwcrt/VEc812C8xj9vpTYzPDddYmXdNCp3bHMfrABIBbegahWnyvGeiuUVE2dhhuyy5AgwmvpWucefR6kC8iyxx4cVAAAA) center/cover no-repeat"></figure><div class="pb"><span class="role">Leads business &amp; partnerships</span><h3>Emmanuel Idachaba</h3><p>Runs the business side of every engagement, from shaping the work with you to agreeing scope and fees, and leads our partnership work.</p></div></article>
+      <article class="person"><figure><img data-lq src="/assets/img/about-07-6d75cd32c9.webp?v=6bcdf778" alt="Ojima Aniegboka" style="background:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBQCdASoYAB4APu1qr1CppaSiqAqpMB2JZwDOOYxFWwErklvNt1Pp0oztwnBflrGg+UQoAP7tN1fRPPIsvgqFgl3bTHMaZqTGW67L8pviOc6MTiWncpxlCvGZO8nNRTXGbZiK98xD5MwvSgAEDil+2kRsHIU1IYo1LMiDlWfvhhB0pkU2jHvSw4FvUvOrbwIPx3Uv3JEjltkBCisZ0EhGwScjlAYPo3upnb8oSFbnkwpb3AugUvAA) center/cover no-repeat"></figure><div class="pb"><span class="role">Leads Venture Development</span><h3>Ojima Aniegboka</h3><p>Leads the work of building and improving businesses: the planning, the brand, the product and how it all runs.</p></div></article>
     </div>
   </div>
 </section>
@@ -959,7 +958,7 @@ a{color:inherit;text-decoration:none}
 
 
 <div class="endscene">
-  <div class="meet" aria-hidden="true"><div class="meet-layer"><img src="/assets/img/about-09-947af2ddac.png?v=b4b638cd" alt=""></div></div>
+  <div class="meet" aria-hidden="true"><div class="meet-layer"><img data-lq src="/assets/img/about-09-947af2ddac.png?v=b4b638cd" alt="" style="background:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBfnA9LH2WIuq/8/3ZOmAAD+8EHtoFLqYhPXNnf6kMWXFYUBwtbMR3kDtu3kdiiHx7ZSK2IDlAbZhw0DonD2+1+3TzvbNBSjewOKDc3NhZPtZs3meJ7Pn0K9k64R7WnJhxOJClKC6XvNjhGDvQwtdY/ugSFxuoaAAA==) center/cover no-repeat"></div></div>
 <footer class="sfoot2 wrap" id="footer">
   <div class="sf2">
     <div class="sf2-top">
