@@ -15,7 +15,17 @@
   "redirects": [
     {
       "source": "/case-quickfleet",
-      "destination": "/work/quickfleet",
+      "destination": "/work/relay",
+      "permanent": true
+    },
+    {
+      "source": "/work/quickfleet",
+      "destination": "/work/relay",
+      "permanent": true
+    },
+    {
+      "source": "/case-relay",
+      "destination": "/work/relay",
       "permanent": true
     },
     {
@@ -56,8 +66,8 @@
   ],
   "rewrites": [
     {
-      "source": "/work/quickfleet",
-      "destination": "/case-quickfleet"
+      "source": "/work/relay",
+      "destination": "/case-relay"
     },
     {
       "source": "/work/pantech",
