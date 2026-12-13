@@ -1327,7 +1327,6 @@ img.top{object-position:50% 0}
 .sp-hero picture{display:contents}.sp-hero img{width:100%;height:100%;object-fit:cover;display:block}
 .sp-f{aspect-ratio:var(--r)!important;background:var(--sc);border-radius:8px;overflow:hidden}
 .sp-f picture{display:contents}.sp-f img{width:100%;height:100%;object-fit:cover;display:block}
-.sp-lf{aspect-ratio:16/10!important}.sp-lf .sp-wl{height:100%}
 
 /* phone frame, shared */
 .sp-ph{position:relative;border-radius:clamp(20px,2.6vw,38px);border:clamp(5px,.55vw,8px) solid var(--si);background:var(--si);overflow:hidden;box-shadow:0 40px 70px -40px rgba(23,17,13,.6),0 0 0 1px rgba(23,17,13,.2)}
@@ -1354,9 +1353,6 @@ img.top{object-position:50% 0}
 .sp-prog{position:absolute;left:50%;bottom:clamp(16px,3vh,30px);width:120px;height:2px;margin-left:-60px;background:rgba(23,17,13,.14);border-radius:2px;overflow:hidden}
 .sp-prog span{position:absolute;inset:0;background:var(--si);transform-origin:0 50%;transform:scaleX(0)}
 
-/* phone row */
-.sp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,48px);background:var(--st);border-radius:8px;padding:clamp(34px,6vw,96px) clamp(30px,9vw,150px)}
-
 /* web beside phone */
 .sp-duo{display:grid;grid-template-columns:3.46fr 1fr;gap:var(--gap);align-items:stretch;position:relative}
 .sp-duo.flip{grid-template-columns:1fr 3.46fr}
@@ -1369,69 +1365,59 @@ img.top{object-position:50% 0}
 .sp-duo{background:var(--ss);border-radius:8px;padding:clamp(18px,2.4vw,36px)}
 .sp-cap{grid-column:1/-1;margin:0;font:14px/1.5 var(--ui);color:var(--ink-2)}
 
-/* 05 colour and type sheet */
-.sp-sheet{background:var(--sc);border-radius:8px;padding:clamp(22px,3.4vw,56px);display:grid;gap:clamp(28px,4vw,56px)}
-.sp-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1vw,14px)}
-.sp-chip{aspect-ratio:3/4.2;border-radius:6px;padding:clamp(12px,1.3vw,20px);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-family:SpHank,var(--ui)}
-.sp-chip span{font-size:12px;opacity:.72;margin-bottom:auto}
-.sp-chip b{font-family:SpNews,Georgia,serif;font-weight:300;font-size:clamp(22px,2.4vw,38px);letter-spacing:-.02em;line-height:1}
-.sp-chip code{font-family:SpHank,var(--ui);font-size:12px;letter-spacing:.08em;opacity:.78}
-.sp-chip.pk{color:var(--sc)}.sp-chip.pi{color:var(--si);box-shadow:inset 0 0 0 1px rgba(23,17,13,.1)}
-.sp-spec{display:grid;grid-template-columns:4fr 8fr;gap:clamp(20px,3vw,48px);border-top:1px solid rgba(23,17,13,.14);padding-top:clamp(20px,2.6vw,36px);color:var(--si)}
-.sp-k{display:block;font-family:SpHank,var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sr)}
-.sp-aa{font-family:SpNews,Georgia,serif;font-weight:300;font-size:clamp(120px,17vw,260px);line-height:.9;letter-spacing:-.05em;margin:.12em 0 0}
-.sp-big{font-family:SpNews,Georgia,serif;font-weight:300;font-size:clamp(38px,5vw,82px);line-height:1.02;letter-spacing:-.03em;margin:0 0 clamp(22px,3vw,40px)}
-.sp-body{font-family:SpHank,var(--ui);font-size:clamp(16px,1.3vw,19px);line-height:1.55;max-width:34em;margin:10px 0 24px;color:rgba(23,17,13,.8)}
+.sp-duo.teal{background:var(--st)}.sp-duo.ink{background:var(--si)}
+.sp-duo.teal .sp-ph,.sp-duo.ink .sp-ph{border-color:#0c0907;box-shadow:0 40px 70px -40px rgba(0,0,0,.8),0 0 0 1px rgba(242,240,235,.14)}
+
+/* colour: the site's arch as the swatch */
+.sp-arches{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,32px);background:var(--sc);border-radius:8px;padding:clamp(22px,4.5vw,72px) clamp(18px,5vw,80px) clamp(22px,3.4vw,52px)}
+.sp-arch{display:flex;flex-direction:column;color:var(--si);font-family:SpHank,var(--ui);min-width:0}
+.sp-arch i{display:block;aspect-ratio:3/4.4;border-radius:999px 999px 4px 4px;margin-bottom:clamp(12px,1.6vw,22px);box-shadow:inset 0 0 0 1px rgba(23,17,13,.08)}
+.sp-arch b{font-family:SpNews,Georgia,serif;font-weight:300;font-size:clamp(19px,2.3vw,36px);letter-spacing:-.02em;line-height:1.05}
+.sp-arch code{font-family:SpHank,var(--ui);font-size:clamp(10px,.9vw,13px);letter-spacing:.08em;opacity:.7;margin-top:6px}
+.sp-arch span{font-size:13px;opacity:.6;margin-top:2px}
+/* type: one panel per face */
+.sp-ty{border-radius:8px;padding:clamp(24px,3.2vw,52px);display:flex;flex-direction:column;min-height:clamp(380px,36vw,560px);position:relative;overflow:hidden}
+.sp-ty.tya{background:var(--st);color:var(--sc)}.sp-ty.tyb{background:var(--ss);color:var(--si)}
+.sp-k{display:block;font-family:SpHank,var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.sp-ty.tya .sp-k{color:#E9A07C;opacity:1}.sp-ty.tyb .sp-k{color:var(--sr);opacity:1}
+.sp-aa{font-size:clamp(110px,13vw,210px);line-height:.95;letter-spacing:-.05em;margin:.08em 0 auto}
+.tya .sp-aa{font-family:SpNews,Georgia,serif;font-weight:300}.tyb .sp-aa{font-family:SpHank,var(--ui);letter-spacing:-.06em}
+.sp-big{font-family:SpNews,Georgia,serif;font-weight:300;font-size:clamp(32px,3.6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:28px 0 0}
+.sp-body{font-family:SpHank,var(--ui);font-size:clamp(16px,1.35vw,20px);line-height:1.5;max-width:30em;margin:28px 0 20px}
+.sp-fn{font-family:SpHank,var(--ui);font-size:13px;opacity:.65;margin:22px 0 0;padding-top:14px;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
 .sp-ui{display:flex;flex-wrap:wrap;gap:10px}
 .sp-ui span{font-family:SpHank,var(--ui);font-size:14px;padding:12px 20px;border-radius:99px;line-height:1}
-.sp-ui .b1{background:var(--sr);color:#fff}.sp-ui .b2{background:var(--st);color:var(--sc)}.sp-ui .b3{box-shadow:inset 0 0 0 1px rgba(23,17,13,.28)}
+.sp-ui .b1{background:var(--sr);color:#fff}.sp-ui .b2{background:var(--st);color:var(--sc)}.sp-ui .b3{box-shadow:inset 0 0 0 1px rgba(23,17,13,.32)}
 
-/* 06 ads as social posts */
-.sp-ads{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px);background:var(--ss);border-radius:8px;padding:clamp(34px,5vw,84px) clamp(24px,6vw,100px)}
-.sp-post{margin:0}
-.sp-post .sp-ph{border-width:clamp(5px,.5vw,7px);border-color:var(--si)}
-.pp{background:#fff;color:#17110D;font-family:var(--ui);padding-bottom:14px}
-.pp-top{display:flex;align-items:center;gap:8px;padding:12px 12px 10px;font-size:12px}
-.pp-top i{width:26px;height:26px;border-radius:50%;background:var(--st);color:var(--sc);display:grid;place-items:center;font:300 14px/1 SpNews,Georgia,serif;font-style:normal}
-.pp-top b{font-weight:600}.pp-top em{font-style:normal;opacity:.5;margin-left:auto}
-.pp>img{display:block;width:100%;height:auto;aspect-ratio:4/5}
-.pp-ic{display:flex;gap:14px;padding:11px 12px 6px}
-.pp-ic svg{width:20px;height:20px;fill:none;stroke:#17110D;stroke-width:1.6;stroke-linejoin:round}
-.pp-ic svg:last-child{margin-left:auto}
-.pp-cap{margin:0;padding:0 12px;font-size:12.5px;line-height:1.45;color:rgba(23,17,13,.82)}
-.pp-cap b{font-weight:600;color:#17110D}
+/* December ads: the artwork, large */
+.sp-ads{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.sp-ad{margin:0;border-radius:8px;overflow:hidden;background:var(--ss);aspect-ratio:4/5}
+.sp-ad img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* end panel */
 .sp .s-end{background:var(--st)!important;color:var(--sc)}
 .sp .s-end h2{color:var(--sc)}
 .sp .s-end p{color:rgba(242,240,235,.78)!important}
 
-@media (max-width:1100px){.sp-ads{padding:32px 24px;gap:18px}}
 @media (max-width:760px){
   .sp-hero{aspect-ratio:var(--rm)}
   .sp-m{aspect-ratio:var(--rm)!important}
-  .sp-lf{aspect-ratio:1/1!important}
   .sp-scroll{height:360vh}
   .sp-stage{width:calc(100vw - 2*var(--gutter));height:min(74svh,640px);margin:0}
   .sp-br{inset:0 18% 34% 0}
   .sp-bar{height:28px;padding:0 10px;gap:5px}.sp-bar i{width:7px;height:7px}.sp-bar span{font-size:10px;padding:4px 10px;transform:none}
   .sp-sph{right:0;bottom:0;width:min(54vw,250px)}
-  .sp-row{grid-template-columns:repeat(3,64vw);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--gutter);margin:0 calc(-1*var(--gutter));border-radius:0;gap:14px;scrollbar-width:none}
-  .sp-row::-webkit-scrollbar,.sp-ads::-webkit-scrollbar{display:none}
-  .sp-row>*{scroll-snap-align:center}
-  .sp-duo,.sp-duo.flip{grid-template-columns:1fr;padding:22px 18px;gap:18px}
-  .sp-duo>.sp-ph{order:-1;width:62%;justify-self:center}
-  .sp-duo.flip>.sp-ph{order:-1}
+  .sp-duo,.sp-duo.flip{grid-template-columns:1fr;padding:26px 18px 18px;gap:20px}
+  .sp-duo>.sp-ph,.sp-duo.flip>.sp-ph{order:-1;width:68%;justify-self:center}
   .sp-duo .sp-wl,.sp-duo .sp-wi{height:auto}
   .sp-wi img{height:auto}
-  .sp-chips{grid-template-columns:repeat(5,1fr);gap:6px}
-  .sp-chip{aspect-ratio:auto;height:150px;padding:10px 8px}
-  .sp-chip span{display:none}
-  .sp-chip b{font-size:17px}.sp-chip code{font-size:9px;letter-spacing:.02em}
-  .sp-spec{grid-template-columns:1fr}
-  .sp-aa{font-size:120px}
-  .sp-ads{grid-template-columns:repeat(3,76vw);overflow-x:auto;scroll-snap-type:x mandatory;padding:28px var(--gutter);margin:0 calc(-1*var(--gutter));border-radius:0;gap:16px;scrollbar-width:none}
-  .sp-post{scroll-snap-align:center}
+  .sp-arches{gap:8px;padding:22px 14px 20px}
+  .sp-arch b{font-size:16px}.sp-arch code{font-size:8.5px;letter-spacing:.02em}.sp-arch span{display:none}
+  .sp-ty{min-height:0}
+  .sp-aa{font-size:120px;margin-bottom:10px}
+  .sp-ads{grid-template-columns:repeat(3,80vw);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);margin:0 calc(-1*var(--gutter));gap:12px;scrollbar-width:none}
+  .sp-ads::-webkit-scrollbar{display:none}
+  .sp-ad{scroll-snap-align:center}
 }
 </style>
 </head>
@@ -1551,41 +1537,32 @@ body{background:var(--ink)}
     </div>
   </section>
 
-  <section class="v-sec wrap" id="mobile"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>03</b>On the phone</span><h2>Made for the phone in your hand.</h2></div><div class="v2-r"><p>Most guests book from a phone, so the phone got its own layouts. WhatsApp and the waitlist stay a thumb away on every screen.</p></div></header>
-    <div class="v-grid">
-      <figure class="v-p sp-f v-full sp-m" style="--r:2400/1600;--rm:1168/1393" data-reveal><picture><source media="(max-width:760px)" srcset="/assets/img/cs-sp-trio-m.webp?v=8aef0f52" width="1168" height="1393"><img data-lq src="/assets/img/cs-sp-trio.webp?v=aba36f4f" srcset="/assets/img/cs-sp-trio-1200.webp?v=6faced55 1200w, /assets/img/cs-sp-trio.webp?v=aba36f4f 2400w" sizes="(max-width:900px) 100vw, 96vw" width="2400" height="1600" alt="Three phones: the residences, the home page and the WhatsApp booking steps" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAATqtHuoDZOVipkAAA/tXdSm3BU89ve+fpRGwP7byOThSL2Qf+iGZDcI7LIrpI6jshrnzu2hFhzxUKs147aHeNN5vJ4kE0TahhtbJmPLMvudNu2dj8dAMKZwG/tpyLmFvcGEmfX8JeJ1mJabPcAsBqpJR2QAbPqrzivZMgl+ACMzL3Mkf1GrX7yAAA) center/cover no-repeat"></picture></figure>
-      <div class="v-full sp-row" data-reveal><div class="sp-ph"><div class="lv" style="--bg:#17110D;--r:390/844;--rm:390/844" role="img" aria-label="The home page on a phone, its photographs changing one after another"><img data-lq class="lv-po" src="/assets/img/cs-sp-p-hero-poster.webp?v=29df60e8" alt="" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADwBgCdASoYADQAPu1mrVGppSQiqBgMATAdiWUAuwA2bFUwBjujOQTpYW9iak0AwOB1YiWJBSb0UFC3uJ5aC/wAAP2YliyKH3egswOTaTDCmwsGeckTSRM4nq2ukTDApw4oBvbjUocF59xgcXPbjV2FIIshAuxuZU690AzD4orRcuYrjEv+jmpFmXozUuCOuMqgGXiiC8ACth0BbdMwB5uJRkIuefDC5jszX5HFCKzFtUTwxhmoNF6DmVfCVcAP1ZFpRoVlsgSlspEQ6tqr8tO9MnCzl/aRu+zcE7wWEYSiRtRGj/6v33zp+AA=) center/cover no-repeat"><video muted loop playsinline preload="none" data-src="/assets/video/cs-sp-p-hero.mp4?v=39451398" data-src-m="/assets/video/cs-sp-p-hero.mp4?v=39451398"></video></div></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph7.webp?v=59167e9d" width="640" height="1385" alt="Your home is ready when you land: a plane wing at sunset, with a WhatsApp button" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAACQBwCdASoYADQAPuloqU2pJqQiMBgMASAdCWUAxvQ0g06lRVhvkBr/hc2feOriYZT6oNS5OhftWrcb3QhlV9HX357dIAAA/sNXSUvOPWJTmjX5/uw2VpNQoafkxv379tpMdfxyNcP8vkrJjlNOkcfX/O6j/OwFTN5vyCuVFTtKMiA4BpBvk5zAZJD3OHBfC3XhjTP8db6QWTP9WBrgMBG0LGQg7zOtlOu2CYa1bsKced2Pib9rnqYHTnNVPx2PSWP3zht6pvtbLseKUhLLyecGymC5Tj9RCgL4V+kUCPvMBhS+ZdJql4AA) center/cover no-repeat"></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph8.webp?v=9fd5ae78" width="640" height="1385" alt="Be first through the door: the waitlist above a long arched corridor" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABQBgCdASoYADQAPuleq02pJSQiM/ZqqSAdCUAXyQeOnuzIzATp86Kk9dfHJZB3XcFGFnsBIQe0kKhPAAD+9XwiqQjKT2Fhy+4kkMJoo+xpJPIgx34sIoBlmXic1ZI9bYfdemhxt5+Dwy/+DPzEkI6RPSVTdPfdCfQzcFCu7/34edV0CLpSzbOXHzh5oyc+1mAfavgZnYhuelr0LhiZoeUFGfOnF115RMFm9EVJ4n3rTqohyCNVpnY6YbP3Y14iyxlbm3LOGMSIHhJTrYWNsYwc/4pMLSk5xqAAAA==) center/cover no-repeat"></div></div>
-    </div>
-  </div></section>
-
   <section class="v-sec wrap" id="highlights"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>04</b>Highlights</span><h2>Homes that open like a window.</h2></div><div class="v2-r"><p>Scroll, and a home framed in an arch opens into the full room. Further down, the cities open up around it.</p></div></header>
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>03</b>Highlights</span><h2>The same warmth, on every screen.</h2></div><div class="v2-r"><p>A few of our favourite screens, on the laptop and on the phone.</p></div></header>
     <div class="v-grid">
-      <div class="v-full sp-duo" data-reveal><div class="lv sp-wl" style="--bg:#17110D;--r:16/10;--rm:16/10" role="img" aria-label="Designed with intention: a home framed in an arch opens into the full room on scroll"><img data-lq class="lv-po" src="/assets/img/cs-sp-l-intent-poster.webp?v=dd1a7f1a" alt="" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZQC7ACHT7FIlAaiP7l8wAPfelDp4rqyGdhbeyIw+Ts31Mx/BW0VvvkiSuLQCvdld+wrO5ID3CU62b1YhmrjjDaI/NZGTCXrbeu8c9zzT4GexHWyJ8rAilhcOCn+N8oAAAA==) center/cover no-repeat"><video muted loop playsinline preload="none" data-src="/assets/video/cs-sp-l-intent.mp4?v=1af186f4" data-src-m="/assets/video/cs-sp-l-intent.mp4?v=1af186f4"></video></div><div class="sp-ph"><div class="lv" style="--bg:#17110D;--r:390/844;--rm:390/844" role="img" aria-label="The same arch opening on a phone"><img data-lq class="lv-po" src="/assets/img/cs-sp-p-intent-poster.webp?v=ee1d815f" alt="" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRiwBAABXRUJQVlA4ICABAAAwBwCdASoYADQAPu1wr1KppiQiqBgJWTAdiWUAxvRme/3328danlothUXlJF/7SIGiY0N6sFiSb5zXXgQEIGNUAIAA/vYY+gRQE98Gt76und0lR/K8dG5bRJoPciWDPBper1AYV1zu8qtIePAZy8eyZBqlZdtbruZD52DEh9YPi7LrdgzGgUXHCz+Ibbn6QXe+oJ0DAI5zOPo0IA3XERuwMwdwa2+czFxjtHK2ABUCW47gYZdJZy7J/cry6X8FBcU0YorcLxRBdgEas/voj8FMJFcA9Cu/nFXXOMIxJ96GXmthjxP642ra2lAsTUJL4gxODJJoyooKbnyDIgD63UBw6wi6k4K48ngH90g5pn3FLg+C3rnL9Et1zmLE7iVaeAA=) center/cover no-repeat"><video muted loop playsinline preload="none" data-src="/assets/video/cs-sp-p-intent.mp4?v=96669568" data-src-m="/assets/video/cs-sp-p-intent.mp4?v=96669568"></video></div></div></div>
-      <div class="v-full sp-duo flip" data-reveal><div class="lv sp-wl" style="--bg:#F2F0EB;--r:16/10;--rm:16/10" role="img" aria-label="A world to experience: photographs of people and places moving around the headline on scroll"><img data-lq class="lv-po" src="/assets/img/cs-sp-l-life-poster.webp?v=4a18d7d3" alt="" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZQC7B2pTZnoc9Z6RaEdNLF5BTSFUsAD+6ydel9s6NnOce1wEug0x75bMxMTVV4lqGlJmKoH84McAfMsHqz9ot0+LtEJEBT/j5yjGu1XBvmL0ItuoQF/Mv/mSP0blQT/xod4vfa/tVT/+acT9aLm+vD3bWZ3LiZP8+02gjrJp1CGq3WhcHe+Nc6lw9j/5BZtpT7Aml00yv4PWpoAAAA==) center/cover no-repeat"><video muted loop playsinline preload="none" data-src="/assets/video/cs-sp-l-life.mp4?v=6795c923" data-src-m="/assets/video/cs-sp-l-life.mp4?v=6795c923"></video></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph6.webp?v=77c71877" width="640" height="1385" alt="A world to experience on a phone, with a portrait in an arch" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAADwBgCdASoYADQAPuVepU2pJSOiM/maqSAciWMAzf8v63oAhU+KGuVPYIzMwgF1Rs1c2EvNovIV+/V2yzJVprLAAP700biHjb4UdAag+fV2S9ooAqwBO8GojbOd5JFov61H4uuwCBZjYUtxHS8xvfhn4nG/gQF0F8deb32KCfnuwHa3Sd1EnoV3o1v3jkujHvgt+VH3LM6OKTa3TrpSridS8D7wze0V4aBCmH67HzM9yYr1G3T4fPNeAAoPjYACZb7ZyU83LsGOfmd9oTP8qessw99LLfzurQYOzmccTS3R2OleK6AAAA==) center/cover no-repeat"></div></div>
+      <div class="v-full sp-duo" data-reveal><div class="lv sp-wl" style="--bg:#F2F0EB;--r:16/10;--rm:16/10" role="img" aria-label="A world to experience: photographs of people and places around the headline"><img data-lq class="lv-po" src="/assets/img/cs-sp-l-life-poster.webp?v=4a18d7d3" alt="" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZQC7B2pTZnoc9Z6RaEdNLF5BTSFUsAD+6ydel9s6NnOce1wEug0x75bMxMTVV4lqGlJmKoH84McAfMsHqz9ot0+LtEJEBT/j5yjGu1XBvmL0ItuoQF/Mv/mSP0blQT/xod4vfa/tVT/+acT9aLm+vD3bWZ3LiZP8+02gjrJp1CGq3WhcHe+Nc6lw9j/5BZtpT7Aml00yv4PWpoAAAA==) center/cover no-repeat"><video muted loop playsinline preload="none" data-src="/assets/video/cs-sp-l-life.mp4?v=6795c923" data-src-m="/assets/video/cs-sp-l-life.mp4?v=6795c923"></video></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph11.webp?v=f6546ced" width="640" height="1385" alt="A new way to stay: the About page on a phone, a guest looking out over the water" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAACQBgCdASoYADQAPu1mrE4ppaSiKA1RMB2JZQDE2A9owIUdRr2RA+5jXJnHsD7Pp1GxowseY+Dg996Nu3bgAP40aoBNhuycZgMYtOGiybDy818LpKGqnd4SUwhOiI5Sl01smhPszyp5RbrNeFgxOANFh1pEINlqDInv5Puia+iDJanK8G1JnWnffOyPMesKBMDFZIlU1toWDxSScIk8/juzetNVW25p+x7lWNkPCvMPz2XPvs6a14TOU94EHEW+edCw1vhikPQ6Hr3bVs74Uizl0qz6uYxkoDboHn00zZg/6YvpdB5AZngpapJ/0dm9dRp1nxgYOpNRXx1utYdw+57AY9L6bAwJ/jT5MAAA) center/cover no-repeat"></div></div>
+      <div class="v-full sp-duo flip teal" data-reveal><div class="sp-wi"><img data-lq src="/assets/img/cs-sp-s-about.webp?v=ede0b083" srcset="/assets/img/cs-sp-s-about-1200.webp?v=84784006 1200w, /assets/img/cs-sp-s-about.webp?v=ede0b083 2400w" sizes="(max-width:760px) 100vw, 72vw" width="2400" height="1500" alt="About Spaces: a new way to stay, above a row of homes framed in arches" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JQBdgMYJbqm2Q2/LVFrPiGHQAAP7tSMyLoNp3OMUY2k1pN+Vafgid4miYnAuxW1LIJKaqnwx7J35mPuf+N8pSqohCgrvISCXF0s1t3sCdhhQEQzoYRUT6ll1Q9Df+Vkd8fhhEFoBl7pin3F5/wfVj45AD7yOOv5LFzaPbu9/yTCZn0Vf3t7vza7WaflxD6vnVLgAA) center/cover no-repeat"></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph12.webp?v=b2d2618f" width="640" height="1385" alt="Lagos on the Experiences page on a phone, the bridge lit at night" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAADQBgCdASoYADQAPu1mr1IppSQiqBgKqTAdiWMAzrMwjUQGcxvHIkhNvDie1eJrmaegtrIHBEZC0wUh289T1AAA/vgb1WuzD2Bo9WKQMhgAJ0q/4F95cqFC8/n0YVR8NDLGZM7UBZQPvnhLgagrd5pj4jUr84SM9Ha90vIp6sYTZeBPhEHrxDLD/X8NL+Vd2opzfd+/PMf2TlXIK0sqS5Peed5pckslTilDtUVWgBGTy4XwfMPdS+VWbujnChbyOFKmP3J+Idb0EDPfcfTws+IEanGWWIJU2Ki9m8z2ME16A1n2Bo7vmH9Bv730gml+SNjd+CoXPaA7U7WNjjIr/H4vtIGU4F2c14cJdRk/iZ9TKcAA) center/cover no-repeat"></div></div>
+      <div class="v-full sp-duo ink" data-reveal><div class="sp-wi"><img data-lq src="/assets/img/cs-sp-s-stays.webp?v=2cf6ea16" srcset="/assets/img/cs-sp-s-stays-1200.webp?v=242caa0f 1200w, /assets/img/cs-sp-s-stays.webp?v=2cf6ea16 2400w" sizes="(max-width:760px) 100vw, 72vw" width="2400" height="1500" alt="Explore stays: available residences, with city and size filters above the homes" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAA8APu1mq04ppaQiMAgBMB2JZQDG9CHWihDajoobdAD+7Yx1C9WYYjIXYiiahu1iTf36yBmaYBxE9X3UCMfEw6z4a3+9xbSR7daDpmGBUotxxZOsY2t68T5yVFDe0uRnWm79gAA=) center/cover no-repeat"></div><div class="sp-ph"><img data-lq src="/assets/img/cs-sp-ph13.webp?v=404c4255" width="640" height="1385" alt="The best month to be in Lagos: the December banner on a phone" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAACQBgCdASoYADQAPu1yrlOppqOipApJMB2JYwDGBGX7WtEBzqWWhcFLOmsan6eoiNcCNyyLFcQrd+gKFyQAAP73Ff6MvtdX3zz/BNG2rz0LSPReFsoNeXYbM0wrHB2+jSMHzWAhtr2lCzrnn0ptRR9RkE0Y6pyS+F66Oo8Ko6LqiDa8uE49fry2R/cgaYTmsV6RiHqK6wuarvIyQ39YGTdKYMOi+JMQptS4JV0vE4LOd5QkKZN47dOB5tROttKDCmobIinNLWYiGTTg5w4n+SYCDKV0F7qAysk+Au7hom+HrNS9jlLTzmcFnFbgy3ljZSo8v2YEXk1rKRYJmqGMyGscL6qO3k1Yc1sNI6xNV7NBH2AA) center/cover no-repeat"></div></div>
     </div>
   </div></section>
 
   <section class="v-sec wrap" id="system"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>05</b>Colour and type</span><h2>Warm, quiet, unmistakably Spaces.</h2></div><div class="v2-r"><p>Colours taken from the homes, a light serif for the stories and a clean sans for the details.</p></div></header>
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>04</b>Colour and type</span><h2>Colours taken from the homes.</h2></div><div class="v2-r"><p>Five colours, shown in the arch the site uses everywhere, with a light serif for the stories and a clean sans for the details.</p></div></header>
     <div class="v-grid">
-      <div class="v-full sp-sheet" data-reveal>
-        <div class="sp-chips"><div class="sp-chip pk" style="background:#18454B"><span>Grounds and buttons</span><b>Teal</b><code>#18454B</code></div><div class="sp-chip pk" style="background:#B55A30"><span>The accent</span><b>Rust</b><code>#B55A30</code></div><div class="sp-chip pi" style="background:#D9D3C8"><span>Quiet surfaces</span><b>Stone</b><code>#D9D3C8</code></div><div class="sp-chip pi" style="background:#F2F0EB"><span>The page</span><b>Chalk</b><code>#F2F0EB</code></div><div class="sp-chip pk" style="background:#17110D"><span>Type and night</span><b>Ink</b><code>#17110D</code></div></div>
-        <div class="sp-spec">
-          <div class="sp-specl"><span class="sp-k">Display · Newsreader Light</span><p class="sp-aa">Aa</p></div>
-          <div class="sp-specr"><p class="sp-big">Feel at home,<br>wherever you land.</p>
-            <span class="sp-k">Text · Hanken Grotesk</span><p class="sp-body">Designed homes and real hospitality, in the cities you love. Every stay is arranged personally on WhatsApp.</p>
-            <div class="sp-ui"><span class="b1">Book on WhatsApp</span><span class="b2">Join the waitlist</span><span class="b3">Ikoyi</span></div></div>
-        </div>
-      </div>
+      <div class="v-full sp-arches" data-reveal><div class="sp-arch"><i style="background:#18454B"></i><b>Teal</b><code>#18454B</code><span>Grounds and buttons</span></div><div class="sp-arch"><i style="background:#B55A30"></i><b>Rust</b><code>#B55A30</code><span>The accent</span></div><div class="sp-arch"><i style="background:#D9D3C8"></i><b>Stone</b><code>#D9D3C8</code><span>Quiet surfaces</span></div><div class="sp-arch"><i style="background:#F2F0EB"></i><b>Chalk</b><code>#F2F0EB</code><span>The page</span></div><div class="sp-arch"><i style="background:#17110D"></i><b>Ink</b><code>#17110D</code><span>Type and night</span></div></div>
+      <div class="sp-ty tya" data-reveal><span class="sp-k">Display</span><p class="sp-aa">Aa</p>
+        <p class="sp-big">Feel at home,<br>wherever you land.</p><p class="sp-fn">Newsreader Light</p></div>
+      <div class="sp-ty tyb" data-reveal><span class="sp-k">Text</span><p class="sp-aa">Aa</p>
+        <p class="sp-body">Designed homes and real hospitality, in the cities you love. Every stay is arranged personally on WhatsApp.</p>
+        <div class="sp-ui"><span class="b1">Book on WhatsApp</span><span class="b2">Join the waitlist</span><span class="b3">Ikoyi</span></div><p class="sp-fn">Hanken Grotesk</p></div>
     </div>
   </div></section>
 
   <section class="v-sec wrap" id="ads"><div class="in">
-    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>06</b>December ads</span><h2>One December a year.</h2></div><div class="v2-r"><p>Three posts for the December season: a calendar, three cities and a boarding pass, each ending in one line, book at spacesbylivinglagos.com.</p></div></header>
+    <header class="v-sh2" data-reveal><div class="v2-l"><span class="v2-k"><b>05</b>December ads</span><h2>One December a year.</h2></div><div class="v2-r"><p>Three ads for the December season: a calendar, three cities and a boarding pass. Each ends in one line, book at spacesbylivinglagos.com.</p></div></header>
     <div class="v-grid">
-      <div class="v-full sp-ads" data-reveal><figure class="sp-post"><div class="sp-ph white"><div class="pp"><div class="pp-top"><i>S</i><b>spacesbylivinglagos</b><em>Lagos</em></div><img data-lq src="/assets/img/cs-sp-ad1.webp?v=254c73bc" width="1080" height="1350" alt="You get one December a year. Spend it somewhere worth coming home to." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoYAB4APu1gp06ppSMiMBgMATAdiWIAsOxX72uTxcu4hpHrS+pwaLybYauAAP737z0Gd8VskBkL2sm+D9QG9tDI6J30b0YZfSuzUA08wcD24CJ0n/gNZuBS4Cp0hQbW5FHArAB5X/PcGAXHkfmBtr3CRUEF6uMiJf1QrRh8pOGBvr5kQr06p01jV0cqxZsHfwwyL+vrrnse4pTCXTtvCT6rOZYRMj3wy6U3V5DMudLHxmoB7YAAAA==) center/cover no-repeat"><div class="pp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.1-3.6A8 8 0 0 1 4 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21 21 4z"/></svg></div><p class="pp-cap"><b>spacesbylivinglagos</b> You get one December a year. Spend it somewhere worth coming home to.</p></div></div></figure><figure class="sp-post"><div class="sp-ph white"><div class="pp"><div class="pp-top"><i>S</i><b>spacesbylivinglagos</b><em>Lagos</em></div><img data-lq src="/assets/img/cs-sp-ad3.webp?v=16be60d5" width="1080" height="1350" alt="Home, in three cities. Wherever you land, feel at home." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAACwBgCdASoYAB4APu1irFAppSQisBgIATAdiWwAsR7iK4GMB2A1gXDlNVH/4u/HOi3QRnE+YqUaZmX4fKQIYAD7jkWvYZIWUsrmGZ07sk2YV1ltRZyISqVX5Is2z6MSAPcuva35g46ou3Bbkh0JR/OGasXv+6q3X/4oaxTOYsgC2GPul+rPsfMPH3AqzrxIcvsPYKav4XuHoU0J3++do3OOb8gl7hDzQ3mEGHOcBTJlp3t36FKMAGYmfskOUnvkDQaAUtzwbzP2K3DjbpwWoxYJiCUEUCrbicSncZ/m3VmwvPWzdUrbzohD6bzdc4vDZpMbtWIPW+qXYd+ZqLATzoKURUxM/t6kVDdexYE/gAA=) center/cover no-repeat"><div class="pp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.1-3.6A8 8 0 0 1 4 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21 21 4z"/></svg></div><p class="pp-cap"><b>spacesbylivinglagos</b> Home, in three cities. Wherever you land, feel at home.</p></div></div></figure><figure class="sp-post"><div class="sp-ph white"><div class="pp"><div class="pp-top"><i>S</i><b>spacesbylivinglagos</b><em>Lagos</em></div><img data-lq src="/assets/img/cs-sp-ad4.webp?v=c3db319f" width="1080" height="1350" alt="Your flight’s booked. Is your home? This December, land somewhere that feels like yours." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBACdASoYAB4APuleqE2pJSOiN/VYASAdCWQAnQBFSM9WLo6HmegwAuRrD+HfXuAA/uXwk3z22MASJSpgR/vBSh6a/wivAG6lf2OfgNmfPxJeDQJ++53AY/ZbRBCWl94tH+GLrbu19dCww12IDCfaRODX88Tadn6Awy56CMjmZBwMu/lOR370OOG+XOLNRu0m/YGLxjl5SKVNr+yqCVTQFX2CUnUnOwx9ekJg2NPNEM/+Zx8wdyoXaGK4CL5RbLSVZIuAAAA=) center/cover no-repeat"><div class="pp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.1-3.6A8 8 0 0 1 4 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21 21 4z"/></svg></div><p class="pp-cap"><b>spacesbylivinglagos</b> Your flight’s booked. Is your home? This December, land somewhere that feels like yours.</p></div></div></figure></div>
+      <div class="v-full sp-ads" data-reveal><figure class="sp-ad"><img data-lq src="/assets/img/cs-sp-ad1.webp?v=254c73bc" width="1080" height="1350" alt="You get one December a year. Spend it somewhere worth coming home to. A December calendar with a living room." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoYAB4APu1gp06ppSMiMBgMATAdiWIAsOxX72uTxcu4hpHrS+pwaLybYauAAP737z0Gd8VskBkL2sm+D9QG9tDI6J30b0YZfSuzUA08wcD24CJ0n/gNZuBS4Cp0hQbW5FHArAB5X/PcGAXHkfmBtr3CRUEF6uMiJf1QrRh8pOGBvr5kQr06p01jV0cqxZsHfwwyL+vrrnse4pTCXTtvCT6rOZYRMj3wy6U3V5DMudLHxmoB7YAAAA==) center/cover no-repeat"></figure><figure class="sp-ad"><img data-lq src="/assets/img/cs-sp-ad3.webp?v=16be60d5" width="1080" height="1350" alt="Home, in three cities. Polaroids of Lagos, Abuja and London on rust." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAACwBgCdASoYAB4APu1irFAppSQisBgIATAdiWwAsR7iK4GMB2A1gXDlNVH/4u/HOi3QRnE+YqUaZmX4fKQIYAD7jkWvYZIWUsrmGZ07sk2YV1ltRZyISqVX5Is2z6MSAPcuva35g46ou3Bbkh0JR/OGasXv+6q3X/4oaxTOYsgC2GPul+rPsfMPH3AqzrxIcvsPYKav4XuHoU0J3++do3OOb8gl7hDzQ3mEGHOcBTJlp3t36FKMAGYmfskOUnvkDQaAUtzwbzP2K3DjbpwWoxYJiCUEUCrbicSncZ/m3VmwvPWzdUrbzohD6bzdc4vDZpMbtWIPW+qXYd+ZqLATzoKURUxM/t6kVDdexYE/gAA=) center/cover no-repeat"></figure><figure class="sp-ad"><img data-lq src="/assets/img/cs-sp-ad4.webp?v=c3db319f" width="1080" height="1350" alt="Your flight’s booked. Is your home? Two boarding passes from London to Lagos on teal." loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBACdASoYAB4APuleqE2pJSOiN/VYASAdCWQAnQBFSM9WLo6HmegwAuRrD+HfXuAA/uXwk3z22MASJSpgR/vBSh6a/wivAG6lf2OfgNmfPxJeDQJ++53AY/ZbRBCWl94tH+GLrbu19dCww12IDCfaRODX88Tadn6Awy56CMjmZBwMu/lOR370OOG+XOLNRu0m/YGLxjl5SKVNr+yqCVTQFX2CUnUnOwx9ekJg2NPNEM/+Zx8wdyoXaGK4CL5RbLSVZIuAAAA=) center/cover no-repeat"></figure></div>
+      <figure class="v-p sp-f v-full sp-m" style="--r:2400/1350;--rm:1200/1500" data-reveal><picture><source media="(max-width:760px)" srcset="/assets/img/cs-sp-admk-m.webp?v=e82c2944" width="1200" height="1500"><img data-lq src="/assets/img/cs-sp-admk.webp?v=aa11605c" srcset="/assets/img/cs-sp-admk-1200.webp?v=66b4951e 1200w, /assets/img/cs-sp-admk.webp?v=aa11605c 2400w" sizes="(max-width:900px) 100vw, 96vw" width="2400" height="1350" alt="The boarding pass ad as a story on a phone" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZwC7ACFRDBrdUh7et0dBqQAA/u/QWfLmieqDFgILQ/Aa9asFgjrZZMpmzZYkVorKhFS/Q/ET/h3Si/fheUjrFo2axG++9Ne0c/Vxs67coXVGn3TvscAA) center/cover no-repeat"></picture></figure>
     </div>
     <div class="s-end" data-reveal>
       <h2>Homes worth landing in.</h2>
