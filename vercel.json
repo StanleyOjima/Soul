@@ -62,6 +62,16 @@
       "source": "/case-spaces",
       "destination": "/work/spaces",
       "permanent": true
+    },
+    {
+      "source": "/case-vista-craft",
+      "destination": "/work/vista-craft",
+      "permanent": true
+    },
+    {
+      "source": "/case-xtra-power",
+      "destination": "/work/xtra-power",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -92,6 +102,14 @@
     {
       "source": "/work/spaces",
       "destination": "/case-spaces"
+    },
+    {
+      "source": "/work/vista-craft",
+      "destination": "/case-vista-craft"
+    },
+    {
+      "source": "/work/xtra-power",
+      "destination": "/case-xtra-power"
     }
   ]
 }
