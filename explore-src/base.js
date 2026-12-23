@@ -1,12 +1,12 @@
 export const R=document.documentElement,st=document.getElementById('studio'),hero=document.getElementById('top');
-export const I=n=>(window.__A||{})[n]||'/assets/img/'+n+'.webp?v=r15',cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*t*(t*(t*6-15)+10);
+export const I=n=>(window.__A||{})[n]||'/assets/img/'+n+'.webp?v=r16',cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*t*(t*(t*6-15)+10);
 const F=[['Strategy','We test the idea, find the customer and plan what to do first.'],['Branding','Logos, identity and graphics that work as one system.'],['Websites','Clear websites that bring the right people in, designed and built by us.'],['Products','Apps and tools built around how your business actually runs.']];
 /* screens of scroll: the statement, its move to the left, then each word holds and the right side changes */
 const S1=1.42,S2=2.05,HOLD=.34,TURN=.5,ST=HOLD+TURN;
 export function base(v,make,side){
  R.classList.add('xl','g3','v'+v);if(side)R.classList.add('sd');
  const pat=((document.querySelector('#services .g-ct')||{}).outerHTML||'').replace('class="g-ct"','class="g-pt"');
- st.innerHTML=`<div class="g-r">${pat}<canvas class="g-c"></canvas><div class="g-b"><span class="label">Why SOUL?</span><p>One team takes you from the first plan to the finished product.</p></div><h2 class="display">Good ideas need<br>more than ideas.</h2><span class="label g-k">Why SOUL?</span>
+ st.classList.add('hid');st.innerHTML=`<div class="g-r">${pat}<canvas class="g-c"></canvas><div class="g-b"><span class="label">Why SOUL?</span><p>One team takes you from the first plan to the finished product.</p></div><h2 class="display">Good ideas need<br>more than ideas.</h2><span class="label g-k">Why SOUL?</span>
  <ul class="g-l">${F.map(f=>`<li><button type="button"><b class="display"><i>${f[0]}</i></b><span><em>${f[1]}</em></span></button></li>`).join('')}</ul></div>`;
  const g=st.firstElementChild,cv=g.querySelector('canvas'),b=g.querySelector('.g-b'),h=g.querySelector('h2'),k0=g.querySelector('.g-k'),l=g.querySelector('.g-l'),L=[...l.children];
  const jump=y=>{const t=hero.offsetTop+y*innerHeight;window.__lenis?window.__lenis.scrollTo(t,{duration:1.4}):scrollTo({top:t,behavior:'smooth'})};
