@@ -66,3 +66,4 @@
 .o3 .nav .links a.lit{color:#B5EB5B!important}.o3 .nav .links a:not(.lit){color:inherit!important;opacity:.86}
 .o3 .links .sl{position:absolute;z-index:0;left:0;top:0;border-radius:7px;background:#0B0B0A;transition:transform .5s var(--ease),width .5s var(--ease)}.links .sl{display:none}.o3 .links .sl{display:block}
 .mx button[hidden]{display:none}
+.mx{display:none!important}

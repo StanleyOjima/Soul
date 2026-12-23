@@ -11,7 +11,7 @@ A='/home/claude/soul/assets/img/'
 P=[pv(A+'home-8826fd3b73-1440.webp'),pv(A+'set-1.webp',(.5,.05,1,.95)),pv(A+'home-9c88613798.webp'),pv(A+'set-3.webp',(.5,.05,1,.95)),pv(A+'set-2.webp',(.5,.05,1,.95)),pv(A+'set-4.webp',(.5,.05,1,.95))]
 import json
 wall=pv(A+'set-1.webp',(.02,.0,.40,.99))
-h=re.sub(r'<link[^>]*nav\.css[^>]*>','',h); h=re.sub(r'<script>\(\(\)=>\{const nl=.*?</script>','',h,count=1,flags=re.S); assert 'const nl=document' not in h
+h=re.sub(r'<link[^>]*nav\.css[^>]*>','',h); h=re.sub(r'<script>\(\(\)=>\{if\(/(?:(?!</script>).)*?const nl=(?:(?!</script>).)*</script>','',h,count=1,flags=re.S); assert 'const nl=document' not in h
 h=h.replace('</head>','<style>:root{--wall:url('+wall+')}'+open('/home/claude/cs/menu/m.css').read()+'</style></head>',1).replace('</body>','<script>window.__P='+json.dumps(P)+'</script><script>'+open('/home/claude/cs/menu/m.js').read()+'</script></body>',1)
-h=re.sub(r'<title>.*?</title>','<title>SOUL homepage final review</title>',h,count=1)
-os.remove(src); f='/mnt/user-data/outputs/html/SOUL homepage final review.html'; open(f,'w').write(h); print(len(h)//1024,'KB')
+h=re.sub(r'<title>.*?</title>','<title>SOUL homepage final</title>',h,count=1)
+os.remove(src); f='/mnt/user-data/outputs/html/SOUL homepage final.html'; open(f,'w').write(h); print(len(h)//1024,'KB')
