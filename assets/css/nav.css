@@ -15,3 +15,5 @@ html.nav-dark .nav:not(.on-light):not(.on-green):not(.menu-open) .links .sl{back
 html.nav-dark .nav:not(.on-light):not(.on-green):not(.menu-open) .links a.lit{color:#0B0B0A!important;opacity:1}
 html .nav.menu-open{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media (prefers-reduced-motion:reduce){html .links .sl,html .mm-ln a{transition:none!important}}
+html .nav .btn{white-space:nowrap}
+@media (min-width:761px) and (max-width:960px){html .nav{gap:12px}html .nav .links{gap:0}html .nav .links a{padding:10px 10px 11px!important;font-size:14px}html .nav .right .btn{padding-left:14px;padding-right:14px}}

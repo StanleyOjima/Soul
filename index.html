@@ -2272,13 +2272,18 @@ a.dr{text-decoration:none}
 @media (max-width:760px) and (min-height:741px){.hero-d .head{padding-top:clamp(98px,13.8vh,130px)}}
 @media (max-width:760px) and (max-height:740px){.hero-d .head{padding-top:82px}}
 .hero-d .hd-sub{text-wrap:balance;color:rgba(246,244,238,.8)}
+/* phone on its side */
+.g-r.sh .g-l{bottom:22px;top:auto}.g-r.sh .g-l b{font-size:min(6.1vw,12.6vh)!important}.g-r.sh .g-l em{font-size:15px!important;max-width:34ch}.g-r.sh .g-l em::before{height:6px}.g-r.sh .g-l em::after{height:6px}.g-r.sh h2{font-size:min(6.4vw,15vh)}.g-r.sh .g-b .label{top:calc(var(--y) - var(--h) - 42px)}.g-r.sh .g-b p{font-size:16px}
+@media (min-width:761px) and (max-height:480px){.hero-d .head{padding-top:66px!important;padding-bottom:16px!important}.hero-d .hd-h{font-size:32px}.hero-d .hd-sub{margin-top:8px;font-size:14px;max-width:none;text-wrap:balance}.hero-d .hd-ctas{margin:12px 0 14px}.hero-d .hd-cta{min-height:38px;padding-top:0;padding-bottom:0}.hero-d .hd-map{min-height:0!important;height:96px;flex:0 0 96px}.hero-d .hd-map .hd-core{width:76px;height:76px}.hero-d .hd-chip,.hero-d .hd-lines{display:none}}
+/* small tablets get the full map too */
+@media (min-width:761px) and (max-width:900px) and (min-height:600px){.hero-d .hd-chip{display:inline-flex}.hero-d .hd-lines{display:block}.hero-d .hd-map{width:88vw}}
 @media (min-width:761px) and (max-height:760px){.g-r:not(.m) .g-l b{font-size:min(6.1vw,9.5vh)}.g-r:not(.m) .g-l em{font-size:17px}}
 .hero-d .ha-show-in,.ha-ready.hero-d .ha-show-in,.hero-d.ha-ready .ha-show-in{scale:none!important}
 .hero-d .ha-show-in{clip-path:inset(50% round 6px);transition:opacity .25s ease 1.6s,clip-path .7s cubic-bezier(.3,1,.4,1) 1.6s!important}
 .ha-ready.hero-d .ha-show-in,.hero-d.ha-ready .ha-show-in{clip-path:inset(0 round 6px)}
 .g-w{position:absolute;left:0;top:0;pointer-events:none;box-shadow:0 0 0 2px var(--ink)}.g-w i{position:absolute;width:9px;height:9px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.g-w i:nth-child(1){left:-5px;top:-5px}.g-w i:nth-child(2){right:-5px;top:-5px}.g-w i:nth-child(3){left:-5px;bottom:-5px}.g-w i:nth-child(4){right:-5px;bottom:-5px}
 </style>
-<link rel="stylesheet" href="/assets/css/nav.css?v=2">
+<link rel="stylesheet" href="/assets/css/nav.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2813,7 +2818,7 @@ a.dr{text-decoration:none}
 
 <div class="review" id="review"><button type="button" id="replay">↻ Replay intro</button><button type="button" id="hideBar" aria-label="Hide (press H to bring back)">×</button></div>
 
-<script src="/assets/js/explore.js?v=6e9cf4d5"></script>
+<script src="/assets/js/explore.js?v=749dcff8"></script>
 <script>
 (() => {
   const GREEN = '#B5EB5B';
