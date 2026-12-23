@@ -17,3 +17,15 @@ html .nav.menu-open{background:transparent!important;box-shadow:none!important;-
 @media (prefers-reduced-motion:reduce){html .links .sl,html .mm-ln a{transition:none!important}}
 html .nav .btn{white-space:nowrap}
 @media (min-width:761px) and (max-width:960px){html .nav{gap:12px}html .nav .links{gap:0}html .nav .links a{padding:10px 10px 11px!important;font-size:14px}html .nav .right .btn{padding-left:14px;padding-right:14px}}
+/* phones: the menu drops down as a panel under the bar */
+@media (max-width:900px){
+html .mmenu{inset:auto!important;top:74px!important;left:10px!important;right:10px!important;width:auto!important;height:auto!important;min-height:0!important;max-height:calc(100svh - 86px);overflow:auto!important;padding:14px 16px 16px!important;border-radius:12px;justify-content:flex-start!important;clip-path:inset(0 0 100% 0 round 12px)!important;transition:clip-path .5s var(--ease),visibility 0s .5s!important}
+html .mmenu.open{clip-path:inset(0 0 0 0 round 12px)!important;transition:clip-path .55s var(--ease)!important}
+html .mm-ln a{font-size:clamp(27px,8vw,34px)!important;line-height:1.2!important;padding:.1em .22em .2em!important;margin-left:-.02em!important;transition-delay:0s!important}
+html .mm-ln a[aria-current]{margin-left:0!important}
+html .mm-foot{margin:14px 0 0!important;padding:0!important;position:static!important;display:block!important;border:0!important}
+html .mm-foot .btn{display:flex!important;width:100%!important;justify-content:space-between;min-height:54px}
+.mm-dim{position:fixed;inset:0;z-index:29;background:rgba(11,11,10,.55);opacity:0;pointer-events:none;transition:opacity .35s ease}.mm-dim.on{opacity:1;pointer-events:auto}
+html .nav.menu-open{background:transparent!important;color:#F6F4EE!important}html .nav.menu-open .logo,html .nav.menu-open>a:first-child,html .nav.menu-open .logo *{color:#F6F4EE!important}html .nav.menu-open .menu{background:#F6F4EE!important;color:#0B0B0A!important;border-color:#F6F4EE!important;box-shadow:none!important}
+}
+@media (max-width:900px){html .nav.menu-open .logo{color:#F6F4EE!important}html .nav.menu-open .lk .lk-sym{fill:#B5EB5B!important}html .nav.menu-open .lk .lk-wrd{fill:#F6F4EE!important}}
