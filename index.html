@@ -2240,6 +2240,44 @@ a.dr{text-decoration:none}
 @media (max-width:900px){.work .p-meta dd.wip{justify-content:flex-end}.p-media .p-badge.wip{left:12px;top:12px}}
 @media (prefers-reduced-motion:reduce){.p-badge.wip i{animation:none}}
 </style>
+<style id="explore">
+/* one section in place of "Why SOUL" and "What we do" */
+.xl #services{display:none}.xl .work{position:relative;z-index:6}
+.xl .media{background:var(--light)}.xl .media canvas,.xl .media img,.xl .media .shade{display:none}.xl .media::after{opacity:0!important}
+.xl .studio{transform:none!important;opacity:1!important;padding:0;display:block;pointer-events:none}.xl .studio.on{pointer-events:auto}.xl .studio.hid{visibility:hidden}
+.xl .studio h2,.xl .studio h3{margin:0;font-weight:600;letter-spacing:-.045em;line-height:1}
+.xl .studio .label{opacity:1}.xl .studio button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.xl .ha-show{z-index:4}.xl .ha-show-in{transition:opacity .5s ease 1.6s,scale .8s cubic-bezier(.34,1.56,.64,1) 1.6s}
+/* four words on the left, what belongs to each on the right, on SOUL's green */
+.g3 .hero{height:590vh}.g3 .ha-show-in{background:#F6F4EE!important}
+.g-r{position:absolute;inset:0;overflow:hidden;background:var(--green);color:var(--ink)}.g-pt{position:absolute;left:0;top:0;width:100%;height:165%;pointer-events:none}.g-pt path{fill:none;stroke:rgba(11,11,10,.13);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-dasharray:1px 1px;stroke-dashoffset:calc((1 - var(--o,0))*1px)}.g-pt path.mj{stroke:rgba(11,11,10,.24);stroke-width:1.3}.g-c{position:absolute;inset:0;width:100%;height:100%}
+.g-r h2{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;will-change:transform,opacity;font-size:clamp(52px,min(6.7vw,12vh),132px);color:var(--ink)}
+.g-r .label{color:rgba(11,11,10,.72)!important}.g-k{position:absolute;left:var(--gutter)}
+.g-b{position:absolute;inset:0;padding:0 var(--gutter);pointer-events:none}.g-b .label,.g-b p{position:absolute;left:0;right:0;text-align:center}.g-b .label{top:calc(var(--y) - var(--h) - 68px)}.g-b p{top:calc(var(--y) + var(--h) - 2px);margin:0;font-size:clamp(17px,1.45vw,23px);line-height:1.45;color:rgba(11,11,10,.82)}
+.g-l{position:absolute;left:var(--gutter);width:min(40vw,620px);bottom:clamp(28px,5vh,56px);margin:0;padding:0;list-style:none;visibility:hidden}.g-l.in{visibility:visible}
+.g-l li{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .8s var(--ease)}.g-l.in li{opacity:1;transform:none}.g-l li:nth-child(2){transition-delay:.06s}.g-l li:nth-child(3){transition-delay:.12s}.g-l li:nth-child(4){transition-delay:.18s}
+.g-l button{display:block;width:100%}.g-l b{display:block;font-weight:600;font-size:clamp(44px,min(6.1vw,10.4vh),118px);line-height:1.12;letter-spacing:-.05em}
+.g-l i{display:inline-block;font-style:normal;padding:0 .13em .05em;margin-left:-.13em;border-radius:.09em;color:rgba(11,11,10,.36);background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat;transition:background-size .7s var(--inout),color .4s ease,margin .7s var(--inout)}
+.g-l .on i{color:var(--green);background-size:100% 100%;margin-left:0}@media (hover:hover){.g-l li:not(.on) button:hover i{color:var(--ink)}}
+.g-l span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}.g-l .on span{grid-template-rows:1fr}.g-l em{overflow:hidden;font-style:normal;font-size:clamp(16px,1.3vw,21px);line-height:1.45;max-width:34ch;color:rgba(11,11,10,.86);opacity:0;transition:opacity .35s ease}.g-l .on em{opacity:1;transition-delay:.2s}.g-l em::before{content:"";display:block;height:12px}.g-l em::after{content:"";display:block;height:14px}
+.g-r.m .g-l{left:20px;width:auto;right:20px;bottom:clamp(14px,3svh,34px)}.m .g-l b{font-size:min(13.4vw,6.9svh);line-height:1.13}.m .g-l em{font-size:16.5px}.m .g-l em::before{height:7px}.m .g-l em::after{height:9px}
+.g-r.m h2{font-size:min(11.2vw,84px)}.m .g-b p{padding:0 34px;font-size:17.5px}
+.v2 .g-pt{display:none}.v1 .g-pt{z-index:0}
+@media (min-width:761px){.sd .g-r:not(.m) .g-b .label,.sd .g-r:not(.m) .g-b p{left:var(--gutter);right:auto;text-align:left;max-width:32ch}}.sd .g-r:not(.m) .g-b p{margin-top:6px}
+.g-sw{position:absolute;right:var(--gutter);bottom:22px;display:flex;gap:4px;padding:4px;border-radius:8px;background:rgba(11,11,10,.1)}.g-sw button{padding:8px 13px!important;border-radius:5px;font-size:13.5px!important;font-weight:600!important;color:rgba(11,11,10,.7)!important}.g-sw .on{background:var(--ink)!important;color:#fff!important}.m .g-sw{right:12px;top:12px;bottom:auto}
+.v2 .g-l li:not(.on) i{color:rgba(11,11,10,.5)}
+.g-l em{font-size:clamp(17px,1.45vw,23px);max-width:30ch;text-wrap:balance}
+/* hero: more air under the menu; the SOUL box opens where it stands instead of sliding in from the corner */
+@media (min-width:761px){.hero-d .head{padding-top:clamp(120px,19.5vh,210px)}.hd-sub{max-width:44ch;text-wrap:balance}}
+@media (max-width:760px) and (min-height:741px){.hero-d .head{padding-top:clamp(112px,16.5vh,154px)}}
+@media (max-width:760px) and (max-height:740px){.hero-d .head{padding-top:92px}}
+.hero-d .hd-sub{text-wrap:balance}
+@media (min-width:761px) and (max-height:760px){.g-r:not(.m) .g-l b{font-size:min(6.1vw,9.5vh)}.g-r:not(.m) .g-l em{font-size:17px}}
+.hero-d .ha-show-in,.ha-ready.hero-d .ha-show-in,.hero-d.ha-ready .ha-show-in{scale:none!important}
+.hero-d .ha-show-in{clip-path:inset(50% round 6px);transition:opacity .25s ease 1.6s,clip-path .7s cubic-bezier(.3,1,.4,1) 1.6s!important}
+.ha-ready.hero-d .ha-show-in,.hero-d.ha-ready .ha-show-in{clip-path:inset(0 round 6px)}
+.g-w{position:absolute;left:0;top:0;pointer-events:none;box-shadow:0 0 0 2px var(--ink)}.g-w i{position:absolute;width:9px;height:9px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.g-w i:nth-child(1){left:-5px;top:-5px}.g-w i:nth-child(2){right:-5px;top:-5px}.g-w i:nth-child(3){left:-5px;bottom:-5px}.g-w i:nth-child(4){right:-5px;bottom:-5px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2258,6 +2296,7 @@ a.dr{text-decoration:none}
     <a class="logo" href="#top" aria-label="SOUL, home"><svg class="lk" viewBox="0 -12.5 625.38 125.00" fill="currentColor" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid meet"><g class="lk-sym" shape-rendering="crispEdges"><rect x="34.0909" y="-12.5000" width="5.6818" height="5.6818"/><rect x="68.1818" y="-12.5000" width="5.6818" height="5.6818"/><rect x="73.8636" y="-12.5000" width="5.6818" height="5.6818"/><rect x="79.5455" y="-12.5000" width="5.6818" height="5.6818"/><rect x="85.2273" y="-12.5000" width="5.6818" height="5.6818"/><rect x="90.9091" y="-12.5000" width="5.6818" height="5.6818"/><rect x="28.4091" y="-6.8182" width="5.6818" height="5.6818"/><rect x="34.0909" y="-6.8182" width="5.6818" height="5.6818"/><rect x="62.5000" y="-6.8182" width="5.6818" height="5.6818"/><rect x="68.1818" y="-6.8182" width="5.6818" height="5.6818"/><rect x="73.8636" y="-6.8182" width="5.6818" height="5.6818"/><rect x="79.5455" y="-6.8182" width="5.6818" height="5.6818"/><rect x="85.2273" y="-6.8182" width="5.6818" height="5.6818"/><rect x="90.9091" y="-6.8182" width="5.6818" height="5.6818"/><rect x="96.5909" y="-6.8182" width="5.6818" height="5.6818"/><rect x="102.2727" y="-6.8182" width="5.6818" height="5.6818"/><rect x="22.7273" y="-1.1364" width="5.6818" height="5.6818"/><rect x="28.4091" y="-1.1364" width="5.6818" height="5.6818"/><rect x="56.8182" y="-1.1364" width="5.6818" height="5.6818"/><rect x="62.5000" y="-1.1364" width="5.6818" height="5.6818"/><rect x="68.1818" y="-1.1364" width="5.6818" height="5.6818"/><rect x="17.0455" y="4.5455" width="5.6818" height="5.6818"/><rect x="22.7273" y="4.5455" width="5.6818" height="5.6818"/><rect x="28.4091" y="4.5455" width="5.6818" height="5.6818"/><rect x="51.1364" y="4.5455" width="5.6818" height="5.6818"/><rect x="56.8182" y="4.5455" width="5.6818" height="5.6818"/><rect x="62.5000" y="4.5455" width="5.6818" height="5.6818"/><rect x="17.0455" y="10.2273" width="5.6818" height="5.6818"/><rect x="22.7273" y="10.2273" width="5.6818" height="5.6818"/><rect x="51.1364" y="10.2273" width="5.6818" height="5.6818"/><rect x="56.8182" y="10.2273" width="5.6818" height="5.6818"/><rect x="62.5000" y="10.2273" width="5.6818" height="5.6818"/><rect x="17.0455" y="15.9091" width="5.6818" height="5.6818"/><rect x="22.7273" y="15.9091" width="5.6818" height="5.6818"/><rect x="51.1364" y="15.9091" width="5.6818" height="5.6818"/><rect x="56.8182" y="15.9091" width="5.6818" height="5.6818"/><rect x="90.9091" y="15.9091" width="5.6818" height="5.6818"/><rect x="96.5909" y="15.9091" width="5.6818" height="5.6818"/><rect x="102.2727" y="15.9091" width="5.6818" height="5.6818"/><rect x="107.9545" y="15.9091" width="5.6818" height="5.6818"/><rect x="17.0455" y="21.5909" width="5.6818" height="5.6818"/><rect x="22.7273" y="21.5909" width="5.6818" height="5.6818"/><rect x="51.1364" y="21.5909" width="5.6818" height="5.6818"/><rect x="56.8182" y="21.5909" width="5.6818" height="5.6818"/><rect x="79.5455" y="21.5909" width="5.6818" height="5.6818"/><rect x="85.2273" y="21.5909" width="5.6818" height="5.6818"/><rect x="90.9091" y="21.5909" width="5.6818" height="5.6818"/><rect x="96.5909" y="21.5909" width="5.6818" height="5.6818"/><rect x="102.2727" y="21.5909" width="5.6818" height="5.6818"/><rect x="107.9545" y="21.5909" width="5.6818" height="5.6818"/><rect x="113.6364" y="21.5909" width="5.6818" height="5.6818"/><rect x="17.0455" y="27.2727" width="5.6818" height="5.6818"/><rect x="22.7273" y="27.2727" width="5.6818" height="5.6818"/><rect x="28.4091" y="27.2727" width="5.6818" height="5.6818"/><rect x="51.1364" y="27.2727" width="5.6818" height="5.6818"/><rect x="56.8182" y="27.2727" width="5.6818" height="5.6818"/><rect x="73.8636" y="27.2727" width="5.6818" height="5.6818"/><rect x="79.5455" y="27.2727" width="5.6818" height="5.6818"/><rect x="85.2273" y="27.2727" width="5.6818" height="5.6818"/><rect x="90.9091" y="27.2727" width="5.6818" height="5.6818"/><rect x="96.5909" y="27.2727" width="5.6818" height="5.6818"/><rect x="102.2727" y="27.2727" width="5.6818" height="5.6818"/><rect x="107.9545" y="27.2727" width="5.6818" height="5.6818"/><rect x="113.6364" y="27.2727" width="5.6818" height="5.6818"/><rect x="119.3182" y="27.2727" width="5.6818" height="5.6818"/><rect x="22.7273" y="32.9545" width="5.6818" height="5.6818"/><rect x="28.4091" y="32.9545" width="5.6818" height="5.6818"/><rect x="51.1364" y="32.9545" width="5.6818" height="5.6818"/><rect x="56.8182" y="32.9545" width="5.6818" height="5.6818"/><rect x="68.1818" y="32.9545" width="5.6818" height="5.6818"/><rect x="73.8636" y="32.9545" width="5.6818" height="5.6818"/><rect x="113.6364" y="32.9545" width="5.6818" height="5.6818"/><rect x="119.3182" y="32.9545" width="5.6818" height="5.6818"/><rect x="125.0000" y="32.9545" width="5.6818" height="5.6818"/><rect x="22.7273" y="38.6364" width="5.6818" height="5.6818"/><rect x="28.4091" y="38.6364" width="5.6818" height="5.6818"/><rect x="34.0909" y="38.6364" width="5.6818" height="5.6818"/><rect x="56.8182" y="38.6364" width="5.6818" height="5.6818"/><rect x="125.0000" y="38.6364" width="5.6818" height="5.6818"/><rect x="0.0000" y="44.3182" width="5.6818" height="5.6818"/><rect x="28.4091" y="44.3182" width="5.6818" height="5.6818"/><rect x="34.0909" y="44.3182" width="5.6818" height="5.6818"/><rect x="39.7727" y="44.3182" width="5.6818" height="5.6818"/><rect x="45.4545" y="44.3182" width="5.6818" height="5.6818"/><rect x="79.5455" y="44.3182" width="5.6818" height="5.6818"/><rect x="85.2273" y="44.3182" width="5.6818" height="5.6818"/><rect x="90.9091" y="44.3182" width="5.6818" height="5.6818"/><rect x="125.0000" y="44.3182" width="5.6818" height="5.6818"/><rect x="130.6818" y="44.3182" width="5.6818" height="5.6818"/><rect x="0.0000" y="50.0000" width="5.6818" height="5.6818"/><rect x="39.7727" y="50.0000" width="5.6818" height="5.6818"/><rect x="45.4545" y="50.0000" width="5.6818" height="5.6818"/><rect x="51.1364" y="50.0000" width="5.6818" height="5.6818"/><rect x="85.2273" y="50.0000" width="5.6818" height="5.6818"/><rect x="90.9091" y="50.0000" width="5.6818" height="5.6818"/><rect x="96.5909" y="50.0000" width="5.6818" height="5.6818"/><rect x="130.6818" y="50.0000" width="5.6818" height="5.6818"/><rect x="0.0000" y="55.6818" width="5.6818" height="5.6818"/><rect x="5.6818" y="55.6818" width="5.6818" height="5.6818"/><rect x="73.8636" y="55.6818" width="5.6818" height="5.6818"/><rect x="90.9091" y="55.6818" width="5.6818" height="5.6818"/><rect x="96.5909" y="55.6818" width="5.6818" height="5.6818"/><rect x="102.2727" y="55.6818" width="5.6818" height="5.6818"/><rect x="5.6818" y="61.3636" width="5.6818" height="5.6818"/><rect x="11.3636" y="61.3636" width="5.6818" height="5.6818"/><rect x="56.8182" y="61.3636" width="5.6818" height="5.6818"/><rect x="73.8636" y="61.3636" width="5.6818" height="5.6818"/><rect x="96.5909" y="61.3636" width="5.6818" height="5.6818"/><rect x="102.2727" y="61.3636" width="5.6818" height="5.6818"/><rect x="107.9545" y="61.3636" width="5.6818" height="5.6818"/><rect x="5.6818" y="67.0455" width="5.6818" height="5.6818"/><rect x="11.3636" y="67.0455" width="5.6818" height="5.6818"/><rect x="17.0455" y="67.0455" width="5.6818" height="5.6818"/><rect x="22.7273" y="67.0455" width="5.6818" height="5.6818"/><rect x="28.4091" y="67.0455" width="5.6818" height="5.6818"/><rect x="34.0909" y="67.0455" width="5.6818" height="5.6818"/><rect x="39.7727" y="67.0455" width="5.6818" height="5.6818"/><rect x="45.4545" y="67.0455" width="5.6818" height="5.6818"/><rect x="51.1364" y="67.0455" width="5.6818" height="5.6818"/><rect x="56.8182" y="67.0455" width="5.6818" height="5.6818"/><rect x="73.8636" y="67.0455" width="5.6818" height="5.6818"/><rect x="79.5455" y="67.0455" width="5.6818" height="5.6818"/><rect x="102.2727" y="67.0455" width="5.6818" height="5.6818"/><rect x="107.9545" y="67.0455" width="5.6818" height="5.6818"/><rect x="11.3636" y="72.7273" width="5.6818" height="5.6818"/><rect x="17.0455" y="72.7273" width="5.6818" height="5.6818"/><rect x="22.7273" y="72.7273" width="5.6818" height="5.6818"/><rect x="28.4091" y="72.7273" width="5.6818" height="5.6818"/><rect x="34.0909" y="72.7273" width="5.6818" height="5.6818"/><rect x="39.7727" y="72.7273" width="5.6818" height="5.6818"/><rect x="45.4545" y="72.7273" width="5.6818" height="5.6818"/><rect x="51.1364" y="72.7273" width="5.6818" height="5.6818"/><rect x="73.8636" y="72.7273" width="5.6818" height="5.6818"/><rect x="79.5455" y="72.7273" width="5.6818" height="5.6818"/><rect x="102.2727" y="72.7273" width="5.6818" height="5.6818"/><rect x="107.9545" y="72.7273" width="5.6818" height="5.6818"/><rect x="113.6364" y="72.7273" width="5.6818" height="5.6818"/><rect x="22.7273" y="78.4091" width="5.6818" height="5.6818"/><rect x="28.4091" y="78.4091" width="5.6818" height="5.6818"/><rect x="34.0909" y="78.4091" width="5.6818" height="5.6818"/><rect x="39.7727" y="78.4091" width="5.6818" height="5.6818"/><rect x="73.8636" y="78.4091" width="5.6818" height="5.6818"/><rect x="79.5455" y="78.4091" width="5.6818" height="5.6818"/><rect x="102.2727" y="78.4091" width="5.6818" height="5.6818"/><rect x="107.9545" y="78.4091" width="5.6818" height="5.6818"/><rect x="113.6364" y="78.4091" width="5.6818" height="5.6818"/><rect x="68.1818" y="84.0909" width="5.6818" height="5.6818"/><rect x="73.8636" y="84.0909" width="5.6818" height="5.6818"/><rect x="79.5455" y="84.0909" width="5.6818" height="5.6818"/><rect x="102.2727" y="84.0909" width="5.6818" height="5.6818"/><rect x="107.9545" y="84.0909" width="5.6818" height="5.6818"/><rect x="62.5000" y="89.7727" width="5.6818" height="5.6818"/><rect x="68.1818" y="89.7727" width="5.6818" height="5.6818"/><rect x="73.8636" y="89.7727" width="5.6818" height="5.6818"/><rect x="102.2727" y="89.7727" width="5.6818" height="5.6818"/><rect x="107.9545" y="89.7727" width="5.6818" height="5.6818"/><rect x="56.8182" y="95.4545" width="5.6818" height="5.6818"/><rect x="62.5000" y="95.4545" width="5.6818" height="5.6818"/><rect x="68.1818" y="95.4545" width="5.6818" height="5.6818"/><rect x="73.8636" y="95.4545" width="5.6818" height="5.6818"/><rect x="102.2727" y="95.4545" width="5.6818" height="5.6818"/><rect x="107.9545" y="95.4545" width="5.6818" height="5.6818"/><rect x="28.4091" y="101.1364" width="5.6818" height="5.6818"/><rect x="34.0909" y="101.1364" width="5.6818" height="5.6818"/><rect x="39.7727" y="101.1364" width="5.6818" height="5.6818"/><rect x="45.4545" y="101.1364" width="5.6818" height="5.6818"/><rect x="51.1364" y="101.1364" width="5.6818" height="5.6818"/><rect x="56.8182" y="101.1364" width="5.6818" height="5.6818"/><rect x="62.5000" y="101.1364" width="5.6818" height="5.6818"/><rect x="68.1818" y="101.1364" width="5.6818" height="5.6818"/><rect x="96.5909" y="101.1364" width="5.6818" height="5.6818"/><rect x="102.2727" y="101.1364" width="5.6818" height="5.6818"/><rect x="34.0909" y="106.8182" width="5.6818" height="5.6818"/><rect x="39.7727" y="106.8182" width="5.6818" height="5.6818"/><rect x="45.4545" y="106.8182" width="5.6818" height="5.6818"/><rect x="51.1364" y="106.8182" width="5.6818" height="5.6818"/><rect x="56.8182" y="106.8182" width="5.6818" height="5.6818"/><rect x="90.9091" y="106.8182" width="5.6818" height="5.6818"/></g><g class="lk-wrd" transform="translate(169.36 0)" shape-rendering="geometricPrecision"><path d="M962 187Q962 115 924.5 72.5Q887 30 793.0 9.0Q699 -12 533 -12Q415 -12 282.5 2.5Q150 17 57 39L80 168Q330 114 574 114Q673 114 724.0 122.0Q775 130 792.5 145.5Q810 161 810 191Q810 233 786.5 247.0Q763 261 704 267L321 295Q176 304 111.0 349.5Q46 395 46 489Q46 599 146.5 646.5Q247 694 481 694Q578 694 706.5 681.0Q835 668 930 647L904 525Q692 567 445 567Q339 567 286.5 559.5Q234 552 216.0 537.5Q198 523 198 493Q198 456 223.5 443.0Q249 430 313 424L689 396Q829 387 895.5 339.0Q962 291 962 187Z" transform="translate(0.00 100.00) scale(0.14663 -0.14663)"/><path d="M479 519Q703 519 809.5 454.5Q916 390 916.0 253.0Q916 116 809.5 52.0Q703 -12 479 -12Q256 -12 149.5 52.0Q43 116 43.0 253.0Q43 390 149.5 454.5Q256 519 479 519ZM479 114Q641 114 704.0 145.5Q767 177 767.0 253.0Q767 329 704.0 360.5Q641 392 479 392Q318 392 255.0 360.5Q192 329 192.0 253.0Q192 177 255.0 145.5Q318 114 479 114Z" transform="translate(146.33 100.00) scale(0.14663 -0.14663)"/><path d="M53 227V505H202V250Q202 112 391 112Q505 112 692 168V505H841V0H710L699 67Q504 -13 342 -13Q200 -13 126.5 44.5Q53 102 53 227Z" transform="translate(285.48 100.00) scale(0.14663 -0.14663)"/><path d="M212 750V0H63V750Z" transform="translate(415.69 100.00) scale(0.14663 -0.14663)"/></g></svg></a>
   </div>
   <nav class="links" aria-label="Primary">
+      <a href="#top" aria-current="page">Home</a>
       <a href="/venture-development" data-page="Venture Development">Venture Development</a>
       <a href="/partnerships" data-page="Partnerships">Partnerships</a>
       <a href="/work" data-page="Work">Work</a>
@@ -2271,6 +2310,7 @@ a.dr{text-decoration:none}
 
 <div class="mmenu wrap" id="mmenu" aria-hidden="true">
   <nav aria-label="Menu">
+    <span class="mm-ln"><a href="/" style="transition-delay:0.19s">Home</a></span>
     <span class="mm-ln"><a href="/venture-development" style="transition-delay:0.25s">Venture Development</a></span>
     <span class="mm-ln"><a href="/partnerships" style="transition-delay:0.31s">Partnerships</a></span>
     <span class="mm-ln"><a href="/work" style="transition-delay:0.37s">Work</a></span>
@@ -2294,7 +2334,7 @@ a.dr{text-decoration:none}
     <div class="head wrap" id="head">
       <div class="hdx">
         <h1 class="hd-h display" aria-label="Build a better business."><span class="ln" aria-hidden="true"><span>Build a better</span></span><span class="ln" aria-hidden="true"><span>business<b class="dot">.</b></span></span></h1>
-        <p class="hd-sub">SOUL helps people turn business ideas into working businesses, improve existing businesses, and find the right companies to work with.</p>
+        <p class="hd-sub">SOUL helps people turn business ideas into working businesses, and improve existing ones.</p>
         <div class="hd-ctas"><a class="hd-cta" href="#services">Build or improve a business <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></a><a class="hd-cta ghost2" href="/partnerships">Explore a business partnership <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></a></div>
         <div class="hd-map" aria-hidden="true">
           <svg class="hd-lines" viewBox="0 0 1000 300" preserveAspectRatio="none"><g class="base"><path pathLength="100" d="M250 45 H350 V150 H500"/><path pathLength="100" d="M250 150 H350 V150 H500"/><path pathLength="100" d="M250 255 H350 V150 H500"/><path pathLength="100" d="M750 45 H650 V150 H500"/><path pathLength="100" d="M750 150 H650 V150 H500"/><path pathLength="100" d="M750 255 H650 V150 H500"/></g><g class="flow"><path d="M250 45 H350 V150 H500"/><path d="M250 150 H350 V150 H500"/><path d="M250 255 H350 V150 H500"/><path d="M750 45 H650 V150 H500"/><path d="M750 150 H650 V150 H500"/><path d="M750 255 H650 V150 H500"/></g></svg>
@@ -2682,18 +2722,18 @@ a.dr{text-decoration:none}
       </figure>
       <figure class="tk" data-i="1">
         <span class="tk-q" aria-hidden="true">“</span>
-        <blockquote>SOUL took the time to understand Pantech and worked efficiently throughout the project. The new identity reflects who we are, and we’re confident using it in the market.</blockquote>
-        <figcaption><span class="tk-av" aria-hidden="true">JO</span><span><b>John Oseni</b><em>CEO, Pantech Dynamics</em></span></figcaption>
+        <blockquote>SOUL were fast, and the quality held the whole way through. They turned Rhanamerzy around quicker than we expected, and none of it felt rushed.</blockquote>
+        <figcaption><span class="tk-av" aria-hidden="true">MA</span><span><b>Mercy Alexander</b><em>CEO, Rhanamerzy</em></span></figcaption>
       </figure>
       <figure class="tk" data-i="2">
         <span class="tk-q" aria-hidden="true">“</span>
-        <blockquote>Every guest books with us personally, and SOUL built the website around that. People see the homes properly, then message us on WhatsApp. They understood the feeling we wanted.</blockquote>
-        <figcaption><span class="tk-av" aria-hidden="true">DO</span><span><b>Dotun Oni</b><em>CEO, Spaces by Living Lagos</em></span></figcaption>
+        <blockquote>SOUL took the time to understand Pantech and worked efficiently throughout the project. The new identity reflects who we are, and we’re confident using it in the market.</blockquote>
+        <figcaption><span class="tk-av" aria-hidden="true">JO</span><span><b>John Oseni</b><em>CEO, Pantech Dynamics</em></span></figcaption>
       </figure>
       <figure class="tk" data-i="3">
         <span class="tk-q" aria-hidden="true">“</span>
-        <blockquote>SOUL were fast, and the quality held the whole way through. They turned Rhanamerzy around quicker than we expected, and none of it felt rushed.</blockquote>
-        <figcaption><span class="tk-av" aria-hidden="true">MA</span><span><b>Mercy Alexander</b><em>CEO, Rhanamerzy</em></span></figcaption>
+        <blockquote>Every guest books with us personally, and SOUL built the website around that. People see the homes properly, then message us on WhatsApp. They understood the feeling we wanted.</blockquote>
+        <figcaption><span class="tk-av" aria-hidden="true">DO</span><span><b>Dotun Oni</b><em>CEO, Spaces by Living Lagos</em></span></figcaption>
       </figure>
   </div>
 </section>
@@ -2772,6 +2812,7 @@ a.dr{text-decoration:none}
 
 <div class="review" id="review"><button type="button" id="replay">↻ Replay intro</button><button type="button" id="hideBar" aria-label="Hide (press H to bring back)">×</button></div>
 
+<script src="/assets/js/explore.js?v=34d24e78"></script>
 <script>
 (() => {
   const GREEN = '#B5EB5B';
@@ -2841,7 +2882,7 @@ a.dr{text-decoration:none}
   (() => {
     const tk = [...document.querySelectorAll('.tk')], tkN = $('tkN'); let k = 0, tm;
     const show = (i) => { k = (i + tk.length) % tk.length; tk.forEach((c, j) => { const d = (j - k + tk.length) % tk.length; c.classList.toggle('on', d === 0); c.style.setProperty('--d', d); }); tkN.textContent = String(k + 1).padStart(2, '0'); clearTimeout(tm); tm = setTimeout(() => show(k + 1), 8000); };
-    $('tkPrev').addEventListener('click', () => show(k - 1)); $('tkNext').addEventListener('click', () => show(k + 1)); show(0);
+    $('tkPrev').addEventListener('click', () => show(k - 1)); $('tkNext').addEventListener('click', () => show(k + 1)); show(0); clearTimeout(tm); { const d = $('testimonials'); let seen = 0; new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v) show(seen ? k : 0); else clearTimeout(tm); seen = seen || v; }, { threshold: 0.25 }).observe(d); }
     document.querySelectorAll('.fq-q').forEach((b) => b.addEventListener('click', () => {
       const f = b.parentElement, was = f.classList.contains('open');
       document.querySelectorAll('.fq').forEach((o) => { o.classList.remove('open'); o.querySelector('.fq-q').setAttribute('aria-expanded', 'false'); });
@@ -2916,6 +2957,10 @@ a.dr{text-decoration:none}
     media.style.opacity = p > 0.002 ? clamp((p - 0.004) / 0.04, 0, 1).toFixed(3) : '0';
     inn.style.transform = `translate3d(${(qr.left - sr.left).toFixed(1)}px, ${(qr.top - sr.top).toFixed(1)}px, 0)`;
     inn.style.width = qr.width.toFixed(1) + 'px'; inn.style.height = qr.height.toFixed(1) + 'px';
+    if (root.classList.contains('xl')) { // the white SOUL card itself grows, then becomes the picture
+      const b = window.__bx; if (b) { inn.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`; inn.style.width = b.w.toFixed(1) + 'px'; inn.style.height = b.h.toFixed(1) + 'px'; }
+      haShow.style.opacity = (1 - clamp((p - (root.classList.contains('v1') ? 0.13 : 0.5)) / 0.12, 0, 1)).toFixed(3); nav.classList.toggle('on-photo', p < 0.55); hdBg.style.setProperty('--dim', (clamp(p * 1.6, 0, 1) * 0.6).toFixed(3)); return;
+    }
     // the white card dissolves into the field while the window is still box-sized,
     // so by the time it opens there is nothing left to swap
     haShow.style.opacity = (1 - clamp((p - 0.012) / 0.104, 0, 1)).toFixed(3);
@@ -3116,7 +3161,7 @@ void main(){
     const mm = document.getElementById('mmenu'); if (!mm) return;
     const src = document.querySelector('.g-ct, .ways-ct, .ah-ct');
     if (src && !mm.querySelector('.mm-ct')) { const c = src.cloneNode(true); c.setAttribute('class', 'mm-ct'); c.removeAttribute('style'); mm.prepend(c); }
-    const here = location.pathname.split('/').pop() || '/';
+    const here = location.pathname.split('/').pop() || 'index';
     mm.querySelectorAll('.mm-ln a').forEach((a) => { const h = ((a.getAttribute('href') || '').split(/[?#]/)[0].replace(/^\//, '').replace(/\.html$/, '')) || 'index'; if (h === here || (here.indexOf('about') > -1 && h.indexOf('about') > -1)) a.setAttribute('aria-current', 'page'); });
   })();
 
@@ -3183,7 +3228,7 @@ void main(){
   // ── Frame ──
   function render(now) {
     const W = stage.clientWidth, H = stage.clientHeight, vh = innerHeight;
-    const scrolled = reduce ? 0 : clamp(-hero.getBoundingClientRect().top, 0, 1e9);
+    const scrolled = reduce && !root.classList.contains('xl') ? 0 : clamp(-hero.getBoundingClientRect().top, 0, 1e9);
     const p1 = clamp(scrolled / (vh * 0.9), 0, 1);
     const p3 = clamp((scrolled - vh * 1.4) / vh, 0, 1);
     const t = introDone ? 1e9 : now - t0;
@@ -3213,13 +3258,15 @@ void main(){
       clipD3 = 'none';
       if (typeof variantFrame === 'function') variantFrame(k, scx, scy);
     }
+    window.__bx = { x, y, w, h };
     media.style.clipPath = clipD3 || `inset(${y.toFixed(2)}px ${(W - x - w).toFixed(2)}px ${(H - y - h).toFixed(2)}px ${x.toFixed(2)}px round ${r.toFixed(2)}px)`;
+    if (root.classList.contains('xl') && window.__box) { studio.classList.toggle('hid', p1 <= 0.002); window.__box({ x, y, w, h, r, e, W, H, sy: scrolled / vh }); }
 
     const settle = 1 + 0.25 * (1 - easeOut5(clamp((t - 900) / 2600, 0, 1)));
     if (field.ok) {
       const fcx = lerp(F.x + F.w / 2, W * 0.5, e), fcy = lerp(F.y + F.h / 2, H * 0.5, e);
       const fs = lerp(F.w * 0.3, Math.min(W, H * 1.6) * 0.2, e) * settle * (1 + 0.06 * p3);
-      field.draw(now, W, H, fcx, fcy, fs, scrolled < vh * 2.35 && media.style.opacity !== '0', lerp(1.25, 0.5, e));
+      field.draw(now, W, H, fcx, fcy, fs, !root.classList.contains('xl') && scrolled < vh * 2.35 && media.style.opacity !== '0', lerp(1.25, 0.5, e));
       field.canvas.style.opacity = clamp((t - 950) / 900, 0, 1);
     } else {
       const frac = lerp(0.34, 1, e);
@@ -3247,14 +3294,14 @@ void main(){
     if (VARIANT === 'd2' && typeof variantFrame === 'function') variantFrame(e, p1);
     // Point of view
     shade.style.opacity = clamp((p1 - 0.6) / 0.4, 0, 1);
-    studio.classList.toggle('on', scrolled > vh * 0.72 && p3 < 0.7);
+    studio.classList.toggle('on', scrolled > vh * 0.72 && (p3 < 0.7 || root.classList.contains('xl')));
     studio.style.transform = `translate3d(0, ${(-p3 * 90).toFixed(1)}px, 0)`;
     studio.style.opacity = (1 - p3 * 1.2).toFixed(3);
 
     // Green section + services
     const gr = green.getBoundingClientRect(), wr = work.getBoundingClientRect(), ar = apr.getBoundingClientRect();
     const onGreen = gr.top < 56 && gr.bottom > 56, onLight = ['testimonials', 'faq'].some((id) => { const g = $(id).getBoundingClientRect(); return g.top < 56 && g.bottom > 56; }) || (wr.top < 56 && wr.bottom > 56) || (ar.top < 56 && ar.bottom > 56) || (() => { const g = $('who').getBoundingClientRect(); return g.top < 56 && g.bottom > 56; })() || (() => { const g = $('gallery').getBoundingClientRect(); return g.top < 56 && g.bottom > 56; })();
-    nav.classList.toggle('on-green', onGreen);
+    nav.classList.toggle('on-green', onGreen || (root.classList.contains('g3') && p1 > .8 && hero.getBoundingClientRect().bottom > 60));
     nav.classList.toggle('on-light', onLight);
     nav.classList.toggle('solid', !onGreen && !onLight && hero.getBoundingClientRect().bottom < 70);
     const glr = $('gallery').getBoundingClientRect(); if (glr.top < vh * 0.7) $('gallery').classList.add('on');
