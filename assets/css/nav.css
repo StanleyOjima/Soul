@@ -1,0 +1,17 @@
+/* menu: one black box that slides between the links; big words on phones */
+html .nav .links{gap:2px}html .nav .links a{padding:9px 13px 10px!important;border-radius:6px;box-shadow:none!important;background:linear-gradient(#0B0B0A,#0B0B0A) 0 0/0 100% no-repeat;transition:background-size .45s var(--inout),color .3s}html .nav .links a::after{display:none!important}
+html .nav .links a:hover,html .nav .links a[aria-current]{background-size:100% 100%;color:#B5EB5B!important}
+html .mmenu{background:#A9DE50 linear-gradient(115deg,transparent 30%,rgba(214,255,140,.75) 30.6%,rgba(214,255,140,.75) 40%,transparent 40.6%,transparent 42%,rgba(214,255,140,.75) 42.6%,rgba(214,255,140,.75) 52%,transparent 52.6%)!important;justify-content:flex-end!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}html .mm-ct{display:none!important}
+html .mm-ln{border:0!important;overflow:visible!important}html .mm-ln a{display:inline-block!important;width:auto!important;padding:0 .14em .08em!important;margin-left:-.14em;font-size:min(11.6vw,6.6svh,58px)!important;line-height:1.16!important;letter-spacing:-.05em!important;border-radius:.1em;opacity:0;transform:translateX(-24px)!important;transition:opacity .4s ease,transform .7s var(--ease),background-size .5s var(--inout),color .3s!important;background:linear-gradient(#0B0B0A,#0B0B0A) 0 0/0 100% no-repeat}
+html .mm-ln a::before,html .mm-ln a::after{display:none!important}html .mmenu.open .mm-ln a{opacity:1;transform:none!important}
+html .mm-ln a[aria-current],html .mm-ln a:active,html .mm-ln a:hover{background-size:100% 100%;color:#B5EB5B;margin-left:0}
+html .mm-ln{white-space:nowrap}html .mm-foot p{display:none}html .mm-foot .btn{border-radius:8px}
+html .mmenu{background:#A6D94F url(/assets/img/nav-wall.webp?v=1) 0 0/cover no-repeat!important}html .mm-ln a{font-size:min(8.9vw,6.4svh,54px)!important}
+html .nav .links{position:relative}html .nav .links a,html .nav .links a:hover,html .nav .links a[aria-current]{background:none!important;position:relative;z-index:1;padding:11px 15px 12px!important}
+html .nav .links a.lit{color:#B5EB5B!important}html .nav .links a:not(.lit){color:inherit!important;opacity:.86}
+html .links .sl{position:absolute;z-index:0;left:0;top:0;border-radius:7px;background:#0B0B0A;transition:transform .5s var(--ease),width .5s var(--ease)}
+/* black pages: the box turns lime so it can be seen */
+html.nav-dark .nav:not(.on-light):not(.on-green):not(.menu-open) .links .sl{background:#B5EB5B}
+html.nav-dark .nav:not(.on-light):not(.on-green):not(.menu-open) .links a.lit{color:#0B0B0A!important;opacity:1}
+html .nav.menu-open{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (prefers-reduced-motion:reduce){html .links .sl,html .mm-ln a{transition:none!important}}

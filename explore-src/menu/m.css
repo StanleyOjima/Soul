@@ -58,3 +58,11 @@
 .o3 .mmenu{background:#A6D94F var(--wall) 0 0/cover no-repeat!important}.o3 .mm-ln a{font-size:min(8.9vw,6.4svh,54px)!important}
 .o3 .veil{display:none}
 @media (max-width:760px){.m2 .w a:not(.cta){font-size:min(7.6vw,32px)}}
+
+/* option 1, stretched to the edges */
+@media (min-width:901px){.m1 .bar{left:14px;right:14px;top:14px;translate:none;display:grid;grid-template-columns:1fr auto 1fr;height:62px;padding:0 8px 0 22px;transition:translate .6s var(--inout)}.m1 .lk0{justify-self:start;margin:0}.m1 .lk0 .mk{height:20px}.m1 .ln{max-width:none!important;opacity:1!important}.m1 .cta.d{justify-self:end;height:46px;padding:0 22px}.o1.slim .m1 .bar{translate:0 -140%}}
+/* option 3: one box that slides */
+.o3 .nav .links{position:relative}.o3 .nav .links a,.o3 .nav .links a:hover,.o3 .nav .links a[aria-current]{background:none!important;position:relative;z-index:1;padding:11px 15px 12px!important}
+.o3 .nav .links a.lit{color:#B5EB5B!important}.o3 .nav .links a:not(.lit){color:inherit!important;opacity:.86}
+.o3 .links .sl{position:absolute;z-index:0;left:0;top:0;border-radius:7px;background:#0B0B0A;transition:transform .5s var(--ease),width .5s var(--ease)}.links .sl{display:none}.o3 .links .sl{display:block}
+.mx button[hidden]{display:none}

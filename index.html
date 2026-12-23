@@ -2268,9 +2268,9 @@ a.dr{text-decoration:none}
 .v2 .g-l li:not(.on) i{color:rgba(11,11,10,.5)}
 .g-l em{font-size:clamp(17px,1.45vw,23px);max-width:30ch;text-wrap:balance}
 /* hero: more air under the menu; the SOUL box opens where it stands instead of sliding in from the corner */
-@media (min-width:761px){.hero-d .head{padding-top:clamp(120px,19.5vh,210px)}.hd-sub{max-width:44ch;text-wrap:balance}}
-@media (max-width:760px) and (min-height:741px){.hero-d .head{padding-top:clamp(112px,16.5vh,154px)}}
-@media (max-width:760px) and (max-height:740px){.hero-d .head{padding-top:92px}}
+@media (min-width:761px){.hero-d .head{padding-top:clamp(104px,15.6vh,172px)}.hd-sub{max-width:44ch;text-wrap:balance}}
+@media (max-width:760px) and (min-height:741px){.hero-d .head{padding-top:clamp(98px,13.8vh,130px)}}
+@media (max-width:760px) and (max-height:740px){.hero-d .head{padding-top:82px}}
 .hero-d .hd-sub{text-wrap:balance}
 @media (min-width:761px) and (max-height:760px){.g-r:not(.m) .g-l b{font-size:min(6.1vw,9.5vh)}.g-r:not(.m) .g-l em{font-size:17px}}
 .hero-d .ha-show-in,.ha-ready.hero-d .ha-show-in,.hero-d.ha-ready .ha-show-in{scale:none!important}
@@ -2278,6 +2278,7 @@ a.dr{text-decoration:none}
 .ha-ready.hero-d .ha-show-in,.hero-d.ha-ready .ha-show-in{clip-path:inset(0 round 6px)}
 .g-w{position:absolute;left:0;top:0;pointer-events:none;box-shadow:0 0 0 2px var(--ink)}.g-w i{position:absolute;width:9px;height:9px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.g-w i:nth-child(1){left:-5px;top:-5px}.g-w i:nth-child(2){right:-5px;top:-5px}.g-w i:nth-child(3){left:-5px;bottom:-5px}.g-w i:nth-child(4){right:-5px;bottom:-5px}
 </style>
+<link rel="stylesheet" href="/assets/css/nav.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2812,7 +2813,7 @@ a.dr{text-decoration:none}
 
 <div class="review" id="review"><button type="button" id="replay">↻ Replay intro</button><button type="button" id="hideBar" aria-label="Hide (press H to bring back)">×</button></div>
 
-<script src="/assets/js/explore.js?v=40a91781"></script>
+<script src="/assets/js/explore.js?v=2aa32c14"></script>
 <script>
 (() => {
   const GREEN = '#B5EB5B';
@@ -3661,5 +3662,6 @@ document.addEventListener('visibilitychange',()=>go(vis));})();</script>
 <script>/* gallery images load only when the gallery is near, so the top of the page comes in first */
 (()=>{const sec=document.getElementById('gallery');if(!sec)return;const go=()=>{sec.querySelectorAll('img[data-gsrc]').forEach(im=>{im.src=im.dataset.gsrc;im.removeAttribute('data-gsrc')})};
 if(!('IntersectionObserver' in window)){go();return}const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){go();io.disconnect()}},{rootMargin:'150% 0px'});io.observe(sec)})();</script>
+<script src="/assets/js/nav.js?v=d4fcf6e7"></script>
 </body>
 </html>
