@@ -1,75 +1,64 @@
-/* Exploration only: ways to merge "Why SOUL" and "What we do". ?v=1|2|3 */
-(()=>{const v=new URLSearchParams(location.search).get('v')||'7',R=document.documentElement;if(!/^[1-9]$/.test(v))return;R.classList.add('x'+v);
-const st=document.getElementById('studio'),sv=document.getElementById('services'),AR='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg>';
-const B=[['strategy','We test the idea, find the customer and plan what to do first.','Talk to us about strategy','/contact'],['branding','Logos, identity and graphics that work as one system.','Talk to us about branding','/contact'],['websites','Clear websites that bring the right people in, designed and built by us.','Talk to us about a website','/contact'],['products','Apps and tools built around how your business actually runs.','Talk to us about a product','/contact'],['partners','Introductions to the right companies, and help getting to an agreement.','Explore a partnership','/partnerships']];
-const img=n=>'/assets/img/why-'+n+'.webp',cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+/* Exploration only: "Why SOUL" and "What we do" as one section. ?v=1 or ?v=2 */
+(()=>{const v=new URLSearchParams(location.search).get('v')||window.__V||'1',R=document.documentElement;if(!/^[12]$/.test(v))return;R.classList.add('xl','o'+v);
+const st=document.getElementById('studio'),hero=document.getElementById('top'),I=n=>(window.__A||{})[n]||'/assets/img/'+n+'.webp',cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*t*(t*(t*6-15)+10),mob=()=>innerWidth<=760;
+const F=[['Strategy','We test the idea, find the customer and plan what to do first.'],['Branding','Logos, identity and graphics that work as one system.'],['Websites','Clear websites that bring the right people in, designed and built by us.'],['Products','Apps and tools built around how your business actually runs.']];
+const HEAD='<span class="label">Why SOUL?</span><h2 class="display">Good ideas need<br>more than ideas.</h2>',END='One team takes you from the first plan to the finished product.';
+const jump=y=>{const t=hero.offsetTop+y*innerHeight;window.__lenis?window.__lenis.scrollTo(t,{duration:1.2}):scrollTo({top:t,behavior:'smooth'})};
+/* the hero hands over the box (x,y,w,h) and how far it has opened (e) on every frame */
+let draw;window.__box=b=>draw&&draw(b);
+
 if(v==='1'){
- st.innerHTML=`<div class="s1" data-b="0"><div class="s1-t"><span class="label">Why SOUL?</span><h2 class="display" aria-label="Good ideas need more than ideas: strategy, branding, websites, products and partners"><span class="s1-a" aria-hidden="true">Good ideas need</span><span class="s1-w" aria-hidden="true"><b class="on">more than ideas.</b>${B.map(b=>`<b>${b[0]}.</b>`).join('')}</span></h2>
- <div class="s1-d"><p class="on">No juggling separate firms. SOUL is one team for everything.</p>${B.map(b=>`<p>${b[1]}<a href="${b[3]}">${b[2]}<i>${AR}</i></a></p>`).join('')}</div></div>
- <div class="s1-m">${B.map(b=>`<img src="${img(b[0])}" alt="">`).join('')}</div><div class="s1-s" aria-hidden="true">${B.map(()=>'<i></i>').join('')}</div></div>`;
- const s=st.firstElementChild,W=[...s.querySelectorAll('.s1-w b')],P=[...s.querySelectorAll('.s1-d p')],M=[...s.querySelectorAll('.s1-m img')],G=[...s.querySelectorAll('.s1-s i')],hero=document.getElementById('top');let c=-1;
- const up=()=>{const vh=innerHeight,y=-hero.getBoundingClientRect().top,L=hero.offsetHeight-vh,a=vh*1.32,p=cl((y-a)/(L-a),0,.9999),k=y<a?0:1+Math.floor(p*5);G.forEach((g,i)=>g.style.setProperty('--f',cl(p*5-i,0,1).toFixed(3)));if(k!==c){W.forEach((w,i)=>{w.classList.toggle('on',i===k);w.classList.toggle('up',i<k)});P.forEach((w,i)=>w.classList.toggle('on',i===k));M.forEach((m,i)=>{m.classList.toggle('on',i<=k-1);m.classList.toggle('now',i===k-1)});s.dataset.b=k?1:0;c=k}};
- addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+ const S0=1.42,HOLD=.40,OPEN=.52,ST=HOLD+OPEN;                        // screens of scroll: statement ends, each craft holds, the next one opens
+ st.innerHTML=`<div class="o1">${F.map((f,i)=>{const n='one-'+f[0].toLowerCase();return `<div class="o1-s q${i}"><picture><source media="(max-width:760px),(max-aspect-ratio:9/10)" srcset="${I(n+'-p')}"><img src="${I(n)}" alt=""></picture></div>`}).join('')}<div class="o1-g"></div>
+ <div class="o1-x"><div class="o1-t on">${HEAD}</div>${F.map(f=>`<div class="o1-t"><h3 class="display">${f[0]}</h3><p>${f[1]}</p></div>`).join('')}</div>
+ <div class="o1-n">${F.map((f,i)=>`<button type="button" class="q${i}"><span class="o1-i"><img src="${I('one-'+f[0].toLowerCase()+(i===1?'':'-p'))}" alt=""></span><b>${f[0]}</b><s></s></button>`).join('')}</div></div>`;
+ const g=st.firstElementChild,S=[...g.querySelectorAll('.o1-s')],P=S.map(s=>s.firstElementChild),T=[...g.querySelectorAll('.o1-t')],N=[...g.querySelectorAll('.o1-n button')],Q=N.map(n=>n.firstElementChild),nv=g.querySelector('.o1-n'),X=g.querySelector('.o1-x'),G=g.querySelector('.o1-g');let c=-2;
+ N.forEach((b,i)=>b.addEventListener('click',()=>jump(i?S0+i*ST+HOLD*.4:S0+.15)));
+ const put=(i,x,y,w,h,r,W,H)=>{const s=Math.max(w/W,h/H);S[i].style.clipPath=`inset(${y.toFixed(1)}px ${(W-x-w).toFixed(1)}px ${(H-y-h).toFixed(1)}px ${x.toFixed(1)}px round ${r.toFixed(1)}px)`;P[i].style.transform=`translate3d(${(x+w/2-W/2*s).toFixed(1)}px,${(y+h/2-H/2*s).toFixed(1)}px,0) scale(${s.toFixed(4)})`};
+ draw=({x,y,w,h,r,e,W,H,sy})=>{const q=(sy-S0)/ST,open=e>=1;
+  if(open){S[0].style.clipPath='none';P[0].style.transform=`scale(${mix(1,1.05,cl((sy-.9)/1.4)).toFixed(4)})`}else put(0,x,y,w,h,r,W,H);
+  const gr=open?g.getBoundingClientRect():0;
+  for(let i=1;i<4;i++){const t=cl((sy-S0-(i-1)*ST-HOLD)/OPEN);S[i].style.visibility=t>0?'visible':'hidden';if(!t)continue;
+   if(t>=1){S[i].style.clipPath='none';P[i].style.transform=`scale(${mix(1,1.05,cl((q-i)/.8)).toFixed(4)})`;continue}
+   const b=Q[i].getBoundingClientRect(),k=sm(t);put(i,mix(b.left-gr.left,0,k),mix(b.top-gr.top,0,k),mix(b.width,W,k),mix(b.height,H,k),mix(8,0,k),W,H)}
+  const ui=cl((e-.9)/.1);nv.style.opacity=X.style.opacity=G.style.opacity=ui;
+  const k=sy<S0?-1:Math.min(3,Math.floor((sy-S0+OPEN*.45)/ST));
+  N.forEach((b,i)=>b.style.setProperty('--f',cl(i?(sy-S0-i*ST+OPEN*.45)/ST:(sy-S0)/(ST-OPEN*.45)).toFixed(3)));
+  if(k!==c){T.forEach((t,i)=>{t.classList.toggle('on',i===k+1);t.classList.toggle('up',i<k+1)});N.forEach((b,i)=>b.classList.toggle('on',i===k));c=k}};
 }
+
 if(v==='2'){
- st.innerHTML='';sv.querySelector('.cr-top').innerHTML='<div class="s2-h"><span class="label">Why SOUL?</span><h2 class="display">Good ideas need<br>more than ideas.</h2></div><p class="cr-intro">No juggling separate firms. SOUL is one team that thinks it through, designs it, builds it and finds the partners to grow it.</p>';
+ /* x,y = centre of each print from the centre of its group, w = width; d: desktop (1440x900), m: phone (390x780) */
+ const D={0:[['s1',1.776,-452,-272,470],['s2',1.778,58,-300,430],['s4',1.776,506,-250,400],['s3',1.776,-500,262,390],['s5',1.778,-52,300,450],['s6',1.778,450,268,480]],
+  1:[['b2',1.414,-500,-250,410],['b4',1.778,-26,-298,470],['b1',1.501,470,-262,440],['b5',1,-585,262,250],['b3',1.333,-240,292,380],['b7',1.778,215,300,460],['b6',1.778,612,250,290]],
+  2:[['w1',1.6,-430,-262,520],['w4',1.6,118,-306,440],['w3',1.6,560,-240,360],['w5',1.6,-560,268,350],['w2',1.6,-120,292,470],['w7',1.6,398,288,470]],
+  3:[['p2',.45,-560,-214,196],['p1',.45,-318,-318,196],['p3',.45,-76,-352,196],['p4',.45,166,-352,196],['p6',.45,408,-318,196],['p7',.45,650,-214,196],['p8',.45,-430,372,196],['p5',.45,-150,392,196],['p4',.45,130,392,196],['p7',.45,410,372,196]]};
+ const M={0:[['s1',1.776,-24,-292,300],['s2',1.778,58,-142,250],['s3',1.776,-62,186,262],['s5',1.778,40,328,300]],
+  1:[['b2',1.414,-62,-280,270],['b5',1,136,-292,112],['b1',1.501,70,-138,216],['b4',1.778,-70,-128,0],['b3',1.333,-70,196,226],['b6',1.778,122,176,150],['b7',1.778,24,340,320]],
+  2:[['w1',1.6,-20,-284,320],['w4',1.6,64,-134,220],['w2',1.6,-54,186,270],['w7',1.6,34,334,300]],
+  3:[['p2',.45,-122,-232,112],['p1',.45,0,-262,112],['p4',.45,122,-232,112],['p3',.45,-122,264,112],['p5',.45,0,234,112],['p6',.45,122,264,112]]};
+ let ln,C,built;
+ st.innerHTML=`<div class="o2"><div class="o2-w"></div><div class="o2-h">${HEAD}<p>Strategy, branding, websites and products, from one team.</p></div><div class="o2-e"><h2 class="display">${END}</h2></div></div>`;
+ const g=st.firstElementChild,w=g.querySelector('.o2-w'),h=g.querySelector('.o2-h'),en=g.querySelector('.o2-e');
+ const build=()=>{const m=mob()||innerWidth/innerHeight<.9;if(built===m)return;built=m;g.classList.toggle('m',m);const A=m?M:D;
+  w.innerHTML=(m?'':'<svg class="o2-l" width="2260" height="1380" viewBox="-1130 -690 2260 1380"><path class="a" d="M-1130-690H1130V690H-1130"/><path class="b" pathLength="1" d="M-1130-690H1130V690H-1130"/></svg>')+F.map((f,i)=>`<div class="o2-c c${i}"><div class="o2-t"><h3 class="display">${f[0]}</h3><p>${f[1]}</p></div>${A[i].filter(a=>a[4]).map(a=>`<figure class="${a[0][0]==='p'?'ph':''}" data-x="${a[2]}" data-y="${a[3]}" style="width:${a[4]}px;aspect-ratio:${a[1]}"><img src="${I('two-'+a[0])}" alt="" decoding="sync"></figure>`).join('')}</div>`).join('');
+  ln=w.querySelector('.o2-l .b');C=[...w.querySelectorAll('.o2-c')].map(c=>({el:c,t:c.firstElementChild,f:[...c.querySelectorAll('figure')]}))};
+ build();addEventListener('resize',build);
+ const pos=(m)=>m?[[-262,-560],[262,-560],[262,560],[-262,560]]:[[-1130,-690],[1130,-690],[1130,690],[-1130,690]];
+ const A0=1.12,MV=.62,HO=.34,ST=MV+HO;
+ draw=({x,y,w:bw,h:bh,r,e,W,H,sy})=>{const m=built,PO=pos(m),k1=m?Math.min(W/390,H/790):Math.min(W/1440,H/880),k0=m?Math.min(W/930,H/2060):Math.max(W/3700,Math.min(W/3450,H/2250));
+  const p=cl((sy-A0)/ST,0,5),i=Math.min(4,Math.floor(p)),t=sm(cl((p-i)*ST/MV)),cam=j=>j<0||j>3?{x:0,y:0,s:k0}:{x:PO[j][0],y:PO[j][1],s:k1},a=cam(i-1),b=cam(i===4?9:i);
+  let s=Math.exp(mix(Math.log(a.s),Math.log(b.s),t));if(i>0&&i<4)s*=1-.3*Math.sin(Math.PI*t);
+  const cx=mix(a.x,b.x,t),cy=mix(a.y,b.y,t),z=e<1?Math.max(bw/W,bh/H):1,ox=e<1?x+bw/2:W/2,oy=e<1?y+bh/2:H/2;
+  g.style.clipPath=e<1?`inset(${y.toFixed(1)}px ${(W-x-bw).toFixed(1)}px ${(H-y-bh).toFixed(1)}px ${x.toFixed(1)}px round ${r.toFixed(1)}px)`:'none';
+  w.style.transform=`translate3d(${(ox-cx*s*z).toFixed(2)}px,${(oy-cy*s*z).toFixed(2)}px,0) scale(${(s*z).toFixed(5)})`;
+  if(ln){const z1=i<1?0:i>3?1:[0,2260,3640,5900][i-1]+[2260,1380,2260][i-1]*t;ln.style.strokeDashoffset=i<1?1:i>3?0:(1-z1/5900).toFixed(4)}
+  const near=j=>(i===j?t:0)+(i-1===j?1-t:0);
+  C.forEach((c,j)=>{const f=near(j),q=sm(cl(f*1.15-.1)),d=mix(.92,1,q);c.el.style.transform=`translate3d(${PO[j][0]}px,${PO[j][1]}px,0)`;
+   c.t.style.transform=`translate(-50%,-50%) scale(${mix(m?.7:.62,1,q).toFixed(4)})`;c.t.style.setProperty('--f',q.toFixed(3));
+   c.f.forEach((n,l)=>{const X=+n.dataset.x,Y=+n.dataset.y;n.style.transform=`translate3d(${(X*d).toFixed(1)}px,${(Y*d).toFixed(1)}px,0) translate(-50%,-50%)`})});
+  const o0=i===0?cl(1-t*3.2):0,zz=s/k0;h.style.opacity=o0;h.style.transform=`translate(-50%,-50%) translate3d(${(ox-W/2-cx*s*z).toFixed(1)}px,${(oy-H/2-cy*s*z).toFixed(1)}px,0) scale(${(zz*z).toFixed(4)})`;h.style.visibility=o0?'visible':'hidden';
+  const o1=i===4?cl((t-.62)/.38):0;en.style.opacity=o1;en.style.transform=`translate(-50%,-50%) scale(${mix(1.12,1,o1).toFixed(4)})`};
 }
-if(v==='3'){
- const cap=(b,t,i)=>`<a class="s3-c" href="${b[3]}" style="--i:${i}"><span class="s3-i"><img src="${img(b[0])}" alt=""></span><span class="s3-x">${t}</span></a>`;
- st.innerHTML=`<div class="s3"><span class="label">Why SOUL?</span><h2 class="display"><span class="r"><span class="m">Good ideas need</span> <span class="m">more than ideas.</span></span><span class="r"><span class="m">They need</span> <span class="m">${cap(B[0],"strategy,",0)}</span> <span class="m">${cap(B[1],"a brand,",1)}</span></span><span class="r"><span class="m">${cap(B[2],"a website,",2)}</span> <span class="m">${cap(B[3],"a product",3)}</span></span><span class="r"><span class="s3-l s3-and">and</span> ${cap(B[4],"the right partners.",4).replace("s3-c","s3-c lst")}</span></h2><div class="s3-f"><p>No juggling separate firms. One team for everything.</p><a class="s3-b" href="/venture-development">See how we work<i>${AR}</i></a></div></div>`;
- const s=st.firstElementChild,C=[...s.querySelectorAll('.s3-c')],hero=document.getElementById('top');
- const up=()=>{const vh=innerHeight,y=-hero.getBoundingClientRect().top,L=hero.offsetHeight-vh,a=vh*1.0,b=L-vh*.28,p=cl((y-a)/(b-a),0,1);C.forEach((c,i)=>c.classList.toggle('on',p>=(i+.35)/5.2));s.classList.toggle('and',p>=4.2/5.2);s.classList.toggle('end',p>=.98)};
- addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
-}
-const hero=document.getElementById('top'),I=n=>'/assets/img/'+n+'.webp',ez=t=>1-Math.pow(1-t,3);
-if(v>='4')R.classList.add('xl');
-const run=(a,b,f)=>{const up=()=>{const vh=innerHeight,y=-hero.getBoundingClientRect().top;f(cl((y/vh-a)/(b-a),0,1),y/vh)};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()};
-const TXT='SOUL is one team that thinks it through, designs it, builds it and finds the partners to grow it.';
-if(v==='4'){
- const T=[['websites','Websites','Bring the right people in','/contact'],['strategy','Strategy','Know what to do first','/contact'],['branding','Branding','Look like who you are','/contact'],['products','Products','Tools that fit how you run','/contact'],['partners','Partners','Meet the right companies','/partnerships']];
- st.innerHTML=`<div class="b4"><div class="b4-t b4-s"><span class="label">Why SOUL?</span><h2 class="display">Good ideas need<br>more than ideas.</h2><p>${TXT}</p></div>${T.map((t,i)=>`<a class="b4-t b4-${t[0]}" href="${t[3]}"><img src="${img(t[0])}" alt=""><span class="b4-l"><b>${t[1]}</b><em>${t[2]}</em></span><i>${AR}</i></a>`).join('')}</div>`;
- const g=st.firstElementChild,E=[...g.children];let D=[];const ms=()=>{const r=g.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;D=E.map(e=>[cx-(e.offsetLeft+e.offsetWidth/2),cy-(e.offsetTop+e.offsetHeight/2)])};ms();addEventListener('resize',ms);addEventListener('load',ms);
- run(.42,1.12,q=>E.forEach((e,i)=>{const k=ez(cl(q*1.35-(i?i*.05:0),0,1)),s=.16+.84*k;e.style.transform=k<1?`translate(${(D[i][0]*(1-k)).toFixed(1)}px,${(D[i][1]*(1-k)).toFixed(1)}px) scale(${s.toFixed(4)})`:'';e.style.opacity=cl(q*5,0,1)}));
-}
-if(v==='5'){
- const T=[['why-strategy','Business strategy','l'],['why-branding','Branding &amp; design','l'],['why-websites','Websites &amp; products','l'],['why-partners','Finding partners','r'],['home-9c88613798','Introductions','r'],['home-55117c852b','Planning next steps','r']];
- const ct=document.querySelector('.g-ct').cloneNode(true);
- st.innerHTML=`<div class="m5"><svg class="m5-n" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${['M20 24 H28 V50 H31.5','M24 50 H31.5','M20 79 H28 V50 H31.5','M80 24 H72 V50 H68.5','M76 50 H68.5','M80 79 H72 V50 H68.5'].map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg>${T.map((t,i)=>`<a class="m5-p p${i} ${t[2]}" href="${i<3?'/venture-development':'/partnerships'}"><span><img src="${I(t[0])}" alt=""></span><b>${t[1]}</b></a>`).join('')}<div class="m5-c"><span class="label">Why SOUL?</span><h2 class="display">Good ideas need<br>more than ideas.</h2><p>${TXT}</p></div></div>`;
- st.prepend(ct);const m=st.querySelector('.m5'),E=[...m.querySelectorAll('.m5-p')];let X=0,Y=0,tx=0,ty=0;
- run(.5,1.25,q=>{E.forEach((e,i)=>{const k=ez(cl(q*1.7-(i%3)*.16-(i>2?.08:0),0,1));e.style.setProperty('--k',k.toFixed(4))});m.style.setProperty('--q',cl(q*1.6-.6,0,1).toFixed(3));m.style.setProperty('--c',cl(q*3-.3,0,1).toFixed(3))});
- if(matchMedia('(hover:hover)').matches){addEventListener('pointermove',e=>{X=e.clientX/innerWidth-.5;Y=e.clientY/innerHeight-.5},{passive:true});const t=()=>{tx+=(X-tx)*.06;ty+=(Y-ty)*.06;m.style.setProperty('--x',tx.toFixed(4));m.style.setProperty('--y',ty.toFixed(4));requestAnimationFrame(t)};t()}
-}
-if(v==='6'){
- const T=[['','The idea'],['why6-plan','Strategy'],['why6-brand','Branding'],['why6-web','Website'],['why6-app','Product'],['why6-biz','The business']];
- st.innerHTML=`<div class="g6"><div class="g6-h"><span class="label">Why SOUL?</span><h2 class="display">Good ideas need<br>more than ideas.</h2><p>${TXT}</p></div><div class="g6-v"><ol class="g6-t">${T.map((t,i)=>`<li class="c${i}"><div class="g6-o">${i?`<img src="${I(t[0])}" alt="">`:'<p>Same-day delivery, on electric bikes.</p>'}</div><b>${t[1]}</b></li>`).join('')}</ol></div></div>`;
- const g=st.firstElementChild,E=[...g.querySelectorAll('li')],tr=g.querySelector('.g6-t'),vw=g.querySelector('.g6-v');
- run(.8,2.05,(q,y)=>{E.forEach((e,i)=>e.classList.toggle('on',y>.78&&q>=i*.17));const over=Math.max(0,tr.scrollWidth-vw.clientWidth);tr.style.transform=over?`translate3d(${(-over*cl((q-.12)/.8,0,1)).toFixed(1)}px,0,0)`:''});
-}
-const F=[['Strategy','We test the idea, find the customer and plan what to do first.'],['Branding','Logos, identity and graphics that work as one system.'],['Websites','Clear websites that bring the right people in, designed and built by us.'],['Products','Apps and tools built around how your business actually runs.']],WHY='One team takes you from the first plan to the finished product.';
-const jump=y=>{const t=hero.offsetTop+y*innerHeight;window.__lenis?window.__lenis.scrollTo(t,{duration:1.1}):scrollTo({top:t,behavior:'smooth'})},mob=()=>innerWidth<=760;
-if(v>'6')R.classList.add('xn');
-if(v==='7'){
- st.innerHTML=`<div class="f7"><div class="f7-m">${F.map((f,i)=>{const n='why7-'+f[0].toLowerCase();return `<div class="f7-s q${i}"><div class="f7-k"><picture><source media="(max-width:760px)" srcset="${I(n+'-m')}"><img src="${I(n)}" alt=""></picture></div></div>`}).join('')}</div><div class="f7-g"></div><div class="f7-b"><div class="f7-h"><div><span class="label">Why SOUL?</span><h2 class="display">Good ideas need<br>more than ideas.</h2></div><p>${WHY}</p></div><div class="f7-l">${F.map((f,i)=>`<button type="button"><s></s><b>${f[0]}</b><em><span>${f[1]}</span></em></button>`).join('')}</div></div></div>`;
- const S=[...st.querySelectorAll('.f7-s')],L=[...st.querySelectorAll('.f7-l button')],A0=1.05,SP=.62;let c=-1;
- L.forEach((b,i)=>b.addEventListener('click',()=>jump(A0+SP*(i+.35))));
- run(0,1,(q,y)=>{const p=cl((y-A0)/SP,0,3.999),k=Math.floor(p);L.forEach((b,i)=>b.style.setProperty('--f',cl((y-A0)/SP-i,0,1).toFixed(3)));if(k!==c){S.forEach((s,i)=>{s.classList.toggle('in',i<=k);s.classList.toggle('now',i===k)});L.forEach((b,i)=>b.classList.toggle('on',i===k));c=k}});
-}
-if(v==='8'){
- const Ob=[[234,480,400,275],[618,490,265,276],[1064,409,504,584],[1432,512,128,255]];
- st.innerHTML=`<div class="t8"><img class="t8-w" src="${I(innerWidth<=760?'why-table-m':'why-table')}" alt="A strategy document, a brand book, a laptop and a phone laid out on one table"><div class="t8-h"><span class="label">Why SOUL?</span><h2 class="display">Good ideas need<br>more than ideas.</h2><p>${WHY}</p></div>${F.map(f=>`<div class="t8-c"><b>${f[0]}</b><p>${f[1]}</p></div>`).join('')}</div>`;
- const g=st.firstElementChild,w=g.querySelector('.t8-w'),h=g.querySelector('.t8-h'),C=[...g.querySelectorAll('.t8-c')],sm=t=>t*t*t*(t*(t*6-15)+10);
- const cam=(k)=>{const W=innerWidth,H=g.clientHeight,m=mob();if(m&&k<0)return{x:400,y:470,s:W/800,cx:W/2,cy:H*.66};if(k<0||k>3){const s=m?W*.94/1480:Math.max(W/1536,H/1010);return{x:m?766:768,y:m?430:425,s,cx:W/2,cy:m?H*.66:H*.60}}
-  const o=Ob[k],s=m?Math.min(W*(k===3?.52:.84)/o[2],H*.5/o[3]):Math.min(W*.46/o[2],H*.60/o[3]);return{x:o[0],y:o[1],s,cx:W/2,cy:m?H*.40:H*.43}};
- run(0,1,(q,y)=>{const p=cl((y-1.12)/.62,0,mob()?4:5),i=Math.min(4,Math.floor(p)),t=sm(cl((p-i)/.62,0,1)),a=cam(i-1),b=cam(i===4?9:i),M=(u,v)=>u+(v-u)*t,s=Math.exp(M(Math.log(a.s),Math.log(b.s))),x=M(a.x,b.x),yy=M(a.y,b.y),cx=M(a.cx,b.cx),cy=M(a.cy,b.cy);
-  w.style.transform=`translate3d(${(cx-(x+500)*s).toFixed(1)}px,${(cy-(yy+250)*s).toFixed(1)}px,0) scale(${(s*2536/w.naturalWidth||s).toFixed(5)})`;
-  const wide=i===0?1-t:i===4?t:0;h.style.opacity=cl(wide*2-1,0,1);h.style.pointerEvents=wide>.6?'':'none';
-  C.forEach((c,n)=>{const o=Ob[n],f=(i===n?t:0)+(i-1===n?1-t:0),bx=cx+(o[0]-x)*s,by=cy+(o[1]+o[3]/2-yy)*s+(mob()?0:wide*(701-o[1]-o[3]/2)*s);c.style.transform=`translate3d(${bx.toFixed(1)}px,${(by+(mob()?14:22)).toFixed(1)}px,0) translateX(-50%)`;c.style.setProperty('--f',f.toFixed(3));c.style.opacity=cl(Math.max(f*1.6-.6,mob()?0:wide*1.8-.8),0,1)});
- });w.addEventListener('load',()=>dispatchEvent(new Event('scroll')));
-}
-if(v==='9'){
- const G=n=>'home-g-'+n,K=[['home-91c697e45c-rl','cs-rl-answers','home-f05352a735-rl','cs-rl-record','home-c69976ff51-rl'],[G('pa10'),'home-9d2e806ff2',G('nc-g4').replace('g-nc-g4','nc-g4'),G('pa12'),G('rl04'),'home-6f0967bf7a',G('pa13'),G('rl01')],[G('vc8'),'home-49c43b6085',G('rl00'),G('sp09'),'home-nc-g1',G('vc7'),G('xp3')],['why7-products-m',G('rl05'),'cs-rl-sc2-02','cs-rl-sc3-15','cs-rl-sc5-07','cs-rl-sc4-06','cs-rl-sc9-05','cs-rl-sc5-20']];K[3]=K[3].concat(K[3]);
- st.innerHTML=`<div class="w9"><div class="w9-h"><div><span class="label">Why SOUL?</span><h2 class="display">Good ideas need more than ideas.</h2></div><p>${WHY}</p></div><div class="w9-r">${F.map((f,i)=>`<button type="button" class="w9-b"><span class="w9-t"><b>${f[0]}</b><em>${f[1]}</em></span><span class="w9-s"><span class="w9-m ${i%2?'rv':''}">${[0,1].map(()=>K[i].map(n=>`<img src="${I(n)}" alt="" loading="lazy" decoding="async">`).join('')).join('')}</span></span></button>`).join('')}</div></div>`;
- const L=[...st.querySelectorAll('.w9-b')],A0=1.0,SP=.55;let c=-1;L.forEach((b,i)=>b.addEventListener('click',()=>jump(A0+SP*(i+.4))));
- run(0,1,(q,y)=>{const k=Math.floor(cl((y-A0)/SP,0,3.999));if(k!==c){L.forEach((b,i)=>b.classList.toggle('on',i===k));c=k}});
-}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href$="#services"]');if(a&&hero.offsetHeight){e.preventDefault();e.stopImmediatePropagation();jump(1)}},true);
 })();
