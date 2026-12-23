@@ -2248,21 +2248,21 @@ a.dr{text-decoration:none}
 .xl .studio h2,.xl .studio h3{margin:0;font-weight:600;letter-spacing:-.045em;line-height:1}
 .xl .studio .label{opacity:1}.xl .studio button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .xl .ha-show{z-index:4}.xl .ha-show-in{transition:opacity .5s ease 1.6s,scale .8s cubic-bezier(.34,1.56,.64,1) 1.6s}
-/* list on the left, flip pad on the right */
-.fp .hero{height:560vh}.fp .ha-show-in{background:var(--light)!important}
-.fp-r{position:absolute;inset:0;overflow:hidden;background:var(--light);color:var(--ink)}
-.fp-r h2{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;will-change:transform,opacity;font-size:clamp(52px,min(6.7vw,12vh),132px);color:var(--ink)}
-.fp-r .label{color:rgba(11,11,10,.62)!important}.fp-k{position:absolute;left:var(--gutter)}
-.fp-b{position:absolute;inset:0;padding:0 var(--gutter);pointer-events:none}.fp-b .label,.fp-b p{position:absolute;left:0;right:0;text-align:center}.fp-b .label{top:calc(var(--y) - var(--h) - 68px)}.fp-b p{top:calc(var(--y) + var(--h) - 2px);margin:0;font-size:clamp(17px,1.45vw,23px);line-height:1.45;color:rgba(11,11,10,.76)}
-.fp-p{position:absolute;overflow:hidden;background:#13211a}.fp-s{position:absolute;inset:0;will-change:transform}.fp-s img{position:absolute;display:block;height:auto;max-width:none}.fp-s canvas{position:absolute;inset:0;width:100%;height:100%}
-.fp-l{position:absolute;left:var(--gutter);width:calc(45vw - var(--gutter)*2);bottom:clamp(28px,5vh,56px);margin:0;padding:0;list-style:none;visibility:hidden}.fp-l.in{visibility:visible}
-.fp-l li{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .8s var(--ease)}.fp-l.in li{opacity:1;transform:none}.fp-l li:nth-child(2){transition-delay:.06s}.fp-l li:nth-child(3){transition-delay:.12s}.fp-l li:nth-child(4){transition-delay:.18s}
-.fp-l button{display:block;width:100%}.fp-l b{display:block;font-weight:600;font-size:clamp(44px,min(6.1vw,10.4vh),118px);line-height:1.12;letter-spacing:-.05em}
-.fp-l i{display:inline-block;font-style:normal;padding:0 .13em .05em;margin-left:-.13em;border-radius:.09em;color:rgba(11,11,10,.3);background:linear-gradient(var(--green),var(--green)) 0 0/0 100% no-repeat;transition:background-size .7s var(--inout),color .4s ease,margin .7s var(--inout)}
-.fp-l .on i{color:var(--ink);background-size:100% 100%;margin-left:0}@media (hover:hover){.fp-l button:hover i{color:var(--ink)}}
-.fp-l span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}.fp-l .on span{grid-template-rows:1fr}.fp-l em{overflow:hidden;font-style:normal;font-size:clamp(16px,1.3vw,21px);line-height:1.45;max-width:36ch;color:rgba(11,11,10,.78);opacity:0;transition:opacity .35s ease}.fp-l .on em{opacity:1;transition-delay:.2s}.fp-l em::before{content:"";display:block;height:12px}.fp-l em::after{content:"";display:block;height:14px}
-.m .fp-l{left:20px;width:auto;right:20px;bottom:clamp(14px,3svh,34px)}.m .fp-l b{font-size:min(13.4vw,6.9svh);line-height:1.13}.m .fp-l em{font-size:16.5px;max-width:34ch}.m .fp-l em::before{height:7px}.m .fp-l em::after{height:9px}
-.fp-r.m h2{font-size:min(11.2vw,84px)}.m .fp-b p{padding:0 34px;font-size:17.5px}
+/* four words on the left, what belongs to each on the right, on SOUL's green */
+.g3 .hero{height:590vh}.g3 .ha-show-in{background:#F6F4EE!important}
+.g-r{position:absolute;inset:0;overflow:hidden;background:var(--green);color:var(--ink)}.g-pt{position:absolute;left:0;top:0;width:100%;height:165%;pointer-events:none}.g-pt path{fill:none;stroke:rgba(11,11,10,.13);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-dasharray:1px 1px;stroke-dashoffset:calc((1 - var(--o,0))*1px)}.g-pt path.mj{stroke:rgba(11,11,10,.24);stroke-width:1.3}.g-c{position:absolute;inset:0;width:100%;height:100%}
+.g-r h2{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;will-change:transform,opacity;font-size:clamp(52px,min(6.7vw,12vh),132px);color:var(--ink)}
+.g-r .label{color:rgba(11,11,10,.72)!important}.g-k{position:absolute;left:var(--gutter)}
+.g-b{position:absolute;inset:0;padding:0 var(--gutter);pointer-events:none}.g-b .label,.g-b p{position:absolute;left:0;right:0;text-align:center}.g-b .label{top:calc(var(--y) - var(--h) - 68px)}.g-b p{top:calc(var(--y) + var(--h) - 2px);margin:0;font-size:clamp(17px,1.45vw,23px);line-height:1.45;color:rgba(11,11,10,.82)}
+.g-l{position:absolute;left:var(--gutter);width:min(40vw,620px);bottom:clamp(28px,5vh,56px);margin:0;padding:0;list-style:none;visibility:hidden}.g-l.in{visibility:visible}
+.g-l li{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .8s var(--ease)}.g-l.in li{opacity:1;transform:none}.g-l li:nth-child(2){transition-delay:.06s}.g-l li:nth-child(3){transition-delay:.12s}.g-l li:nth-child(4){transition-delay:.18s}
+.g-l button{display:block;width:100%}.g-l b{display:block;font-weight:600;font-size:clamp(44px,min(6.1vw,10.4vh),118px);line-height:1.12;letter-spacing:-.05em}
+.g-l i{display:inline-block;font-style:normal;padding:0 .13em .05em;margin-left:-.13em;border-radius:.09em;color:rgba(11,11,10,.36);background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat;transition:background-size .7s var(--inout),color .4s ease,margin .7s var(--inout)}
+.g-l .on i{color:var(--green);background-size:100% 100%;margin-left:0}@media (hover:hover){.g-l li:not(.on) button:hover i{color:var(--ink)}}
+.g-l span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}.g-l .on span{grid-template-rows:1fr}.g-l em{overflow:hidden;font-style:normal;font-size:clamp(16px,1.3vw,21px);line-height:1.45;max-width:34ch;color:rgba(11,11,10,.86);opacity:0;transition:opacity .35s ease}.g-l .on em{opacity:1;transition-delay:.2s}.g-l em::before{content:"";display:block;height:12px}.g-l em::after{content:"";display:block;height:14px}
+.g-r.m .g-l{left:20px;width:auto;right:20px;bottom:clamp(14px,3svh,34px)}.m .g-l b{font-size:min(13.4vw,6.9svh);line-height:1.13}.m .g-l em{font-size:16.5px}.m .g-l em::before{height:7px}.m .g-l em::after{height:9px}
+.g-r.m h2{font-size:min(11.2vw,84px)}.m .g-b p{padding:0 34px;font-size:17.5px}
+.g-w{position:absolute;left:0;top:0;pointer-events:none;box-shadow:0 0 0 2px var(--ink)}.g-w i{position:absolute;width:9px;height:9px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.g-w i:nth-child(1){left:-5px;top:-5px}.g-w i:nth-child(2){right:-5px;top:-5px}.g-w i:nth-child(3){left:-5px;bottom:-5px}.g-w i:nth-child(4){right:-5px;bottom:-5px}
 </style>
 </head>
 <body>
@@ -2796,7 +2796,7 @@ a.dr{text-decoration:none}
 
 <div class="review" id="review"><button type="button" id="replay">↻ Replay intro</button><button type="button" id="hideBar" aria-label="Hide (press H to bring back)">×</button></div>
 
-<script src="/assets/js/explore.js?v=13fb3815"></script>
+<script src="/assets/js/explore.js?v=38fd8eb3"></script>
 <script>
 (() => {
   const GREEN = '#B5EB5B';
@@ -2943,7 +2943,7 @@ a.dr{text-decoration:none}
     inn.style.width = qr.width.toFixed(1) + 'px'; inn.style.height = qr.height.toFixed(1) + 'px';
     if (root.classList.contains('xl')) { // the white SOUL card itself grows, then becomes the picture
       const b = window.__bx; if (b) { inn.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`; inn.style.width = b.w.toFixed(1) + 'px'; inn.style.height = b.h.toFixed(1) + 'px'; }
-      haShow.style.opacity = (1 - clamp((p - 0.42) / 0.2, 0, 1)).toFixed(3); nav.classList.toggle('on-photo', p < 0.55); hdBg.style.setProperty('--dim', (clamp(p * 1.6, 0, 1) * 0.6).toFixed(3)); return;
+      haShow.style.opacity = (1 - clamp((p - (root.classList.contains('v1') ? 0.13 : 0.5)) / 0.12, 0, 1)).toFixed(3); nav.classList.toggle('on-photo', p < 0.55); hdBg.style.setProperty('--dim', (clamp(p * 1.6, 0, 1) * 0.6).toFixed(3)); return;
     }
     // the white card dissolves into the field while the window is still box-sized,
     // so by the time it opens there is nothing left to swap
@@ -3285,8 +3285,8 @@ void main(){
     // Green section + services
     const gr = green.getBoundingClientRect(), wr = work.getBoundingClientRect(), ar = apr.getBoundingClientRect();
     const onGreen = gr.top < 56 && gr.bottom > 56, onLight = ['testimonials', 'faq'].some((id) => { const g = $(id).getBoundingClientRect(); return g.top < 56 && g.bottom > 56; }) || (wr.top < 56 && wr.bottom > 56) || (ar.top < 56 && ar.bottom > 56) || (() => { const g = $('who').getBoundingClientRect(); return g.top < 56 && g.bottom > 56; })() || (() => { const g = $('gallery').getBoundingClientRect(); return g.top < 56 && g.bottom > 56; })();
-    nav.classList.toggle('on-green', onGreen);
-    nav.classList.toggle('on-light', onLight || (root.classList.contains('fp') && p1 > .8 && hero.getBoundingClientRect().bottom > 60));
+    nav.classList.toggle('on-green', onGreen || (root.classList.contains('g3') && p1 > .8 && hero.getBoundingClientRect().bottom > 60));
+    nav.classList.toggle('on-light', onLight);
     nav.classList.toggle('solid', !onGreen && !onLight && hero.getBoundingClientRect().bottom < 70);
     const glr = $('gallery').getBoundingClientRect(); if (glr.top < vh * 0.7) $('gallery').classList.add('on');
     if (ar.top < vh * 0.62) apr.classList.add('on'); else if (ar.top > vh * 0.95) apr.classList.remove('on');
