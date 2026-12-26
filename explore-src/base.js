@@ -1,5 +1,5 @@
 export const R=document.documentElement,st=document.getElementById('studio'),hero=document.getElementById('top');
-export const I=n=>(window.__A||{})[n]||'/assets/img/'+n+'.webp?v=r20',cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*t*(t*(t*6-15)+10);
+export const I=n=>(window.__A||{})[n]||'/assets/img/'+n+'.webp?v=r21',cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*t*(t*(t*6-15)+10);
 const F=[['Strategy','We test the idea, find the customer and plan what to do first.'],['Branding','Logos, identity and graphics that work as one system.'],['Websites','Clear websites that bring the right people in, designed and built by us.'],['Products','Apps and tools built around how your business actually runs.']];
 /* screens of scroll: the statement, its move to the left, then each word holds and the right side changes */
 const S1=1.4,S2=2.2,HOLD=.34,TURN=.5,ST=HOLD+TURN;
