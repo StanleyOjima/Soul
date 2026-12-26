@@ -15,7 +15,7 @@ for i,(a,b) in enumerate(q):
     h+=f'<div style="left:{i*320}px;bottom:0;width:320px;height:{H}px;background:{bg};color:{tc};padding:26px 26px 0 28px"><div style="font-size:17px;opacity:.75">{a}</div><div style="font-size:33px;line-height:1.08;letter-spacing:-.04em;margin-top:10px;max-width:250px">{b}</div><div style="position:absolute;left:24px;bottom:18px;font-size:112px;letter-spacing:-.07em;line-height:1;opacity:{1 if last else .2}">{i+1}</div></div>'
 gr=lambda a:f'<div style="inset:0;background:{a}"></div>'
 R=[R1,
-f'<div class="b"><img class="bg" src="v2-r2.png"><div style="inset:0;background:radial-gradient(95% 105% at 0% 100%,rgba(1,18,18,.97) 30%,rgba(1,18,18,.8) 48%,rgba(1,18,18,0) 78%)"></div><h2 style="left:66px;bottom:56px;font-size:104px">Tunde is<br>almost there.</h2></div>',
+f'<div class="b"><img class="bg" src="v2-r2.png"><div style="inset:0;background:radial-gradient(95% 105% at 0% 100%,rgba(1,18,18,.97) 30%,rgba(1,18,18,.8) 48%,rgba(1,18,18,0) 78%)"></div><h2 style="left:66px;bottom:56px;font-size:104px">Peter is<br>almost there.</h2></div>',
 f'<div class="b"><img class="bg" src="v2-r3.png"><div style="left:985px;top:352px;width:545px">{re.sub(r"<g transform=.translate.0 -202.50.. scale.17.5515..>.*?</g></g>","",logo,flags=re.S) if False else "@WM@"}</div><div style="right:66px;bottom:58px;text-align:right;font-size:36px;letter-spacing:-.035em;line-height:1.12">Runs on electricity,<br>not petrol.</div></div>',
 f'<div class="b" style="color:#023433"><img class="bg" src="v2-r4.png"><h2 style="left:0;right:0;top:334px;text-align:center;font-size:88px">Delivery you can<br>run a business on.</h2><div style="left:0;right:0;bottom:44px;display:flex;justify-content:center">{rl("#023433","#F7FFFF","c")}</div></div>',
 f'<div class="b"><img class="bg" src="v2-r5.png"></div>',
@@ -32,8 +32,8 @@ import subprocess
 R[2]=R[2].replace('@WM@',f'<div style="clip-path:inset(-20px 0 -60px 0);width:545px;height:206px;position:relative"><div style="position:absolute;right:0;top:0;width:{545*3368.9/2370:.0f}px">{logo.replace("#DAF3F3","#F7FFFF").replace("#63AAAB","#F7FFFF").replace("rp","rz").replace("<svg ","<svg style=&quot;display:block;width:100%&quot; ").replace("&quot;",chr(34)).replace("style="+chr(34)*2,"",1) if False else logo.replace("#DAF3F3","#F7FFFF").replace("rp","rz").replace(" style="+chr(34)*2," width="+chr(34)+"100%"+chr(34))}</div></div>')
 OP5='<div class="b"><img class="bg" src="v2-r5e.png"></div>'
 # two options for board 2
-OP={'pic':'<div class="b"><img class="bg" src="g-pan2.jpg"><div style="inset:0;background:linear-gradient(0deg,rgba(3,20,20,.86) 0%,rgba(3,20,20,.55) 26%,rgba(3,20,20,0) 58%)"></div><h2 style="left:66px;bottom:56px;font-size:104px">Tunde is<br>almost there.</h2></div>',
-'map':'<div class="b"><img class="bg" src="v2-rm.png"><h2 style="left:66px;bottom:56px;font-size:104px">Tunde is<br>almost there.</h2><div style="right:40px;bottom:30px;font-size:13px;opacity:.6">Map data © OpenStreetMap contributors</div></div>'}
+OP={'pic':'<div class="b"><img class="bg" src="g-pan2.jpg"><div style="inset:0;background:linear-gradient(0deg,rgba(3,20,20,.86) 0%,rgba(3,20,20,.55) 26%,rgba(3,20,20,0) 58%)"></div><h2 style="left:66px;bottom:56px;font-size:104px">Peter is<br>almost there.</h2></div>',
+'map':'<div class="b"><img class="bg" src="v2-rm.png"><h2 style="left:66px;bottom:56px;font-size:104px">Peter is<br>almost there.</h2><div style="right:40px;bottom:30px;font-size:13px;opacity:.6">Map data © OpenStreetMap contributors</div></div>'}
 R[1]=OP['map']
 open('b.html','w').write(f'<meta charset="utf-8"><style>{css}</style>'+''.join(f'<div id="r{i+1}" class="rl">{x}</div>' for i,x in enumerate(R))+''.join(f'<div id="n{i+1}" class="nc">{x}</div>' for i,x in enumerate(N)))
 
