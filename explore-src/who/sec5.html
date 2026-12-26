@@ -1,0 +1,95 @@
+<style>
+.qa a,.qb a{text-decoration:none;color:inherit}.q span{display:block}.q .q-s{text-wrap:pretty}.q .q-a{display:inline-flex;align-items:center;gap:12px;font:600 14px var(--ui)}
+.q-a svg{transition:transform .45s var(--ease)}.q:hover .q-a svg{transform:translateX(4px)}
+.q-p{overflow:hidden}.q-p img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}.q:hover .q-p img{transform:scale(1.04)}
+.q-h{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+body:not([data-w="1"]) .wp,body:not([data-w="2"]) .qa,body:not([data-w="3"]) .qb{display:none!important}
+/* 2 checkerboard: picture, words, picture, words; then the other way round */
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.qa .q{display:contents}
+.qa .q-p,.qa .q-t{height:clamp(320px,25.5vw,440px)}
+.qa .q:nth-child(n+3) .q-p{order:4}.qa .q:nth-child(3) .q-t{order:3}.qa .q:nth-child(4) .q-t{order:5}.qa .q:nth-child(4) .q-p{order:6}
+.qa .q-t{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(18px,1.8vw,30px);background:#fff}
+.qa .q:nth-child(2) .q-t{background:var(--ink);color:#F6F4EE}.qa .q:nth-child(3) .q-t{background:var(--ink);color:#F6F4EE}.qa .q:nth-child(1) .q-t{background:var(--green)}
+.qa .q-h{font-size:clamp(23px,2vw,36px)}.qa .q-s{font-size:16px;line-height:1.48;opacity:.8}.qa .q .q-l,.qb .q .q-l{margin-top:auto;font-size:14px;line-height:1.5}.qa .q-l{opacity:.8}.qb .q-l{color:rgba(246,244,238,.7)}.qa .q .q-a{margin-top:2px}
+.qa .q:nth-child(1) img{object-position:36% 50%}.qa .q:nth-child(2) img{object-position:12% 50%}.qa .q:nth-child(3) img{object-position:52% 50%}.qa .q:nth-child(4) img{object-position:50% 50%}
+/* 3 four portraits, edge to edge */
+body[data-w="3"] .who3{padding-bottom:0}
+.qb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(var(--gutter)*-1);gap:0;background:var(--ink)}
+.qb .q{position:relative;height:clamp(520px,47vw,820px);overflow:hidden;color:#F6F4EE}
+.qb .q+.q{box-shadow:-1px 0 0 rgba(246,244,238,.22)}
+.qb .q .q-p{position:absolute;inset:0}
+.qb .q .q-p::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0B0B0A 0,#0B0B0A 24%,rgba(11,11,10,.9) 36%,rgba(11,11,10,.42) 50%,rgba(11,11,10,0) 66%)}
+.qb .q .q-t{position:absolute;left:0;right:0;bottom:0;height:46%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:0 clamp(16px,2vw,34px) clamp(20px,2.2vw,36px)}
+.qb .q:first-child .q-t{padding-left:var(--gutter)}
+.qb .q-h{font-size:clamp(23px,2.05vw,38px);min-height:2.16em}.qb .q-s{font-size:16px;line-height:1.48;color:rgba(246,244,238,.82)}.qb .q .q-a{margin-top:2px;color:var(--green)}
+.qb .q:nth-child(1) img{object-position:26% 50%}.qb .q:nth-child(2) img{object-position:11% 50%}.qb .q:nth-child(3) img{object-position:90% 50%}.qb .q:nth-child(4) img{object-position:65% 50%}
+.qb .q .q-p img{height:78%}
+@media (max-width:900px){
+ .qa .q .q-l,.qb .q .q-l{display:none}
+ .qa{grid-template-columns:1fr 1fr;margin:0 calc(var(--gutter)*-1)}
+ .qa .q-p,.qa .q-t{height:226px;order:0!important}
+ .qa .q:nth-child(even) .q-t{order:0}
+ .qa .q:nth-child(1) .q-p{order:1!important}.qa .q:nth-child(1) .q-t{order:2!important}.qa .q:nth-child(2) .q-t{order:3!important}.qa .q:nth-child(2) .q-p{order:4!important}.qa .q:nth-child(3) .q-p{order:5!important}.qa .q:nth-child(3) .q-t{order:6!important}.qa .q:nth-child(4) .q-t{order:7!important}.qa .q:nth-child(4) .q-p{order:8!important}
+ .qa .q-t{padding:18px 14px 16px 18px;gap:8px}.qa .q-h{font-size:20px}.qa .q-s{font-size:14.5px;line-height:1.4}
+ .qa .q .q-a{display:none}
+ .qa .q:nth-child(3) .q-t{background:#fff;color:var(--ink)}.qa .q:nth-child(4) .q-t{background:var(--green);color:var(--ink)}.qa .q:nth-child(1) .q-t{background:var(--green)}
+ .qa .q:nth-child(4) .q-t{background:var(--ink);color:#F6F4EE}
+ .qb{grid-template-columns:1fr 1fr}.qb .q{height:372px}.qb .q .q-t{height:44%;padding:0 12px 0 16px!important;gap:7px}.qb .q-h{font-size:19px;min-height:0}.qb .q-s{font-size:14px;line-height:1.4}.qb .q .q-a{display:none}
+ .qb .q:nth-child(n+3){box-shadow:0 -1px 0 rgba(246,244,238,.22)}
+}
+.wsw{position:fixed;z-index:9999;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:5px;border-radius:99px;background:#0B0B0A;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.3)}
+.wsw button{border:0;border-radius:99px;min-height:40px;padding:0 15px;background:none;color:#fff;font:600 14px var(--ui);cursor:pointer;white-space:nowrap}.wsw button.on{background:var(--green);color:#0B0B0A}
+
+.wsw i{width:1px;height:22px;background:rgba(255,255,255,.3);margin:0 3px}.wsw button.f.on{background:#fff}@media(max-width:900px){.wsw button{padding:0 11px;font-size:13px}}
+</style>
+<section class="who3 wrap" id="who"><div class="wh-head"><span class="label">Who we work with</span><h2 class="display" data-split>Wherever you’re starting from.</h2><p>Most of the people we help start from one of these four places.</p></div>
+<div class="wp" id="wp">
+    <article class="wp-p on" data-i="0" tabindex="0" aria-expanded="true">
+      <img class="wp-bg" data-i="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async">
+      <div class="wp-shut" aria-hidden="true"><span class="wp-n">01</span><span class="wp-vt display">Founders with an idea</span><span class="wp-plus">+</span></div>
+      <div class="wp-open">
+        <span class="wp-n">01</span>
+        <h3 class="display">Founders with an idea</h3>
+        <p>You have an idea and want to know whether, and how, to build it.</p>
+        <ul><li>Business ideas and planning</li><li>Customer and market research</li><li>Branding and design</li></ul>
+        <a class="wp-cta" href="/contact" data-door="build">Let’s talk <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></a>
+      </div>
+    </article>
+    <article class="wp-p" data-i="1" tabindex="0" aria-expanded="false">
+      <img class="wp-bg" data-i="2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async">
+      <div class="wp-shut" aria-hidden="true"><span class="wp-n">02</span><span class="wp-vt display">Business owners</span><span class="wp-plus">+</span></div>
+      <div class="wp-open">
+        <span class="wp-n">02</span>
+        <h3 class="display">Business owners</h3>
+        <p>Parts of your business aren’t working as well as they could.</p>
+        <ul><li>Business strategy</li><li>Business processes and systems</li><li>Websites and digital products</li></ul>
+        <a class="wp-cta" href="/contact" data-door="build">Let’s talk <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></a>
+      </div>
+    </article>
+    <article class="wp-p" data-i="2" tabindex="0" aria-expanded="false">
+      <img class="wp-bg" data-i="3" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async">
+      <div class="wp-shut" aria-hidden="true"><span class="wp-n">03</span><span class="wp-vt display">Organisations with a new initiative</span><span class="wp-plus">+</span></div>
+      <div class="wp-open">
+        <span class="wp-n">03</span>
+        <h3 class="display">Organisations with a new initiative</h3>
+        <p>You have an opportunity and need a credible plan, and people who can deliver it.</p>
+        <ul><li>Business strategy</li><li>Websites and digital products</li><li>Launch and implementation support</li></ul>
+        <a class="wp-cta" href="/contact" data-door="build">Let’s talk <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></a>
+      </div>
+    </article>
+    <article class="wp-p" data-i="3" tabindex="0" aria-expanded="false">
+      <img class="wp-bg" data-i="4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async">
+      <div class="wp-shut" aria-hidden="true"><span class="wp-n">04</span><span class="wp-vt display">Companies looking for a partner</span><span class="wp-plus">+</span></div>
+      <div class="wp-open">
+        <span class="wp-n">04</span>
+        <h3 class="display">Companies looking for a partner</h3>
+        <p>You could achieve more by working with the right company.</p>
+        <ul><li>Finding suitable business partners</li><li>Making business introductions</li><li>Supporting partnership discussions</li></ul>
+        <a class="wp-cta" href="/contact" data-door="partner">Let’s talk <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></a>
+      </div>
+    </article>
+  </div>
+<div class="qa"><a class="q" href="/contact" data-door="build"><span class="q-p"><img data-i="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Founders with an idea</span><span class="q-s">You have an idea and want to know whether, and how, to build it.</span><span class="q-l"><span>Business ideas and planning</span><span>Customer and market research</span><span>Branding and design</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a><a class="q" href="/contact" data-door="build"><span class="q-p"><img data-i="2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Business owners</span><span class="q-s">Parts of your business aren’t working as well as they could.</span><span class="q-l"><span>Business strategy</span><span>Business processes and systems</span><span>Websites and digital products</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a><a class="q" href="/contact" data-door="build"><span class="q-p"><img data-i="3" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Organisations with a new initiative</span><span class="q-s">You have an opportunity and need a credible plan, and people who can deliver it.</span><span class="q-l"><span>Business strategy</span><span>Websites and digital products</span><span>Launch and implementation support</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a><a class="q" href="/contact" data-door="partner"><span class="q-p"><img data-i="4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Companies looking for a partner</span><span class="q-s">You could achieve more by working with the right company.</span><span class="q-l"><span>Finding suitable business partners</span><span>Making business introductions</span><span>Supporting partnership discussions</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a></div><div class="qb"><a class="q" href="/contact" data-door="build"><span class="q-p"><img data-i="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Founders with an idea</span><span class="q-s">You have an idea and want to know whether, and how, to build it.</span><span class="q-l"><span>Business ideas and planning</span><span>Customer and market research</span><span>Branding and design</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a><a class="q" href="/contact" data-door="build"><span class="q-p"><img data-i="2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Business owners</span><span class="q-s">Parts of your business aren’t working as well as they could.</span><span class="q-l"><span>Business strategy</span><span>Business processes and systems</span><span>Websites and digital products</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a><a class="q" href="/contact" data-door="build"><span class="q-p"><img data-i="3" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Organisations with a new initiative</span><span class="q-s">You have an opportunity and need a credible plan, and people who can deliver it.</span><span class="q-l"><span>Business strategy</span><span>Websites and digital products</span><span>Launch and implementation support</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a><a class="q" href="/contact" data-door="partner"><span class="q-p"><img data-i="4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></span><span class="q-t"><span class="q-h">Companies looking for a partner</span><span class="q-s">You could achieve more by working with the right company.</span><span class="q-l"><span>Finding suitable business partners</span><span>Making business introductions</span><span>Supporting partnership discussions</span></span><span class="q-a">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span></span></a></div></section><div class="wsw" role="group" aria-label="Preview options"><button data-k="1">Now</button><button data-k="2">A</button><button data-k="3">B</button><i></i><button class="f" data-f="wc">Colour</button><button class="f" data-f="wb">B&amp;W</button><button class="f" data-f="wf">Effect</button></div><script>document.body.dataset.w='2';addEventListener('DOMContentLoaded',()=>{const B=document.body,b=[...document.querySelectorAll('.wsw [data-k]')],F=[...document.querySelectorAll('.wsw .f')],SR={"wc1":"/assets/img/wc-1.webp","wc2":"/assets/img/wc-2.webp","wc3":"/assets/img/wc-3.webp","wc4":"/assets/img/wc-4.webp","wb1":"/assets/img/wb-1.webp","wb2":"/assets/img/wb-2.webp","wb3":"/assets/img/wb-3.webp","wb4":"/assets/img/wb-4.webp","wf1":"/assets/img/wf-1.webp","wf2":"/assets/img/wf-2.webp","wf3":"/assets/img/wf-3.webp","wf4":"/assets/img/wf-4.webp"},fx=f=>{F.forEach(x=>x.classList.toggle('on',x.dataset.f===f));document.querySelectorAll('#who img[data-i]').forEach(m=>m.src=SR[f+m.dataset.i])};
+const go=(k,j)=>{B.dataset.w=k;b.forEach(x=>x.classList.toggle('on',x.dataset.k==k));window.dispatchEvent(new Event('resize'));if(j)setTimeout(()=>{const y=document.getElementById('who').getBoundingClientRect().top+scrollY;window.__lenis?(window.__lenis.resize&&window.__lenis.resize(),window.__lenis.scrollTo(y,{immediate:true,force:true})):scrollTo(0,y)},80)};
+b.forEach(x=>x.onclick=()=>go(x.dataset.k,1));F.forEach(x=>x.onclick=()=>fx(x.dataset.f));fx('wb');go('2');addEventListener('load',()=>setTimeout(()=>go('2',1),900))});</script>
