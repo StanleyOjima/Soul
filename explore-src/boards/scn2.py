@@ -163,12 +163,12 @@ if which=='r4':   # parcels going round the track, seen from above
     std(); cam((0,-7.6,15.2),(0,-.1,0),42)
 if which=='r5':   # two phones, customer and rider
     world('000000',0); floor(mat('f','0B2C2C',.0,.42)); I='/home/claude/soul/assets/img/cs-rl-'
-    for i,(im,x,y,rz,z) in enumerate(((D+'s-cust.png',-1.5,.0,-14,.0),(D+'s-welcome.png',1.5,-.12,-14,.0))):
+    for i,(im,x,y,rz,z) in enumerate(((D+'s-elec.png',-2.72,.06,-12,.0),(D+'s-two.png',0.0,.0,-12,.0),(D+(sys.argv[5] if len(sys.argv)>5 else 's-batt')+'.png',2.72,-.10,-12,.0))):
         W_,H_=2.02,4.32; r=.33; body=prism(rbox(W_,H_,r),.23,mat('ti','8A9494',1,.28),.055,6); gl=prism(rbox(W_-.05,H_-.05,r-.02),.02,mat('gl','020404',0,.06),.008,2,.222); sn=plane(W_-.15,H_-.15,scr(im,1.0),r-.07); sn.location=(0,0,.2445); isl=prism(rbox(.52,.15,.074),.002,mat('is','000000',0,.2),.0005,1,.2455); isl.location=(0,H_/2-.23,0)
         b1=prism(box(-.02,-.3,.02,.3),.09,mat('bt','8A9494',1,.3),.015,3,.07); b1.location=(W_/2+.004,.75,0)
         empty([body,gl,sn,isl,b1],X.Translation((x,y,.62+i*.0))@X.Rotation(math.radians(rz),4,'Z')@X.Rotation(math.radians(-7),4,'Y')@X.Rotation(math.radians(6),4,'X'))
     area((-7,5,5),(0,0,.4),3,900,'8FD8D8',1.2); area((7,4,4),(0,0,.4),3,700,'DAF3F3',1.0); area((-2,-8,6),(0,0,0),3,160,'63AAAB')
-    std(); cam((-.1,-5.0,13.2),(-.1,-.05,.4),57)
+    std(); cam((-.05,-5.0,13.2),(-.05,-.02,.4),56)
 if which=='n3':   # the sign on a sunlit wall
     world('9FC9B8',.16)
     wl=mat('w','27494A',0,.85); nt=wl.node_tree; n1=nt.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value=5; n1.inputs['Detail'].default_value=12; n1.inputs['Roughness'].default_value=.72; bp=nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.32; bp.inputs['Distance'].default_value=.05

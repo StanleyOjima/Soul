@@ -1,5 +1,6 @@
 exec(open('boards.py').read().split("open('b.html'")[0])
 R1,N1,N4=R[0],N[0],N[3]
+R1=R1.replace('Brand identity','Electric parcel delivery')
 pl=['Booked','Rider found','Paid','On the way','At the door','Delivered']; who=['Customer','Rider','Rider','Rider','Rider','Receiver']
 sub=['The price is fixed first','Named and vetted','Before the parcel moves','Live on the map','No code, no handover','Closed with the code']
 g=''
@@ -15,9 +16,9 @@ for i,(a,b) in enumerate(q):
 gr=lambda a:f'<div style="inset:0;background:{a}"></div>'
 R=[R1,
 f'<div class="b"><img class="bg" src="v2-r2.png"><div style="inset:0;background:radial-gradient(95% 105% at 0% 100%,rgba(1,18,18,.97) 30%,rgba(1,18,18,.8) 48%,rgba(1,18,18,0) 78%)"></div><h2 style="left:66px;bottom:56px;font-size:104px">Tunde is<br>almost there.</h2></div>',
-f'<div class="b"><img class="bg" src="v2-r3.png"><div style="left:985px;top:352px;width:545px">{re.sub(r"<g transform=.translate.0 -202.50.. scale.17.5515..>.*?</g></g>","",logo,flags=re.S) if False else "@WM@"}</div><div class="s" style="right:66px;bottom:58px;text-align:right;font-size:23px">Three batons on one line,<br>each passing on to the next.</div></div>',
+f'<div class="b"><img class="bg" src="v2-r3.png"><div style="left:985px;top:352px;width:545px">{re.sub(r"<g transform=.translate.0 -202.50.. scale.17.5515..>.*?</g></g>","",logo,flags=re.S) if False else "@WM@"}</div><div style="right:66px;bottom:58px;text-align:right;font-size:36px;letter-spacing:-.035em;line-height:1.12">Runs on electricity,<br>not petrol.</div></div>',
 f'<div class="b" style="color:#023433"><img class="bg" src="v2-r4.png"><h2 style="left:0;right:0;top:334px;text-align:center;font-size:88px">Delivery you can<br>run a business on.</h2><div style="left:0;right:0;bottom:44px;display:flex;justify-content:center">{rl("#023433","#F7FFFF","c")}</div></div>',
-f'<div class="b"><img class="bg" src="v2-r5.png"><div style="right:64px;bottom:52px;font-size:19px;text-align:right;line-height:1.35">Customer app</div></div>',
+f'<div class="b"><img class="bg" src="v2-r5.png"></div>',
 f'<div class="b"><img class="bg" src="v2-r6.png"><h2 style="left:66px;top:62px;font-size:104px">6 steps,<br>one record.</h2><div style="right:66px;top:76px;width:330px;font-size:21px;line-height:1.36;color:#CFE6E6">Every hand-off lands on the same record, so you can always see who has the parcel.</div>{g}</div>']
 N=[N1,
 f'<div class="b"><img class="bg" src="g-eq.png">{gr("rgba(6,16,16,.16)")}<div class="sent" style="top:46%;font-size:80px;gap:46px"><span>Specification first.</span>{bar}<span>Commitment last.</span></div></div>',
@@ -29,6 +30,7 @@ f'<div class="b" style="background:var(--k)">{h}<h2 style="left:28px;top:52px;fo
 L=re.search(r'<svg[^>]*>(.*)</svg>',logo,re.S)[1]; ps=re.findall(r'<path[^>]*?/>',logo); 
 import subprocess
 R[2]=R[2].replace('@WM@',f'<div style="clip-path:inset(-20px 0 -60px 0);width:545px;height:206px;position:relative"><div style="position:absolute;right:0;top:0;width:{545*3368.9/2370:.0f}px">{logo.replace("#DAF3F3","#F7FFFF").replace("#63AAAB","#F7FFFF").replace("rp","rz").replace("<svg ","<svg style=&quot;display:block;width:100%&quot; ").replace("&quot;",chr(34)).replace("style="+chr(34)*2,"",1) if False else logo.replace("#DAF3F3","#F7FFFF").replace("rp","rz").replace(" style="+chr(34)*2," width="+chr(34)+"100%"+chr(34))}</div></div>')
+OP5='<div class="b"><img class="bg" src="v2-r5e.png"></div>'
 # two options for board 2
 OP={'pic':'<div class="b"><img class="bg" src="g-pan2.jpg"><div style="inset:0;background:linear-gradient(0deg,rgba(3,20,20,.86) 0%,rgba(3,20,20,.55) 26%,rgba(3,20,20,0) 58%)"></div><h2 style="left:66px;bottom:56px;font-size:104px">Tunde is<br>almost there.</h2></div>',
 'map':'<div class="b"><img class="bg" src="v2-rm.png"><h2 style="left:66px;bottom:56px;font-size:104px">Tunde is<br>almost there.</h2><div style="right:40px;bottom:30px;font-size:13px;opacity:.6">Map data © OpenStreetMap contributors</div></div>'}
