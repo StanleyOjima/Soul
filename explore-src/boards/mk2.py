@@ -2,7 +2,7 @@ import os,sys
 from playwright.sync_api import sync_playwright as P
 from PIL import Image
 exec(open('boards2.py').read())
-for s in('v2-r3','v2-r4','v2-r5','v2-n3','v2-n5'):
+for s in('v2-r6','v2-r3','v2-r4','v2-r5','v2-n3','v2-n5'):
     if not os.path.exists(s+'.png'): Image.open(s+'-t.png').save(s+'.png'); print('temp',s)
 with P() as p:
     b=p.chromium.launch(); g=b.new_page(viewport={'width':1600,'height':900},device_scale_factor=1.5); g.goto('file:///home/claude/cs/bb/b.html'); g.wait_for_timeout(1800); os.makedirs('out',exist_ok=True)
