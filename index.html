@@ -2314,6 +2314,11 @@ html .work .p-dim{display:block!important;position:absolute;inset:0;border-radiu
 .y2 .y{background:#F6F4EE}
 .s2{align-items:center;justify-content:center;text-align:center}
 .s2 h2{font-size:min(8.6vw,17vh);line-height:1.02;margin:clamp(20px,3.4vh,36px) 0 clamp(38px,7.4vh,84px)!important}
+.bar{display:inline-block;font-style:normal;padding:.02em .16em .05em;margin:.05em 0 0;border-radius:.09em;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat;transition:background-size .3s ease,color .3s ease}
+.y.in .bar{background-size:100% 100%;color:var(--green);transition:background-size .8s cubic-bezier(.7,0,.2,1) .6s,color .3s ease .8s}
+.xl .y .label{opacity:0}.xl .y.in .label{opacity:1}
+.y2 .nav.on-green{background:rgba(250,249,245,.94)}
+.y4 .s2 li+li::before{background:var(--ink)}
 .s2 ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(26px,3vw,52px);font-weight:600;letter-spacing:-.03em;font-size:clamp(24px,2.7vw,46px);line-height:1.25}
 .s2 li{display:flex;align-items:center;gap:clamp(26px,3vw,52px)}.s2 li+li::before{content:"";width:.3em;height:.3em;background:var(--green);outline:1.5px solid var(--ink);outline-offset:-1.5px}
 .s2 p{margin-top:clamp(20px,3.2vh,34px)!important;font-size:clamp(17px,1.35vw,21px);color:rgba(11,11,10,.72)}
@@ -2897,7 +2902,7 @@ html .work .p-dim{display:block!important;position:absolute;inset:0;border-radiu
 
 <div class="review" id="review"><button type="button" id="replay">↻ Replay intro</button><button type="button" id="hideBar" aria-label="Hide (press H to bring back)">×</button></div>
 
-<script src="/assets/js/explore.js?v=ec83bd55"></script>
+<script src="/assets/js/explore.js?v=025295c9"></script>
 <script>
 (() => {
   const GREEN = '#B5EB5B';

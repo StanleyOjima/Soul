@@ -1,13 +1,14 @@
 /* Why SOUL, still: the box opens, the words arrive once and stay. No switching. */
 const R=document.documentElement,st=document.getElementById('studio'),hero=document.getElementById('top'),N=2.5;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),U=()=>hero.offsetHeight/N;
-const V=window.__why||(/[?&]why=([123])/.exec(location.search)||[])[1]||'1';
+const V=window.__why||(/[?&]why=([1-4])/.exec(location.search)||[])[1]||'4';
 const w=(t,c='')=>t.split(' ').map(x=>`<span class="w ${c}"><i>${x}</i></span>`).join(' ');
 const D=[['Strategy','Test the idea, find the customer, plan the first steps.'],['Branding','A name, a look and a voice that work as one.'],['Websites','Clear, fast sites that bring the right people in.'],['Products','Apps and tools built around how you work.']];
 const H={
 1:`<div class="s1"><span class="label">Why SOUL?</span><h2 class="display">${w('Good ideas need more than ideas.')} ${w('They need strategy, branding, websites and products.')}</h2><p>${w('One team for all of it.')}</p></div>`,
-2:`<div class="s2"><span class="label">Why SOUL?</span><h2 class="display">${w('Good ideas need')}<br>${w('more than ideas.')}</h2><ul class="display">${D.map(d=>`<li>${w(d[0])}</li>`).join('')}</ul><p>${w('One team, from the first plan to the finished product.')}</p></div>`,
+2:`<div class="s2"><span class="label">Why SOUL?</span><h2 class="display">${w('Good ideas need')}<br><em class="bar">${w('more than ideas.')}</em></h2><ul class="display">${D.map(d=>`<li>${w(d[0])}</li>`).join('')}</ul><p>${w('One team, from the first plan to the finished product.')}</p></div>`,
 3:`<div class="s3"><div><span class="label">Why SOUL?</span><h2 class="display">${w('Good ideas need')}<br>${w('more than ideas.')}</h2></div><ul>${D.map(d=>`<li><b class="display">${w(d[0])}</b><p>${d[1]}</p></li>`).join('')}</ul></div>`};
+H[4]=H[2];
 window.__len=N;R.classList.add('xl','g3','still','y'+V);
 const pat=V==='3'?((document.querySelector('#services .g-ct')||{}).outerHTML||'').replace('class="g-ct"','class="y-ct"'):'';
 st.classList.add('hid');st.innerHTML=`<div class="y">${pat}${H[V]}</div>`;
