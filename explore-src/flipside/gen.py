@@ -19,7 +19,7 @@ LG=lambda a,b,g=None:f'<svg class="fs-lg" viewBox="190 198 580 {150 if g else 14
 C,Li,M,K,E='#18352C','#C4F68C','#EEF4E4','#0D1713','#F47A35'
 sym=lambda a,b:f'<svg viewBox="738 164 188 168" aria-hidden="true"><path fill="{a}" d="{L["S"][3]}"/><path class="lo" fill="{b}" d="{L["S"][4]}"/></svg>'
 boards=['The Flipside symbol in three dimensions over hot coals','Worth the smoke: chicken on a charcoal grill at dusk','The Flipside logo as a sunlit sign','The symbol turning over in five colours. Good on both sides.','Flipside boxes, a box of wings and a cup','4 steps, one flip: you order, on the grill, flipped, at your door']
-pages=''.join(f'<li><img src="/assets/img/cs-fs-g-{i:02d}.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></li>' for i in range(1,23)); pages2=''.join(f'<li><img src="/assets/img/cs-fs-g-{i:02d}.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></li>' for i in range(23,44))
+pages=''.join(f'<li><img src="/assets/img/cs-fs-g-{i:02d}.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></li>' for i in range(1,23)); pages2=''.join(f'<li><img src="/assets/img/cs-fs-g-{i:02d}.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></li>' for i in range(23,44) if i not in(24,39))
 mq=lambda p,c:f'<div class="fs-mq {c}"><ul>{p}</ul><ul aria-hidden="true">{p}</ul></div>'
 main=f'''<main class="cs v5 fs" id="top">
   <section class="v-hero wrap"><div class="in">
@@ -83,13 +83,13 @@ main=f'''<main class="cs v5 fs" id="top">
   </div></section>
 
   <section class="v-sec wrap" id="world"><div class="in">
-    {head('05','Brand in the world','Easy to spot, hard to pass.','One big photo of the food and one short line. The same rule works on a pavement board, a bus stop and a truck.')}
+    {head('05','Brand in the world','Easy to spot, hard to pass.','One big photo of the food and one short line. The same rule works on a truck, a sign and a billboard.')}
     <div class="v-grid">
       {bleed('truck','A food truck painted dark green and lime with the Flipside logo along its side',rm='16/9')}
       <div class="v-full fs-two" data-reveal>{cell('hang','A hanging Flipside sign by a dark doorway')}{cell('tote','A dark green tote bag with the symbol in the sun')}</div>
-      {fr('board','A pavement board: Smell that? above a photo of wings',rm='4/3')}
+      {bleed('smell','Smell that? in solid lime letters on a hot grill','smell-m',rm='4/3')}
       <div class="v-full fs-two" data-reveal>{cell('cap','A dark green cap with the symbol on a wooden stool')}{cell('apron','A dark green apron with the Flipside logo hanging in a kitchen')}</div>
-      {bleed('bus','A bus stop poster in lime: Wings.','bus-m',rm='1/1')}
+      {bleed('slab','A billboard cut once along the brand angle: Wings. on the lime half, wings on the grill on the other','slab-m',rm='4/3')}
       {fr('menu','Four posters: Wings, Shawarma, Fries and Jerk',rm='16/9')}
     </div>
   </div></section>
@@ -117,11 +117,7 @@ main=f'''<main class="cs v5 fs" id="top">
   <section class="v-next wrap"><div class="in">
     <span class="v-tag"><i></i>Other work</span>
     <h2 class="v-nh">Next project</h2>
-    <a class="v-card" href="/work/pacta" data-reveal>
-      <figure><img src="/assets/img/work-pa-sphere-1440.webp" alt="The PACTA mark built from solid blocks on orange, with one block lit" loading="lazy" decoding="async"></figure>
-      <div class="vc-t"><h3>One mark for Africa’s technology alliance</h3><p>PACTA</p>
-        <div class="vc-f"><span class="v-lab">Expertise</span><ul><li>Branding</li><li>Logo</li><li>Guidelines</li></ul><i>{arr}</i></div></div>
-    </a>
+    {open('/home/claude/fs/next.html').read()}
   </div></section>
 
 '''
