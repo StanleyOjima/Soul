@@ -12,12 +12,12 @@ for v,name in(('2','SOUL homepage - Flipside and PACTA cards'),):
     h=re.sub(r'<link rel="stylesheet" href="(/assets/css/[^"?]+)[^"]*">',lambda m:'<style>'+open(R+m[1]).read()+'</style>',h)
     h=re.sub(r'<title>.*?</title>',f'<title>{name}</title><meta name="claude:search" content="Preview of the SOUL agency homepage with the new Flipside Grill card and the new PACTA picture."><meta name="robots" content="noindex">',h,flags=re.S)
     a=h.find('<!--W-->'); b=h.find('</main>'); tail=h[a:b]; tail=re.sub(r' (srcset|data-src-t|data-src-m)="[^"]*"','',tail); tail=re.sub(r'<video.*?</video>','',tail,flags=re.S)
-    w=h.find('<section class="work wrap"'); mid=h[w:a]; K=[]; mid=re.sub(r'<video.*?</video>',lambda m:(K.append(m[0]),f'@@V{len(K)-1}@@')[1] if re.search('home-(fs|pa5)',m[0]) else '',mid,flags=re.S)
+    w=h.find('<section class="work wrap"'); mid=h[w:a]; K=[]; mid=re.sub(r'<video.*?</video>',lambda m:(K.append(m[0]),f'@@V{len(K)-1}@@')[1] if re.search('home-(fs|pa6)',m[0]) else '',mid,flags=re.S)
     mid=re.sub(r'src="[^"]*" srcset="(/assets/img/[^ ]+) 900w[^"]*"',r'src="\1"',mid); mid=re.sub(r' (srcset|data-src-t|data-src-m)="[^"]*"','',mid)
     head=h[:w]; s=head.find('<section class="green wrap"'); sv=re.sub(r' (srcset|data-m)="[^"]*"','',head[s:]); sv=re.sub(r'src="/assets[^"]*"',f'src="{GIF}"',sv); sv=re.sub(r'<video.*?</video>','',sv,flags=re.S); head=head[:s]+sv
     head=re.sub(r'src="(/assets/img/home-8826fd3b73)\.webp[^"]*" srcset="[^"]*"',r'src="\1.webp"',head)
     for n,q in enumerate(K):
-        g=re.search(r'home-(fs|pa5)',q)[0]; mm,tt=uri(f'/assets/video/{g}-m.mp4'),uri(f'/assets/video/{g}-t.mp4'); q=re.sub(r'data-src="[^"]*"',f'data-src="{mm}"',q); q=re.sub(r'data-src-m="[^"]*"',f'data-src-m="{mm}"',q); q=re.sub(r'data-src-t="[^"]*"',f'data-src-t="{tt}"',q); mid=mid.replace(f'@@V{n}@@',q)
+        g=re.search(r'home-(fs|pa6)',q)[0]; mm,tt=uri(f'/assets/video/{g}-m.mp4'),uri(f'/assets/video/{g}-t.mp4'); q=re.sub(r'data-src="[^"]*"',f'data-src="{mm}"',q); q=re.sub(r'data-src-m="[^"]*"',f'data-src-m="{mm}"',q); q=re.sub(r'data-src-t="[^"]*"',f'data-src-t="{tt}"',q); mid=mid.replace(f'@@V{n}@@',q)
     h=head+mid+tail+h[b:]
     used='pad-*'; A={os.path.basename(f)[:-5]:uri('/assets/img/'+os.path.basename(f)) for f in (glob.glob(f'{R}/assets/img/set-*.webp') if v=='2' else [f'{R}/assets/img/set-wall.webp'])}
     h=re.sub(r'<script src="(/assets/js/[^"?]+)[^"]*"></script>',lambda m:'<script>'+(f'window.__V="{v}";window.__A={json.dumps(A)};' if 'explore' in m[1] else '')+open(R+m[1]).read().replace('</script','<\\/script')+'</script>',h)
