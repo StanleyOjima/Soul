@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/cs/ex'); R='/home/claude/soul/'
 import base64,io
 from PIL import Image
 im=Image.open(R+'assets/img/work-ex-lift-900.webp').convert('RGB'); b=io.BytesIO(); im.resize((24,23)).save(b,'webp',quality=40); LQ='background:url(data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()+') center/cover no-repeat'
-ALT='The new ExpreX website on a screen standing inside a wide timber lift, its doors open in a dark marble wall'; LINE='Step inside before it is built'; TXT='A new website for a Nigerian elevator company. Scroll, and the lift opens around you. The homepage is being finished now.'
+ALT='The new ExpreX website on a laptop beside a round glass elevator, both on a travertine plinth'; LINE='Elevators, shown inside and out'; TXT='A new website for a Nigerian elevator company. You see every part of the elevator, compare the products and ask for a quote.'
 def conv(a):
     a=re.sub(r'work-xp-mock2-(\d+)\.webp(\?v=\w+)?',r'work-ex-lift-\1.webp',a); a=re.sub(r'alt="Xtra Power:[^"]*"',f'alt="{ALT}"',a); a=re.sub(r'(<img[^>]*?style=")[^"]*"',lambda m:m[1]+LQ+'"',a,1); a=re.sub(r'home-xp3(-[mt])?\.mp4(\?v=\w+)?',lambda m:f'home-ex{m[1] or ""}.mp4',a)
     for x,y in(('id="p-xtra"','id="p-exprex"'),('id="xtra-power"','id="exprex"'),('/work/xtra-power','/work/exprex'),('#1D5199','#5B3820'),('Solar and storage · China, Nigeria','Elevators · Nigeria'),('Solar, direct from the source',LINE),('A new website for a solar and battery supplier with offices in Foshan and Lagos. We’re designing it now, so this page will grow.',TXT),('Solar energy','Elevators'),('Website redesign','Website, 3D'),('<li>Web design</li><li>Motion</li>','<li>Web design</li><li>3D</li><li>Motion</li>'),('Xtra Power','ExpreX')): a=a.replace(x,y)

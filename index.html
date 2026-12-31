@@ -2300,25 +2300,28 @@ html .work .p-dim{display:block!important;position:absolute;inset:0;border-radiu
 /* Why SOUL: the box opens, the words arrive once and stay */
 .still .hero{height:250vh}
 .y{position:absolute;inset:0;overflow:hidden;background:var(--green);color:var(--ink)}
+.y::before{content:"";position:absolute;inset:-4%;background:var(--green) url(/assets/img/home-light.webp?v=3be28c0b) 50% 50%/cover no-repeat;transform:translate3d(-2.2%,-2%,0);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}.y.in::before{transform:none}
 .y h2,.y ul{margin:0;padding:0;list-style:none;font-weight:600}
 .y .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .06em .16em;margin:-.04em -.06em -.16em}
 .y .w i{display:inline-block;font-style:normal;transform:translateY(118%);transition:transform .3s ease}
 .y.in .w i{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*34ms)}
 .xl .y .label{opacity:0;color:rgba(11,11,10,.72)!important;transition:opacity .3s ease}.xl .y.in .label{opacity:1;transition:opacity .6s ease .1s}
 .s2{position:absolute;inset:0;padding:clamp(96px,12vh,130px) var(--gutter) clamp(56px,8vh,90px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.s2 h2{font-size:min(7.7vw,15.4vh);line-height:1.02;letter-spacing:-.045em;margin:clamp(20px,3.2vh,34px) 0 clamp(36px,7vh,76px)!important}
+.s2 h2{font-size:min(5.9vw,12vh);line-height:1.02;letter-spacing:-.045em;margin:clamp(22px,3.4vh,36px) 0 clamp(34px,6vh,64px)!important}
 .bar{display:inline-block;font-style:normal;padding:.02em .16em .05em;margin:.05em 0 0;border-radius:.09em;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat;transition:background-size .3s ease,color .3s ease}
 .y.in .bar{background-size:100% 100%;color:var(--green);transition:background-size .8s cubic-bezier(.7,0,.2,1) .6s,color .3s ease .8s}
-.s2 ul{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,58px);letter-spacing:-.03em;font-size:min(2.3vw,4.6vh);line-height:1.25}
-.s2 li{display:flex;align-items:center;gap:clamp(20px,3vw,58px)}.s2 li+li::before{content:"";width:.28em;height:.28em;background:var(--ink)}
+.s2 ul{display:flex;justify-content:center;align-items:center;gap:clamp(16px,2.35vw,50px);letter-spacing:-.03em;font-size:min(1.72vw,3.5vh);line-height:1.25}
+.s2 li{display:flex;align-items:center;gap:clamp(16px,2.35vw,50px)}.s2 li+li::before{content:"";width:.28em;height:.28em;background:var(--ink)}
 /* phones: their own layout */
 @media (max-width:760px){
+.y::before{background-image:url(/assets/img/home-light-m.webp?v=b24f35be)}
 .s2{height:100svh;bottom:auto;padding:96px 20px 56px}
-.s2 h2{white-space:nowrap;font-size:min(10.3vw,7svh);margin:18px 0 min(40px,5svh)!important}
-.s2 ul{flex-direction:column;gap:min(9px,1.1svh);font-size:min(7.6vw,4.8svh);line-height:1.2}.s2 li+li::before{display:none}
+.s2 h2{white-space:nowrap;font-size:min(9.2vw,6svh);margin:18px 0 min(40px,5svh)!important}
+.s2 ul{flex-direction:column;gap:min(9px,1.1svh);font-size:min(6vw,3.8svh);line-height:1.2}.s2 li+li::before{display:none}
 }
+@media (min-width:761px) and (max-width:1100px) and (min-height:600px){.s2 h2{font-size:7.4vw}.s2 ul{font-size:2.15vw;gap:2.9vw}.s2 li{gap:2.9vw}}
 @media (min-width:761px) and (max-height:480px){.s2{padding-top:76px;padding-bottom:20px}}
-@media (prefers-reduced-motion:reduce){.y .w i,.y.in .w i,.xl .y .label,.xl .y.in .label,.bar,.y.in .bar{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.y::before,.y .w i,.y.in .w i,.xl .y .label,.xl .y.in .label,.bar,.y.in .bar{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/css/nav.css?v=4">
 </head>
@@ -2486,15 +2489,15 @@ html .work .p-dim{display:block!important;position:absolute;inset:0;border-radiu
     <article class="proj proj-wip" id="p-exprex" style="--i:1;--brand:#5B3820">
       <div class="p-card">
         <a class="p-media" href="/work/exprex" aria-label="See the ExpreX project so far">
-          <img data-lq src="/assets/img/work-ex-lift-1440.webp?v=84616be0" srcset="/assets/img/work-ex-lift-900.webp?v=862241e4 900w, /assets/img/work-ex-lift-1440.webp?v=84616be0 1440w" sizes="(max-width: 900px) 92vw, 56vw" loading="lazy" decoding="async" alt="The new ExpreX website on a screen standing inside a wide timber lift, its doors open in a dark marble wall" style="background:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBQCdASoYABcAPu1mq08ppaOiKA1RMB2JZQAALnZu7VQpUFdhUPTEZAZEeKc6JlcWX+gA/vDGUejO3GbYjK7O2pMYp9ddJZXbxzpUncjDmEYypV03kpMN0b+v+gfpt4m5+b//NEAZl2Rn5ZLUkOokrUM6B1/NFWFypd4Ron1KiBxLvsXMY9RFayJa5WM5ogPQdyNniuwpntpI4AA=) center/cover no-repeat">
-          <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/video/home-ex.mp4?v=3c89d8d2" data-src-m="/assets/video/home-ex-m.mp4?v=a50d8da7" data-src-t="/assets/video/home-ex-t.mp4?v=e08201bb"></video>
+          <img data-lq src="/assets/img/work-ex-lift-1440.webp?v=8abb4e9a" srcset="/assets/img/work-ex-lift-900.webp?v=1629af98 900w, /assets/img/work-ex-lift-1440.webp?v=8abb4e9a 1440w" sizes="(max-width: 900px) 92vw, 56vw" loading="lazy" decoding="async" alt="The new ExpreX website on a laptop beside a round glass elevator, both on a travertine plinth" style="background:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoYABcAPu1srVEppiQiqAqpMB2JZQC06BElpi9EMgdfKW2ohS+v84AwAP6uxjhSo0tIl+NiO6JaBVcJeqLe0B4htzdApwDi5jhmTNrYpkITuoLoQZ5P5b8zeKReS4DLnKMZRqDk6vANVMZECWTECuAP8n1Pu28+uWkXBiStgjAPm7YUseaS0Da2xsAAAA==) center/cover no-repeat">
+          <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/video/home-ex.mp4?v=754e33a3" data-src-m="/assets/video/home-ex-m.mp4?v=e3026618" data-src-t="/assets/video/home-ex-t.mp4?v=890d8f2c"></video>
           <span class="p-badge wip"><i></i>In progress</span>
         </a>
         <div class="p-info">
           <div class="p-top"><span class="p-cat"><i></i>Elevators · Nigeria</span><span class="p-idx">02 <span>/ 10</span></span></div>
           <h3 class="p-name display">ExpreX</h3>
-          <p class="p-line">Step inside before it is built</p>
-          <p class="p-text">A new website for a Nigerian elevator company. Scroll, and the lift opens around you. The homepage is being finished now.</p>
+          <p class="p-line">Elevators, shown inside and out</p>
+          <p class="p-text">A new website for a Nigerian elevator company. You see every part of the elevator, compare the products and ask for a quote.</p>
           <div class="p-foot">
             <dl class="p-meta"><div><dt>Industry</dt><dd>Elevators</dd></div><div><dt>Scope</dt><dd>Website, 3D</dd></div><div><dt>Status</dt><dd class="wip">In progress</dd></div></dl>
             <div class="p-tagrow"><span class="k">Expertise</span><ul class="p-tags"><li>Web design</li><li>3D</li><li>Motion</li></ul></div>

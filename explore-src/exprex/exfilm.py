@@ -1,28 +1,26 @@
 import cv2,numpy as np,subprocess as sp,sys
-V='/home/claude/soul/assets/video/'; P0=cv2.imread('lift-card.png'); P1=cv2.imread('lift-shut.png'); sm=lambda t:(lambda t:t*t*(3-2*t))(min(1,max(0,t))); io=lambda t:(lambda t:4*t**3 if t<.5 else 1-(-2*t+2)**3/2)(min(1,max(0,t)))
-CX,OP,YB=1080,842,1588; YT=509; SX0,SX1,SY0,SY1=531.4,1628.6,636,1321.7
-def doors(k):   # 0 shut, 1 open; both renders share one camera, so a door only moves sideways
-    if k>=1: return P0
-    if k<=0: return P1
-    o=cv2.addWeighted(P1,1-k,P0,k,0); s=int(round(k*OP)); 
-    for a,b in((YT,YB),(YB,2029)):
-        o[a:b,CX-OP:CX+OP]=P0[a:b,CX-OP:CX+OP]; o[a:b,CX-OP:CX-s]=P1[a:b,CX-OP+s:CX]; o[a:b,CX+s:CX+OP]=P1[a:b,CX:CX+OP-s]
-    return o
+V='/home/claude/soul/assets/video/';
+import json
+sm=lambda t:(lambda t:t*t*(3-2*t))(min(1,max(0,t))); io=lambda t:(lambda t:4*t**3 if t<.5 else 1-(-2*t+2)**3/2)(min(1,max(0,t)))
+Q=json.load(open('quads.json'))
 def rd(f,W,H,a,b,sp_=1):
     F=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f'fr/{f}.mp4','-vf',f'trim={a}:{b},setpts=(PTS-STARTPTS)/{sp_},fps=24,scale={W}:{H}:flags=lanczos,format=bgr24','-f','rawvideo','-'],stdout=sp.PIPE).stdout,np.uint8); return F.reshape(-1,H,W,3)
-def build(name,src,W,H,out2=None):
-    ch=round(2160*H/W); y0=max(0,min(2029-ch,1030-ch//2)); k0=W/2160
-    def view(im,cx,cy,z): M=np.float32([[k0*z,0,W/2-cx*k0*z],[0,k0*z,H/2-cy*k0*z]]); return cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_AREA if k0*z<.9 else cv2.INTER_LINEAR)
-    c0=(1080,y0+ch/2); c1=((SX0+SX1)/2,(SY0+SY1)/2); z1=max(W/((SX1-SX0)*k0),H/((SY1-SY0)*k0))*1.012
-    hero=rd(f'{src}-hero',W,H,.4,7.2); seq=[]
-    N=36
-    for n in range(10): seq.append(view(P0,*c0,1))
+
+def build(name,src,W,H,base,out2=None):
+    P=cv2.imread(f'n-{base}.png'); PH,PW=P.shape[:2]; q=np.float32(Q[base][0]); mg=cv2.resize(cv2.imread(f'm-{base}.png'),(PW,PH),interpolation=cv2.INTER_CUBIC).astype(np.int16); mask=((np.minimum(mg[...,0],mg[...,2])-mg[...,1])>60).astype(np.uint8)*255; mask=cv2.GaussianBlur(cv2.erode(mask,np.ones((3,3),np.uint8)),(0,0),1).astype(np.float32)[...,None]/255
+    AR=W/H; cw=min(PW,PH*AR); ch=cw/AR; k0=W/cw; cx0=PW/2; cy0=min(max(ch/2,PH*(.47 if base=='d' else .49)),PH-ch/2); c0=(cx0,cy0)
+    x0,x1,y0,y1=q[:,0].min(),q[:,0].max(),q[:,1].min(),q[:,1].max(); c1=((x0+x1)/2,(y0+y1)/2); z1=max(W/((x1-x0)*k0),H/((y1-y0)*k0))*1.03
+    def view(im,t): z=np.exp(np.log(z1)*t); w=(1-1/z)/(1-1/z1); cx=c0[0]+(c1[0]-c0[0])*w; cy=c0[1]+(c1[1]-c0[1])*w; s=k0*z; M=np.float32([[s,0,W/2-cx*s],[0,s,H/2-cy*s]]); im_=im; return cv2.warpAffine(im_,M,(W,H),flags=cv2.INTER_LINEAR if s>.7 else cv2.INTER_AREA)
+    def inside(fr): h,w=fr.shape[:2]; M=cv2.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),q+(q-q.mean(0))*.004); g=cv2.warpPerspective(fr,M,(PW,PH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); return (P*(1-mask)+g*mask).astype(np.uint8)
+    # small copy for smooth wide views
+    hero=rd(f'{src}-hero',W,H,.4,7.0); seq=[view(P,0)]*12; N=36
     for n in range(N):
-        t=io(n/(N-1)); z=np.exp(np.log(z1)*t); w=(1-1/z)/(1-1/z1); f=view(P0,c0[0]+(c1[0]-c0[0])*w,c0[1]+(c1[1]-c0[1])*w,z); a=sm((n-(N-13))/12)
-        seq.append(cv2.addWeighted(f,1-a,hero[0],a,0) if a>0 else f)
-    segs=[hero[1:],rd(f'{src}-prod',W,H,.2,2.5),rd(f'{src}-fac',W,H,0,6,1.12),rd(f'{src}-proc',W,H,1.0,4.2),rd(f'{src}-quote',W,H,0,1.25)]
-    sh=[view(P1,*c0,1)]*8; segs.append(np.array(sh+[view(doors(io(n/27)),*c0,1) for n in range(28)]+[view(P0,*c0,1)]*8))
-    X=8
+        t=io(n/(N-1)); f_=view(P,t); a=sm((n-(N-12))/11); seq.append(cv2.addWeighted(f_,1-a,hero[0],a,0) if a>0 else f_)
+    segs=[hero[1:],rd(f'{src}-prod',W,H,.6,3.0,1.1),rd(f'{src}-fac',W,H,0,6,1.15),rd(f'{src}-trust',W,H,.5,4.2,1.35),rd(f'{src}-proc',W,H,1.0,5.4,1.15),rd(f'{src}-quote',W,H,.3,4.0,1.1)]
+    L=rd('L-quote',1600,920,4.0,5.4); B=[inside(L[min(len(L)-1,n)]) for n in (0,len(L)-1)]; back=[]; M_=40
+    for n in range(M_+14):
+        t=1-io(n/(M_-1)); c=sm((n-(M_-10))/16); im=B[1] if c<=0 else cv2.addWeighted(B[1],1-c,P,c,0); back.append(view(im,t))
+    segs.append(np.array(back+[view(P,0)]*8)); X=8
     for i,s in enumerate(segs):
         s=list(s)
         if i:
@@ -36,4 +34,4 @@ def build(name,src,W,H,out2=None):
         for s in seq: e.stdin.write(np.ascontiguousarray(s).tobytes())
         e.stdin.close(); e.wait()
 if __name__=='__main__':
-    build('home-ex','A',1440,990,('home-ex-m',960,660)); build('home-ex-t','T',1320,1240)
+    build('home-ex','A',1440,990,'b',('home-ex-m',960,660)); build('home-ex-t','T',1320,1240,'d')
