@@ -5,6 +5,7 @@ def sv(im,n,w,q=84): im=im.convert('RGB'); im.resize((w,round(w*im.height/im.wid
 def crop(im,r,cy=.5): w,h=im.size; nh=round(w/r); y=round((h-nh)*cy); return im.crop((0,y,w,y+nh)) if nh<=h else im.crop(((w-round(h*r))//2,0,(w+round(h*r))//2,h))
 d=Image.open(X+'n-d.png'); d=crop(d,1320/1240,.4); sv(d,'work-ex-lift-1440',1440,86); sv(d,'work-ex-lift-900',900,84)
 b=Image.open(X+'n-b.png'); h=crop(b,16/9,.42); sv(h,'cs-ex-hero',2400,86); sv(h,'cs-ex-hero-1200',1200,84); crop(b,1200/630,.45).convert('RGB').resize((1200,630),Image.LANCZOS).save(I+'cs-ex-og.jpg',quality=88)
+wb=crop(b,16/11,.45); sv(wb,'cs-ex-web',2400,84); sv(wb,'cs-ex-web-1200',1200,83)
 e=Image.open(X+'n-e.png'); sv(crop(e,1200/1756,.3),'cs-ex-hero-m',1200,85)
 f=Image.open(X+'n-f.png'); sv(f,'cs-ex-phones',2400,85); sv(f,'cs-ex-phones-1200',1200,83)
 for n,g in(('new','new-d'),('old','old-d')): im=Image.open(X+g+'.png'); sv(im,f'cs-ex-ba-{n}',2200); sv(im,f'cs-ex-ba-{n}-1200',1200,80)
