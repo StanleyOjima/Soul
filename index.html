@@ -2297,53 +2297,28 @@ html .work .p-dim{display:block!important;position:absolute;inset:0;border-radiu
 }
 </style>
 <style id="why-still">
-/* Why SOUL, still */
+/* Why SOUL: the box opens, the words arrive once and stay */
 .still .hero{height:250vh}
 .y{position:absolute;inset:0;overflow:hidden;background:var(--green);color:var(--ink)}
-.y .label{color:rgba(11,11,10,.72)!important}
-.y h2,.y ul,.y p{margin:0;padding:0;list-style:none}
-.y h2{font-weight:600;letter-spacing:-.045em}
+.y h2,.y ul{margin:0;padding:0;list-style:none;font-weight:600}
 .y .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .06em .16em;margin:-.04em -.06em -.16em}
 .y .w i{display:inline-block;font-style:normal;transform:translateY(118%);transition:transform .3s ease}
 .y.in .w i{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*34ms)}
-.y .label,.s3 li p{opacity:0;transition:opacity .3s ease}.y.in .label{opacity:1;transition:opacity .6s ease .1s}.y.in .s3 li p{opacity:1;transition:opacity .7s ease .75s}
-.s1,.s2,.s3{position:absolute;inset:0;padding:clamp(96px,14vh,150px) var(--gutter) clamp(36px,6vh,64px);display:flex;flex-direction:column}
-.s1{justify-content:space-between}
-.s1 h2{font-size:min(8.5vw,14.6vh);line-height:1.02;margin:auto 0 auto -.05em!important;max-width:11.6em}
-.s1 p{font-size:clamp(18px,1.6vw,26px);line-height:1.35}
-.y2 .y{background:#F6F4EE}
-.s2{align-items:center;justify-content:center;text-align:center}
-.s2 h2{font-size:min(8.6vw,17vh);line-height:1.02;margin:clamp(20px,3.4vh,36px) 0 clamp(38px,7.4vh,84px)!important}
+.xl .y .label{opacity:0;color:rgba(11,11,10,.72)!important;transition:opacity .3s ease}.xl .y.in .label{opacity:1;transition:opacity .6s ease .1s}
+.s2{position:absolute;inset:0;padding:clamp(96px,12vh,130px) var(--gutter) clamp(56px,8vh,90px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.s2 h2{font-size:min(7.7vw,15.4vh);line-height:1.02;letter-spacing:-.045em;margin:clamp(20px,3.2vh,34px) 0 clamp(36px,7vh,76px)!important}
 .bar{display:inline-block;font-style:normal;padding:.02em .16em .05em;margin:.05em 0 0;border-radius:.09em;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat;transition:background-size .3s ease,color .3s ease}
 .y.in .bar{background-size:100% 100%;color:var(--green);transition:background-size .8s cubic-bezier(.7,0,.2,1) .6s,color .3s ease .8s}
-.xl .y .label{opacity:0}.xl .y.in .label{opacity:1}
-.y2 .nav.on-green{background:rgba(250,249,245,.94)}
-.y4 .s2 li+li::before{background:var(--ink)}
-.s2 ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(26px,3vw,52px);font-weight:600;letter-spacing:-.03em;font-size:clamp(24px,2.7vw,46px);line-height:1.25}
-.s2 li{display:flex;align-items:center;gap:clamp(26px,3vw,52px)}.s2 li+li::before{content:"";width:.3em;height:.3em;background:var(--green);outline:1.5px solid var(--ink);outline-offset:-1.5px}
-.s2 p{margin-top:clamp(20px,3.2vh,34px)!important;font-size:clamp(17px,1.35vw,21px);color:rgba(11,11,10,.72)}
-.s3{justify-content:space-between}
-.s3 h2{font-size:min(9.4vw,18vh);line-height:1;margin-top:clamp(18px,3vh,32px)!important;margin-left:-.05em!important}
-.s3 ul{display:grid;grid-template-columns:repeat(4,1fr)}
-.s3 li{padding:4px clamp(18px,2vw,34px)}.s3 li:first-child{padding-left:0}.s3 li+li{border-left:1px solid rgba(11,11,10,.24)}
-.s3 b{display:block;font-weight:600;font-size:clamp(25px,2.35vw,40px);letter-spacing:-.035em;line-height:1.15}
-.s3 li p{margin-top:12px;font-size:clamp(15.5px,1.15vw,18px);line-height:1.45;max-width:25ch;color:rgba(11,11,10,.8)}
-.y-ct{position:absolute;left:0;top:0;width:100%;height:165%}.y-ct path{fill:none;stroke:rgba(11,11,10,.09);stroke-width:1;vector-effect:non-scaling-stroke}
+.s2 ul{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,58px);letter-spacing:-.03em;font-size:min(2.3vw,4.6vh);line-height:1.25}
+.s2 li{display:flex;align-items:center;gap:clamp(20px,3vw,58px)}.s2 li+li::before{content:"";width:.28em;height:.28em;background:var(--ink)}
 /* phones: their own layout */
 @media (max-width:760px){
-.s1,.s2,.s3{height:100svh;bottom:auto;padding:104px 20px 34px}
-.s1 h2{font-size:min(12.4vw,7.7svh);line-height:1.07;max-width:none}
-.s1 p{font-size:18px}
-.s2 h2{white-space:nowrap;font-size:min(11vw,7svh);margin:18px 0 min(44px,5.4svh)!important}
-.s2 ul{flex-direction:column;gap:min(10px,1.2svh);font-size:min(9vw,5.4svh);line-height:1.2}.s2 li+li::before{display:none}
-.s2 p{font-size:17px;max-width:26ch;text-wrap:balance}
-.s3 h2{white-space:nowrap;font-size:min(11vw,8svh);line-height:1.04}
-.s3 ul{grid-template-columns:1fr}.s3 li,.s3 li:first-child{padding:min(15px,1.9svh) 0}.s3 li+li{border-left:0;border-top:1px solid rgba(11,11,10,.2)}.s3 li:last-child{padding-bottom:0}
-.s3 b{font-size:min(7.6vw,4.4svh)}.s3 li p{margin-top:4px;font-size:16px;max-width:34ch}
+.s2{height:100svh;bottom:auto;padding:96px 20px 56px}
+.s2 h2{white-space:nowrap;font-size:min(10.3vw,7svh);margin:18px 0 min(40px,5svh)!important}
+.s2 ul{flex-direction:column;gap:min(9px,1.1svh);font-size:min(7.6vw,4.8svh);line-height:1.2}.s2 li+li::before{display:none}
 }
-@media (max-width:760px) and (max-height:640px){.s3 li p{display:none}}
-@media (min-width:761px) and (max-height:480px){.s1,.s2,.s3{padding-top:76px;padding-bottom:20px}.s3 li p{display:none}}
-@media (prefers-reduced-motion:reduce){.y .w i,.y.in .w i,.y .label,.s3 li p{transition:none!important}}
+@media (min-width:761px) and (max-height:480px){.s2{padding-top:76px;padding-bottom:20px}}
+@media (prefers-reduced-motion:reduce){.y .w i,.y.in .w i,.xl .y .label,.xl .y.in .label,.bar,.y.in .bar{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/css/nav.css?v=4">
 </head>
@@ -2902,7 +2877,7 @@ html .work .p-dim{display:block!important;position:absolute;inset:0;border-radiu
 
 <div class="review" id="review"><button type="button" id="replay">↻ Replay intro</button><button type="button" id="hideBar" aria-label="Hide (press H to bring back)">×</button></div>
 
-<script src="/assets/js/explore.js?v=025295c9"></script>
+<script src="/assets/js/explore.js?v=669d5f14"></script>
 <script>
 (() => {
   const GREEN = '#B5EB5B';
