@@ -54,6 +54,11 @@
       "permanent": true
     },
     {
+      "source": "/case-flipside",
+      "destination": "/work/flipside",
+      "permanent": true
+    },
+    {
       "source": "/case-pacta",
       "destination": "/work/pacta",
       "permanent": true
@@ -66,6 +71,11 @@
     {
       "source": "/case-vista-craft",
       "destination": "/work/vista-craft",
+      "permanent": true
+    },
+    {
+      "source": "/case-exprex",
+      "destination": "/work/exprex",
       "permanent": true
     },
     {
@@ -96,6 +106,10 @@
       "destination": "/case-atawodi"
     },
     {
+      "source": "/work/flipside",
+      "destination": "/case-flipside"
+    },
+    {
       "source": "/work/pacta",
       "destination": "/case-pacta"
     },
@@ -106,6 +120,10 @@
     {
       "source": "/work/vista-craft",
       "destination": "/case-vista-craft"
+    },
+    {
+      "source": "/work/exprex",
+      "destination": "/case-exprex"
     },
     {
       "source": "/work/xtra-power",
