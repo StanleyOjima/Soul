@@ -20,3 +20,5 @@ def clip(src,out,w,a,b_,pt,crf=26):
     sp.run(['ffmpeg','-v','error','-y','-ss',str(pt),'-i',X+f'fr/{src}.mp4','-frames:v','1','/tmp/po.png'],check=True); im=Image.open('/tmp/po.png'); sv(im,f'cs-ex-l-{out}-poster',min(im.width,1440),84); print(out,os.path.getsize(V+f'cs-ex-l-{out}.mp4')//1024,'KB',im.size)
 clip('C-hero','ride',1440,0,7.2,2.7); clip('C-fac','parts',1440,0,6,3.1,25); clip('C-prod','prod',1440,.2,5.4,.4); clip('C-trust','trust',1440,.6,5.4,1.0); clip('C-proc','plan',1440,.9,6.5,5.8,25); clip('C-quote','doors',1440,0,5.4,2.6,25)
 clip('M-hero','mride',640,0,7.2,3,27); clip('M-fac','mparts',640,0,6,3.1,27); clip('M-quote','mdoors',640,0,5.4,3,27); clip('C-serv','serv',1440,0,4.8,1.8); clip('M-prod','mprod',640,.2,5.4,.4,27); clip('M-proc','mplan',640,.9,6.5,5.8,26); clip('M-trust','mtrust',640,.3,5.4,1.2,27); clip('M-serv','mserv',640,0,4.8,1.6,27)
+# phone opening: the laptop with the elevator standing in front of it (comp4.lift on n-b0.png, saved as n-bm.png)
+Image.open(X+'n-bm.png').convert('RGB').crop((150,0,2270,2048)).resize((1200,1159),Image.LANCZOS).save(I+'cs-ex-hero-m.webp',quality=86,method=6)
