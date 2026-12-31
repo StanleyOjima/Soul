@@ -54,6 +54,11 @@
       "permanent": true
     },
     {
+      "source": "/case-flipside",
+      "destination": "/work/flipside",
+      "permanent": true
+    },
+    {
       "source": "/case-pacta",
       "destination": "/work/pacta",
       "permanent": true
@@ -94,6 +99,10 @@
     {
       "source": "/work/atawodi",
       "destination": "/case-atawodi"
+    },
+    {
+      "source": "/work/flipside",
+      "destination": "/case-flipside"
     },
     {
       "source": "/work/pacta",
